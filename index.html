@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="CampusCode — the AI-powered hackathon platform for students. Build. Compete. Ship." />
+    <link rel="icon" href="data:," />
+    <title>CampusCode — Build. Compete. Ship.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --paper:#f6f5ef;
+        --paper-2:#efeee5;
+        --ink:#101014;
+        --ink-soft:#3c3d44;
+        --muted:#62636b;
+        --card:#ffffff;
+        --card-ink:#101014;
+        --lime:#a6e22e;
+        --lime-deep:#7fba0d;
+        --lime-soft:#eefbc8;
+        --violet:#7c5cff;
+        --violet-soft:#e7e1ff;
+        --line:rgba(16,16,20,.14);
+        --grid-line:rgba(16,16,20,.055);
+        --band:#101014;
+        --band-ink:#f6f5ef;
+        --shadow:0 24px 48px -18px rgba(16,16,20,.28);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#0d0d10;
+          --paper-2:#121216;
+          --ink:#f4f3ec;
+          --ink-soft:#c9c9cf;
+          --muted:#9a9aa3;
+          --card:#17171d;
+          --card-ink:#f4f3ec;
+          --lime-soft:#26350c;
+          --violet-soft:#241d47;
+          --line:rgba(244,243,236,.16);
+          --grid-line:rgba(244,243,236,.05);
+          --band:#f4f3ec;
+          --band-ink:#101014;
+          --shadow:0 24px 48px -18px rgba(0,0,0,.7);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:var(--paper);
+        color:var(--ink);
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      ::selection{background:var(--lime);color:#101014}
+      .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+      a{color:inherit}
+      button{font-family:inherit;cursor:pointer}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      :focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:6px}
+
+      .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+      /* ---------- grid backdrop ---------- */
+      .grid-bg{
+        background-image:
+          linear-gradient(var(--grid-line) 1px,transparent 1px),
+          linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+        background-size:56px 56px;
+      }
+
+      /* ---------- nav ---------- */
+      header.nav{
+        position:sticky;top:0;z-index:60;
+        background:color-mix(in srgb,var(--paper) 88%,transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav-in{display:flex;align-items:center;gap:20px;height:68px}
+      .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.02em;font-size:1.06rem}
+      .slashes{display:inline-flex;gap:3px;transform:skewX(-14deg)}
+      .slashes i{display:block;width:6px;height:22px;background:var(--ink)}
+      .slashes i:nth-child(2){background:var(--violet)}
+      .slashes i:nth-child(3){background:var(--lime)}
+      .nav-links{display:flex;gap:4px;margin-left:auto}
+      .nav-links a{
+        text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-soft);
+        padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+      }
+      .nav-links a:hover{color:var(--ink);background:var(--paper-2)}
+      .nav-actions{display:flex;gap:10px;align-items:center;margin-left:8px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        border-radius:12px;border:2px solid var(--ink);font-weight:800;font-size:.98rem;
+        padding:10px 20px;min-height:48px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+        background:transparent;color:var(--ink);
+      }
+      .btn-dark{background:var(--ink);color:var(--paper)}
+      .btn-dark:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--lime)}
+      .btn-ghost:hover{background:var(--paper-2)}
+      .btn-lime{background:var(--lime);border-color:#101014;color:#101014}
+      .btn-lime:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #101014}
+      .btn-sm{min-height:44px;padding:8px 16px;font-size:.92rem}
+      .burger{display:none;margin-left:auto;background:none;border:2px solid var(--ink);border-radius:10px;width:46px;height:46px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+      .burger span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px}
+      .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px clamp(18px,4vw,44px) 18px}
+      .mobile-menu.open{display:block}
+      .mobile-menu a{display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none;border-bottom:1px dashed var(--line)}
+      .mobile-menu a:last-of-type{border-bottom:none}
+      .mobile-menu .mm-actions{display:flex;gap:10px;margin-top:12px}
+      .user-chip{display:none;align-items:center;gap:9px;font-weight:800;font-size:.92rem}
+      .user-chip .avatar{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#101014;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid var(--ink)}
+
+      /* ---------- hero ---------- */
+      .hero{position:relative;padding:clamp(44px,7vw,84px) 0 clamp(56px,8vw,96px);overflow:hidden}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:center}
+      .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+      .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--lime-deep);box-shadow:0 0 0 4px var(--lime-soft);animation:pulse 2.2s infinite}
+      @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+      h1.mega{
+        margin:16px 0 0;font-weight:900;text-transform:uppercase;line-height:.94;letter-spacing:-.015em;
+        font-size:clamp(3.1rem,8.2vw,6.9rem);
+      }
+      h1.mega .hl{position:relative;display:inline-block;padding:0 .08em;z-index:0}
+      h1.mega .hl::before{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;background:var(--lime);z-index:-1;transform:skewX(-8deg)}
+      h1.mega .vio{color:var(--violet)}
+      .hero-sub{margin:22px 0 0;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55;color:var(--ink-soft);max-width:34rem;font-weight:500}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+      .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted)}
+      .hero-meta b{color:var(--ink)}
+      .hero-meta .star{color:var(--lime-deep)}
+
+      /* 3D scene */
+      .scene{position:relative;height:520px;perspective:1200px;perspective-origin:50% 40%}
+      .scene-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s ease-out}
+      .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+      .blob-v{width:340px;height:340px;background:var(--violet-soft);right:2%;top:6%}
+      .blob-l{width:150px;height:150px;background:var(--lime-soft);left:2%;bottom:16%}
+      .fcard{
+        position:absolute;background:var(--card);color:var(--card-ink);
+        border:2px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);
+        transform-style:preserve-3d;will-change:transform;
+      }
+      @media (prefers-color-scheme: dark){.fcard{border-color:rgba(244,243,236,.35)}}
+      .float-a{animation:floaty 6s ease-in-out infinite}
+      .float-b{animation:floaty 7.5s ease-in-out infinite reverse}
+      .float-c{animation:floaty 8.5s ease-in-out infinite}
+      @keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-14px}}
+
+      .pass{width:330px;right:0;top:7%;padding:0;overflow:hidden;z-index:2}
+      .pass-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 6px}
+      .pass-top .mono{font-size:.72rem;letter-spacing:.18em;color:var(--muted)}
+      .pass-name{padding:2px 20px 0;font-size:1.55rem;font-weight:900;letter-spacing:-.01em}
+      .pass-id{padding:0 20px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+      .pass-chip{display:inline-block;margin:12px 20px 16px;background:var(--lime);color:#101014;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+      .pass-strip{background:#101014;color:#f6f5ef;display:flex;align-items:center;gap:14px;padding:12px 20px}
+      .barcode{flex:0 0 110px;height:30px;background:repeating-linear-gradient(90deg,#f6f5ef 0 2px,transparent 2px 5px,#f6f5ef 5px 6px,transparent 6px 10px,#f6f5ef 10px 13px,transparent 13px 16px,#f6f5ef 16px 17px,transparent 17px 21px)}
+      .pass-strip .mono{font-size:.68rem;letter-spacing:.22em}
+      .admit{position:absolute;right:16px;bottom:62px;transform:rotate(-8deg);border:2px dashed var(--violet);color:var(--violet);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.72rem;letter-spacing:.2em;padding:5px 9px;border-radius:8px;background:var(--card)}
+
+      .prize-card{width:205px;left:0;top:0;padding:18px;z-index:3;background:#101014;color:#f6f5ef;border-color:#101014}
+      .prize-card .mono{font-size:.68rem;letter-spacing:.18em;color:#b9b9c0}
+      .prize-card .amt{font-size:2.1rem;font-weight:900;color:var(--lime);line-height:1.05;margin-top:6px}
+      .prize-card p{margin:6px 0 0;font-size:.86rem;color:#d8d8de;font-weight:500}
+
+      .team-card{width:250px;left:2%;bottom:5%;padding:16px 18px;z-index:3}
+      .team-card .mono{font-size:.68rem;letter-spacing:.16em;color:var(--muted)}
+      .team-card h4{margin:6px 0 10px;font-size:1.02rem;font-weight:800}
+      .avatars{display:flex;align-items:center}
+      .avatars .av{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--card);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;margin-left:-9px;color:#101014}
+      .avatars .av:first-child{margin-left:0}
+      .av1{background:var(--lime)}.av2{background:var(--violet);color:#fff}.av3{background:#ffb020}.av4{background:#39c2d7}
+      .avatars .more{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted)}
+
+      /* rotating cube */
+      .cube-zone{position:absolute;right:8%;bottom:2%;width:104px;height:104px;perspective:600px}
+      .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
+      @keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+      .cube .face{
+        position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+        background:color-mix(in srgb,var(--card) 88%,transparent);border:2px solid var(--ink);border-radius:10px;color:var(--card-ink);
+        backface-visibility:hidden;
+      }
+      .cube .f1{transform:rotateY(0deg) translateZ(52px)}
+      .cube .f2{transform:rotateY(90deg) translateZ(52px);background:var(--lime);color:#101014;border-color:#101014}
+      .cube .f3{transform:rotateY(180deg) translateZ(52px)}
+      .cube .f4{transform:rotateY(270deg) translateZ(52px);background:var(--violet);color:#fff;border-color:var(--violet)}
+      .cube .f5{transform:rotateX(90deg) translateZ(52px);font-size:1.3rem}
+      .cube .f6{transform:rotateX(-90deg) translateZ(52px);font-size:1.3rem}
+
+      /* ---------- marquee ---------- */
+      .marquee{background:#101014;color:#f6f5ef;overflow:hidden;padding:15px 0;border-block:2px solid #101014}
+      .marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 26s linear infinite}
+      .marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:1.02rem;white-space:nowrap;padding-right:.6em}
+      .marquee .st{color:var(--lime)}
+      @keyframes scrollx{to{transform:translateX(-50%)}}
+
+      /* ---------- sections ---------- */
+      section{padding:clamp(58px,8vw,104px) 0}
+      .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,48px)}
+      .sec-num{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;letter-spacing:.2em;color:var(--lime-deep);display:flex;align-items:center;gap:10px}
+      .sec-num::after{content:"";width:52px;height:2px;background:var(--lime);display:inline-block}
+      h2.sec-title{margin:12px 0 0;font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;max-width:16ch}
+      .sec-lede{max-width:38rem;color:var(--ink-soft);font-size:1.05rem;line-height:1.6;font-weight:500;margin:0}
+
+      /* reveal — content is visible by default; the animation only plays
+         when the observer marks the element in. Nothing can stay blank. */
+      .rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+      @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+      .rv-d1{animation-delay:.07s}.rv-d2{animation-delay:.14s}.rv-d3{animation-delay:.21s}
+
+      /* stats band */
+      .stats{background:var(--band);color:var(--band-ink);border-radius:22px;padding:clamp(30px,4.5vw,52px);display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+      .stat .num{font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:900;color:var(--lime-deep);line-height:1}
+      @media (prefers-color-scheme: light){.stat .num{color:var(--lime)}}
+      .stat .lbl{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+
+      /* hackathon cards */
+      .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .hcard{
+        background:var(--card);color:var(--card-ink);border:2px solid var(--ink);border-radius:var(--radius);
+        padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;
+        transform-style:preserve-3d;transition:box-shadow .2s ease;will-change:transform;
+      }
+      @media (prefers-color-scheme: dark){.hcard{border-color:rgba(244,243,236,.3)}}
+      .hcard:hover{box-shadow:var(--shadow)}
+      .hcard.featured{background:#101014;color:#f6f5ef;border-color:#101014}
+      .hcard .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .badge{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1.5px solid currentColor}
+      .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+      .badge-live{color:var(--lime-deep)}
+      .hcard.featured .badge-live{color:var(--lime)}
+      .badge-real{background:var(--lime);color:#101014;border-color:#101014}
+      .hcard h3{margin:2px 0 0;font-size:1.5rem;font-weight:900;text-transform:uppercase;line-height:1.05}
+      .hcard .prize{font-size:1.9rem;font-weight:900}
+      .hcard .prize small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+      .hcard .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+      .chip{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;padding:6px 10px;border-radius:8px;background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line)}
+      .hcard.featured .chip{background:#1d1d24;color:#d8d8de;border-color:#2c2c36}
+      .chip.hot{background:var(--lime-soft);color:var(--ink);border-color:transparent;font-weight:600}
+      .hcard.featured .chip.hot{background:var(--lime);color:#101014}
+      .demo-note{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);display:flex;gap:9px;align-items:center}
+      .demo-note .st{color:var(--lime-deep)}
+
+      /* steps */
+      .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+      .step{border:2px solid var(--ink);border-radius:var(--radius);padding:26px 22px;background:var(--card);color:var(--card-ink);position:relative;overflow:hidden}
+      @media (prefers-color-scheme: dark){.step{border-color:rgba(244,243,236,.3)}}
+      .step .n{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;color:var(--lime-deep)}
+      .step h3{margin:38px 0 8px;font-size:1.45rem;font-weight:900;text-transform:uppercase}
+      .step p{margin:0;color:var(--ink-soft);line-height:1.55;font-weight:500;font-size:.97rem}
+      .step.alt{background:var(--lime-soft)}
+      .step .arrow{position:absolute;top:22px;right:20px;font-weight:900;color:var(--muted)}
+
+      /* tracks */
+      .tracks{display:flex;flex-wrap:wrap;gap:14px}
+      .track{
+        flex:1 1 180px;border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--card);color:var(--card-ink);
+        display:flex;align-items:center;gap:14px;font-weight:900;text-transform:uppercase;font-size:1.12rem;
+        transition:transform .18s ease,background .18s ease;
+      }
+      @media (prefers-color-scheme: dark){.track{border-color:rgba(244,243,236,.3)}}
+      .track:hover{transform:translateY(-5px) rotate(-.6deg);background:var(--lime-soft)}
+      .track .t-num{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;color:var(--lime-deep)}
+      .track .t-ic{margin-left:auto;color:var(--violet);display:flex}
+
+      /* tools */
+      .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .tool{border:2px solid var(--ink);border-radius:var(--radius);padding:26px 24px;background:var(--card);color:var(--card-ink);transform-style:preserve-3d;will-change:transform;transition:box-shadow .2s ease}
+      @media (prefers-color-scheme: dark){.tool{border-color:rgba(244,243,236,.3)}}
+      .tool:hover{box-shadow:var(--shadow)}
+      .tool .ic{width:52px;height:52px;border-radius:14px;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+      .tool:nth-child(3n+2) .ic{background:var(--lime-soft);color:var(--lime-deep)}
+      .tool:nth-child(3n) .ic{background:var(--paper-2);color:var(--ink)}
+      .tool h3{margin:0 0 8px;font-size:1.28rem;font-weight:900}
+      .tool p{margin:0;color:var(--ink-soft);line-height:1.55;font-weight:500}
+
+      /* rewards */
+      .rewards{background:#101014;color:#f6f5ef;border-radius:26px;padding:clamp(32px,5vw,60px);position:relative;overflow:hidden}
+      .rewards h2{color:#f6f5ef}
+      .rewards .sec-num{color:var(--lime)}
+      .reward-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+      .reward{border:1.5px solid #2c2c36;border-radius:16px;padding:24px;background:#15151b}
+      .reward .r-amt{font-size:1.7rem;font-weight:900;color:var(--lime)}
+      .reward h3{margin:0 0 6px;font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+      .reward p{margin:0;color:#c6c6cd;line-height:1.55;font-weight:500;font-size:.97rem}
+
+      /* faq */
+      .faq-list{border-top:2px solid var(--ink)}
+      .faq{border-bottom:2px solid var(--ink)}
+      .faq button{
+        width:100%;background:none;border:none;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;
+        text-align:left;padding:22px 4px;font-size:clamp(1.02rem,2vw,1.25rem);font-weight:800;min-height:56px;
+      }
+      .faq .plus{flex:0 0 auto;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;transition:transform .3s ease,background .3s ease}
+      .faq.open .plus{transform:rotate(45deg);background:var(--lime)}
+      .faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}
+      .faq .ans p{margin:0;padding:0 4px 24px;color:var(--ink-soft);line-height:1.6;font-weight:500;max-width:46rem}
+
+      /* final cta */
+      .final{ text-align:center;position:relative;overflow:hidden}
+      .final h2{font-size:clamp(2.4rem,6.5vw,5rem);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em;margin:14px auto 0;max-width:20ch}
+      .final p{color:var(--ink-soft);font-size:1.1rem;font-weight:500;margin:20px auto 30px;max-width:34rem;line-height:1.6}
+      .final .big-star{font-size:2rem;color:var(--lime-deep);display:inline-block;animation:spinStar 9s linear infinite}
+      @keyframes spinStar{to{transform:rotate(360deg)}}
+
+      footer{border-top:2px solid var(--ink);padding:38px 0 46px}
+      .foot{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;justify-content:space-between}
+      .foot p{color:var(--muted);font-weight:500;max-width:26rem;line-height:1.6;margin:10px 0 0}
+      .foot-links{display:flex;gap:26px;flex-wrap:wrap}
+      .foot-links a{text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+      .foot-links a:hover{color:var(--lime-deep)}
+      .foot-base{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+
+      /* ---------- modal ---------- */
+      .overlay{
+        position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.62);backdrop-filter:blur(6px);
+        display:none;align-items:center;justify-content:center;padding:18px;
+      }
+      .overlay.open{display:flex}
+      .modal{
+        background:var(--card);color:var(--card-ink);width:min(440px,100%);border-radius:20px;border:2px solid var(--ink);
+        box-shadow:var(--shadow);max-height:92dvh;overflow:auto;animation:pop .28s cubic-bezier(.2,.9,.3,1.2);
+      }
+      @keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+      .modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0}
+      .modal-head h3{margin:0;font-size:1.3rem;font-weight:900;text-transform:uppercase}
+      .x-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:1.05rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+      .tabs{display:flex;gap:8px;padding:18px 24px 0}
+      .tabs button{flex:1;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:11px;font-weight:800;padding:10px;min-height:46px}
+      .tabs button.active{background:var(--ink);color:var(--paper)}
+      .mform{padding:20px 24px 26px;display:flex;flex-direction:column;gap:14px}
+      .mform label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+      .mform input{
+        width:100%;border:2px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-weight:600;
+        background:var(--paper);color:var(--ink);min-height:50px;
+      }
+      .mform input:focus{border-color:var(--violet);outline:none}
+      .mform .err{display:none;color:#d43a2f;font-size:.85rem;font-weight:600}
+      .mform .err.show{display:block}
+      .pass-result{display:none;padding:6px 24px 26px}
+      .pass-result.show{display:block}
+      .mini-pass{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+      .mini-pass .mp-body{padding:16px 18px 12px}
+      .mini-pass .mp-name{font-size:1.3rem;font-weight:900}
+      .mini-pass .mp-id{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted)}
+      .pass-result p{color:var(--ink-soft);font-weight:500;line-height:1.55}
+      .toast{
+        position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:120;background:#101014;color:#f6f5ef;
+        border:2px solid var(--lime);padding:13px 22px;border-radius:999px;font-weight:800;font-size:.95rem;
+        transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s ease,visibility .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center;
+        opacity:0;visibility:hidden;pointer-events:none;
+      }
+      .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+      /* ---------- responsive ---------- */
+      @media (max-width:1020px){
+        .cards,.tools{grid-template-columns:repeat(2,1fr)}
+        .steps{grid-template-columns:repeat(2,1fr)}
+        .stats{grid-template-columns:repeat(2,1fr)}
+      }
+      @media (max-width:860px){
+        .nav-links{display:none}
+        .nav-actions .btn-ghost{display:none}
+        .burger{display:flex}
+        .hero-grid{grid-template-columns:1fr}
+        .scene{height:460px;max-width:520px}
+      }
+      @media (max-width:560px){
+        .brand{font-size:.92rem;gap:7px}
+        .slashes i{height:19px;width:5px}
+        .nav-actions .btn-dark{padding:8px 11px;font-size:.82rem;white-space:nowrap}
+        .nav-in{gap:10px}
+        .cards,.tools,.steps,.reward-grid{grid-template-columns:1fr}
+        .stats{grid-template-columns:repeat(2,1fr);gap:22px}
+        .scene{height:512px}
+        .pass{width:min(308px,90%);right:0;top:138px}
+        .prize-card{width:188px;padding:14px 16px}
+        .prize-card .amt{font-size:1.65rem}
+        .team-card{width:224px;left:0;bottom:0;padding:13px 15px}
+        .cube-zone{width:76px;height:76px;right:0;bottom:6px}
+        .cube .face{font-size:.6rem}
+        .cube .f1{transform:rotateY(0deg) translateZ(38px)}
+        .cube .f2{transform:rotateY(90deg) translateZ(38px)}
+        .cube .f3{transform:rotateY(180deg) translateZ(38px)}
+        .cube .f4{transform:rotateY(270deg) translateZ(38px)}
+        .cube .f5{transform:rotateX(90deg) translateZ(38px)}
+        .cube .f6{transform:rotateX(-90deg) translateZ(38px)}
+        .nav-actions .btn-dark{padding:8px 13px}
+        .hero-ctas .btn{flex:1 1 auto}
+      }
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+        html{scroll-behavior:auto}
+        .rv{opacity:1;transform:none}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="CampusCode home">
+          <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
+          CAMPUSCODE
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#hackathons">Hackathons</a>
+          <a href="#how">How it works</a>
+          <a href="#tracks">Tracks</a>
+          <a href="#tools">Tools</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="user-chip" id="userChip"><span class="avatar" id="userAvatar">K</span><span id="userName">Builder</span></span>
+          <button class="btn btn-ghost btn-sm" data-open-modal="login" id="loginBtn">Log in</button>
+          <button class="btn btn-dark btn-sm" data-open-modal="register" id="joinBtn">Join CampusCode</button>
+        </div>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#hackathons">Hackathons</a>
+        <a href="#how">How it works</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#tools">Tools</a>
+        <a href="#faq">FAQ</a>
+        <div class="mm-actions">
+          <button class="btn btn-ghost" data-open-modal="login" style="flex:1">Log in</button>
+          <button class="btn btn-dark" data-open-modal="register" style="flex:1">Join CampusCode</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <div class="hero grid-bg" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker"><span class="dot"></span> AI-powered hackathon platform</span>
+          <h1 class="mega">Build.<br />Compete.<br /><span class="hl">Ship.</span></h1>
+          <p class="hero-sub">A digital arena for students who don't just have ideas. They build them.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-dark" href="#hackathons">Explore hackathons →</a>
+            <button class="btn btn-lime" data-open-modal="register">Join CampusCode</button>
+          </div>
+          <div class="hero-meta">
+            <span><b>7</b> open hackathons</span>
+            <span><span class="star">✦</span> <b>₹4.2L</b> in prizes</span>
+            <span><span class="star">✦</span> Solo-friendly</span>
+          </div>
+        </div>
+
+        <div class="scene" id="scene" aria-hidden="true">
+          <div class="scene-inner" id="sceneInner">
+            <div class="blob blob-v"></div>
+            <div class="blob blob-l"></div>
+
+            <div class="fcard prize-card float-b" data-depth="14">
+              <span class="mono">REBUILD '26 ✦ PRIZE POOL</span>
+              <div class="amt">₹15,000</div>
+              <p>Solo · Online · 06–07 Nov</p>
+            </div>
+
+            <div class="fcard pass float-a" data-depth="7">
+              <div class="admit">ADMIT ONE</div>
+              <div class="pass-top">
+                <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">STUDENT PASS</span>
+              </div>
+              <div class="pass-name">Your name here</div>
+              <div class="pass-id">CC-2026-0001</div>
+              <span class="pass-chip">ARENA ACCESS ✦</span>
+              <div class="pass-strip">
+                <div class="barcode"></div>
+                <span class="mono">BUILD / COMPETE / SHIP</span>
+              </div>
+            </div>
+
+            <div class="fcard team-card float-c" data-depth="20">
+              <span class="mono">HACKMATE ✦ TEAM UP</span>
+              <h4>Find your people</h4>
+              <div class="avatars">
+                <span class="av av1">A</span><span class="av av2">R</span><span class="av av3">S</span><span class="av av4">M</span>
+                <span class="more">matched by skill</span>
+              </div>
+            </div>
+
+            <div class="cube-zone" data-depth="10">
+              <div class="cube">
+                <div class="face f1">Build</div>
+                <div class="face f2">Compete</div>
+                <div class="face f3">Ship</div>
+                <div class="face f4">✦ CC ✦</div>
+                <div class="face f5">✦</div>
+                <div class="face f6">✦</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Ideas <span class="st">✦</span> People <span class="st">✦</span> Products <span class="st">✦</span> Innovation <span class="st">✦</span> Community <span class="st">✦</span>&nbsp;</span>
+        <span>Ideas <span class="st">✦</span> People <span class="st">✦</span> Products <span class="st">✦</span> Innovation <span class="st">✦</span> Community <span class="st">✦</span>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ================= STATS ================= -->
+    <section style="padding-bottom:0">
+      <div class="wrap">
+        <div class="stats rv">
+          <div class="stat"><div class="num"><span class="count" data-target="7">7</span></div><div class="lbl">Open hackathons</div></div>
+          <div class="stat"><div class="num">₹<span class="count" data-target="4.2" data-dec="1">4.2</span>L</div><div class="lbl">In prizes</div></div>
+          <div class="stat"><div class="num"><span class="count" data-target="5">5</span></div><div class="lbl">Tracks to enter</div></div>
+          <div class="stat"><div class="num"><span class="count" data-target="6">6</span></div><div class="lbl">Platform tools</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HACKATHONS ================= -->
+    <section id="hackathons">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-num">01 / LIVE HACKATHONS</div>
+            <h2 class="sec-title">Pick your arena</h2>
+          </div>
+          <p class="sec-lede">Seven hackathons open right now, ₹4.2L in prizes across them. Every round, result and shortlist lives in one place — no lost Google Forms, no chaos.</p>
+        </div>
+
+        <div class="cards">
+          <article class="hcard featured tilt rv">
+            <div class="row">
+              <span class="badge badge-real">● The real event</span>
+              <span class="mono" style="font-size:.75rem;opacity:.7">06–07 NOV</span>
+            </div>
+            <h3>ReBuild '26</h3>
+            <div class="prize"><small>Prize pool</small>₹15,000</div>
+            <div class="meta">
+              <span class="chip">Solo</span><span class="chip">Online</span><span class="chip hot">Beginner friendly</span><span class="chip">Entry ₹50 on Unstop</span>
+            </div>
+          </article>
+
+          <article class="hcard tilt rv rv-d1">
+            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">AI</span></div>
+            <h3>AI Innovation</h3>
+            <div class="prize"><small>Prize pool</small>₹50,000</div>
+            <div class="meta"><span class="chip">Team 2–4</span><span class="chip">Online</span></div>
+          </article>
+
+          <article class="hcard tilt rv rv-d2">
+            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">48 HRS</span></div>
+            <h3>HealthStack 48</h3>
+            <div class="prize"><small>Prize pool</small>₹1.5L</div>
+            <div class="meta"><span class="chip">Team 2–5</span><span class="chip">Health tech</span></div>
+          </article>
+
+          <article class="hcard tilt rv">
+            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">WEB</span></div>
+            <h3>Future Web</h3>
+            <div class="prize"><small>Prize pool</small>₹1L</div>
+            <div class="meta"><span class="chip">Team 2–4</span><span class="chip">Online</span></div>
+          </article>
+
+          <article class="hcard tilt rv rv-d1">
+            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">SPRINT</span></div>
+            <h3>Bharat Build Sprint</h3>
+            <div class="prize"><small>Prize pool</small>₹40,000</div>
+            <div class="meta"><span class="chip">Team 1–3</span><span class="chip">Online</span></div>
+          </article>
+
+          <article class="hcard tilt rv rv-d2">
+            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">OPEN SOURCE</span></div>
+            <h3>Ship It: Open Source</h3>
+            <div class="prize"><small>Prize pool</small>₹30,000</div>
+            <div class="meta"><span class="chip">Team 1–3</span><span class="chip">Online</span></div>
+          </article>
+        </div>
+
+        <p class="demo-note rv"><span class="st">✦</span> Only ReBuild '26 is a real event. Other cards are demo data.</p>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-num">02 / HOW IT WORKS</div>
+            <h2 class="sec-title">Four moves. One pass.</h2>
+          </div>
+          <p class="sec-lede">From finding a challenge to standing in the arena — the whole journey runs on your CampusCode pass.</p>
+        </div>
+        <div class="steps">
+          <div class="step rv"><span class="n">01</span><span class="arrow">→</span><h3>Discover</h3><p>Find a challenge that makes you want to build.</p></div>
+          <div class="step alt rv rv-d1"><span class="n">02</span><span class="arrow">→</span><h3>Team up</h3><p>HackMate finds teammates by skill — or fly solo where the format allows it.</p></div>
+          <div class="step rv rv-d2"><span class="n">03</span><span class="arrow">→</span><h3>Build</h3><p>Turn your idea into something people can actually use.</p></div>
+          <div class="step alt rv rv-d3"><span class="n">04</span><span class="arrow">✦</span><h3>Ship</h3><p>Submit your work and take it to the arena.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRACKS ================= -->
+    <section id="tracks" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-num">03 / TRACKS</div>
+            <h2 class="sec-title">Five ways in</h2>
+          </div>
+          <p class="sec-lede">Code, design, or pure brainpower — there's a track with your name on it.</p>
+        </div>
+        <div class="tracks rv">
+          <div class="track"><span class="t-num">T—01</span> AI <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
+          <div class="track"><span class="t-num">T—02</span> Web <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></span></div>
+          <div class="track"><span class="t-num">T—03</span> Design <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a4.6 4.6 0 0 0-6.5-6.5L5 13v6h7z"/><path d="M14.5 6.5l3 3"/></svg></span></div>
+          <div class="track"><span class="t-num">T—04</span> Smart Tech <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></span></div>
+          <div class="track"><span class="t-num">T—05</span> Quiz <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS ================= -->
+    <section id="tools" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-num">04 / PLATFORM TOOLS</div>
+            <h2 class="sec-title">Built into the arena</h2>
+          </div>
+          <p class="sec-lede">Six tools that run the boring parts of a hackathon — screening, teaming, rules, rounds, certificates — so you can just build.</p>
+        </div>
+        <div class="tools">
+          <article class="tool tilt rv">
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5A5 5 0 0 0 5 8.5c-1.2.7-2 2-2 3.5a5 5 0 0 0 3 4.6A5 5 0 0 0 11 21c.6 0 1-.4 1-1V5c0-.8-1.1-1.5-2.5-1.5z"/><path d="M14.5 3.5A5 5 0 0 1 19 8.5c1.2.7 2 2 2 3.5a5 5 0 0 1-3 4.6A5 5 0 0 1 13 21c-.6 0-1-.4-1-1"/></svg></div>
+            <h3>IdeaCheck</h3>
+            <p>AI screening that tells you how original your idea is — before you write a single line of code.</p>
+          </article>
+          <article class="tool tilt rv rv-d1">
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg></div>
+            <h3>HackMate</h3>
+            <p>Find teammates by skill or CampusCode ID. No team? No problem — your people are already here.</p>
+          </article>
+          <article class="tool tilt rv rv-d2">
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg></div>
+            <h3>RuleBot</h3>
+            <p>Ask the rules anything and get instant answers. No digging through PDFs at 2 AM.</p>
+          </article>
+          <article class="tool tilt rv">
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+            <h3>Live rounds</h3>
+            <p>Every round, result and shortlist in one place, updated live as judges decide.</p>
+          </article>
+          <article class="tool tilt rv rv-d1">
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.8 14 7.5 22l4.5-2.7L16.5 22 15.2 14"/></svg></div>
+            <h3>Certificates</h3>
+            <p>Verifiable certificates, issued the day results land. Anyone can check them — anywhere.</p>
+          </article>
+          <article class="tool tilt rv rv-d2">
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M7 14h6"/><path d="M16.5 10.5h2v2h-2zM16.5 14.5h2v2h-2z" fill="currentColor" stroke="none"/></svg></div>
+            <h3>Digital ID</h3>
+            <p>Your builder ID card with a QR code — one identity across every CampusCode event.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REWARDS ================= -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="rewards rv">
+          <div class="sec-num">05 / NO MATTER WHAT</div>
+          <h2 class="sec-title" style="color:#f6f5ef">You win even if you don't</h2>
+          <div class="reward-grid">
+            <div class="reward">
+              <div class="r-amt">₹15,000 + ₹3,000</div>
+              <h3>Real prize money</h3>
+              <p>ReBuild '26 pays ₹15,000 to the winner and ₹3,000 to the runner-up. Show up, ship something, get paid.</p>
+            </div>
+            <div class="reward">
+              <div class="r-amt">PPI ✦</div>
+              <h3>Interview + internship</h3>
+              <p>A pre-placement interview and an internship opportunity for standout builders — your hackathon becomes your shortlist.</p>
+            </div>
+            <div class="reward">
+              <div class="r-amt">Verified ✓</div>
+              <h3>A certificate that checks out</h3>
+              <p>A verifiable participation certificate for everyone who submits — one anyone can validate online.</p>
+            </div>
+            <div class="reward">
+              <div class="r-amt">Live ↗</div>
+              <h3>A project on your profile</h3>
+              <p>You leave with a live project to show on your profile — proof of work, not just a line on a resume.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-num">06 / FIRST-TIMERS</div>
+            <h2 class="sec-title">Questions, answered</h2>
+          </div>
+          <p class="sec-lede">New to hackathons? Start here. All deadlines on CampusCode are in IST.</p>
+        </div>
+        <div class="faq-list rv">
+          <div class="faq">
+            <button aria-expanded="false">Do I need a team?<span class="plus">+</span></button>
+            <div class="ans"><p>No. ReBuild '26 is a solo event, so you can enter completely on your own. For team events, HackMate helps you find people by skill or CampusCode ID.</p></div>
+          </div>
+          <div class="faq">
+            <button aria-expanded="false">Is it free?<span class="plus">+</span></button>
+            <div class="ans"><p>Your CampusCode account is free. ReBuild '26 itself costs ₹50 to enter, paid on Unstop.</p></div>
+          </div>
+          <div class="faq">
+            <button aria-expanded="false">I'm a beginner — is this for me?<span class="plus">+</span></button>
+            <div class="ans"><p>Yes. Look for the “Beginner friendly” badge — ReBuild '26 carries it. Plenty of builders ship their very first project here.</p></div>
+          </div>
+          <div class="faq">
+            <button aria-expanded="false">Who can join?<span class="plus">+</span></button>
+            <div class="ans"><p>All college students. If you're enrolled and you like building things, you belong in the arena.</p></div>
+          </div>
+          <div class="faq">
+            <button aria-expanded="false">What do I submit?<span class="plus">+</span></button>
+            <div class="ans"><p>A live link to your working project. A GitHub repo is optional — nice to have, not required.</p></div>
+          </div>
+          <div class="faq">
+            <button aria-expanded="false">When do I get my certificate?<span class="plus">+</span></button>
+            <div class="ans"><p>After results are announced — certificates are issued the day results land, and everyone who submitted gets one.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final grid-bg" style="padding-top:20px">
+      <div class="wrap">
+        <span class="big-star" aria-hidden="true">✦</span>
+        <h2>Your next project starts here.</h2>
+        <p>Create your CampusCode pass in under a minute and step into the arena.</p>
+        <button class="btn btn-lime" data-open-modal="register" style="font-size:1.05rem;padding:14px 30px">Get your pass →</button>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="#top"><span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span> CAMPUSCODE</a>
+            <p>The AI-powered hackathon platform for students, organizers and administrators.</p>
+          </div>
+          <div class="foot-links">
+            <a href="#hackathons">Hackathons</a>
+            <a href="#how">How it works</a>
+            <a href="#tools">Tools</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://github.com/Koushikthatipelli/CampusCode" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 CAMPUSCODE ✦ BUILD / COMPETE / SHIP</span>
+          <span>ALL DEADLINES IN IST</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= MODAL ================= -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Join CampusCode</h3>
+          <button class="x-btn" id="closeModal" aria-label="Close">✕</button>
+        </div>
+        <div class="tabs" role="tablist">
+          <button id="tabLogin" role="tab">Log in</button>
+          <button id="tabRegister" role="tab" class="active">Create account</button>
+        </div>
+
+        <form class="mform" id="loginForm" novalidate style="display:none">
+          <div>
+            <label for="liEmail">Email</label>
+            <input id="liEmail" type="email" autocomplete="email" placeholder="you@college.edu" />
+          </div>
+          <div>
+            <label for="liPass">Password</label>
+            <input id="liPass" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <p class="err" id="liErr">Enter a valid email and a password of 6+ characters.</p>
+          <button class="btn btn-dark" type="submit" style="width:100%">Log in →</button>
+        </form>
+
+        <form class="mform" id="registerForm" novalidate>
+          <div>
+            <label for="rgName">Full name</label>
+            <input id="rgName" type="text" autocomplete="name" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="rgEmail">Email</label>
+            <input id="rgEmail" type="email" autocomplete="email" placeholder="you@college.edu" />
+          </div>
+          <div>
+            <label for="rgPass">Password</label>
+            <input id="rgPass" type="password" autocomplete="new-password" placeholder="6+ characters" />
+          </div>
+          <p class="err" id="rgErr">Add your name, a valid email and a password of 6+ characters.</p>
+          <button class="btn btn-lime" type="submit" style="width:100%">Create my pass ✦</button>
+        </form>
+
+        <div class="pass-result" id="passResult">
+          <div class="mini-pass">
+            <div class="mp-body">
+              <div class="mp-name" id="mpName">Builder</div>
+              <div class="mp-id" id="mpId">CC-2026-0000</div>
+              <span class="pass-chip" style="margin:12px 0 4px">ARENA ACCESS ✦</span>
+            </div>
+            <div class="pass-strip">
+              <div class="barcode"></div>
+              <span class="mono">BUILD / COMPETE / SHIP</span>
+            </div>
+          </div>
+          <p>That's your CampusCode pass — created right here in your browser. You're in the arena. ✦</p>
+          <button class="btn btn-dark" id="passDone" style="width:100%">Start exploring →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function(){
+        "use strict";
+        var fine = window.matchMedia("(pointer: fine)").matches;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- mobile menu ---------- */
+        var burger = document.getElementById("burger");
+        var mobileMenu = document.getElementById("mobileMenu");
+        burger.addEventListener("click", function(){
+          var open = mobileMenu.classList.toggle("open");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        mobileMenu.querySelectorAll("a").forEach(function(a){
+          a.addEventListener("click", function(){ mobileMenu.classList.remove("open"); });
+        });
+
+        /* ---------- scroll reveal ---------- */
+        var rvEls = document.querySelectorAll(".rv");
+        if ("IntersectionObserver" in window && !reduced){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12 });
+          rvEls.forEach(function(el){ io.observe(el); });
+        } else {
+          rvEls.forEach(function(el){ el.classList.add("in"); });
+        }
+
+        /* ---------- animated counters ---------- */
+        function animateCount(el){
+          var target = parseFloat(el.getAttribute("data-target"));
+          var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+          if (el.dataset.done) return;
+          el.dataset.done = "1";
+          if (reduced){ el.textContent = target.toFixed(dec); return; }
+          var start = null, dur = 1400;
+          function tick(ts){
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(dec);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+        var counters = document.querySelectorAll(".count");
+        if ("IntersectionObserver" in window){
+          var cio = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+            });
+          }, { threshold: 0.4 });
+          counters.forEach(function(c){ cio.observe(c); });
+        } else {
+          counters.forEach(animateCount);
+        }
+
+        /* Safety net: if an observer never fires (odd webviews, captures),
+           still run the counters once after a beat. */
+        setTimeout(function(){ counters.forEach(animateCount); }, 2200);
+
+        /* ---------- hero 3D parallax (desktop pointer only) ---------- */
+        var scene = document.getElementById("scene");
+        var inner = document.getElementById("sceneInner");
+        if (scene && fine && !reduced){
+          var layers = inner.querySelectorAll("[data-depth]");
+          scene.addEventListener("pointermove", function(ev){
+            var r = scene.getBoundingClientRect();
+            var x = (ev.clientX - r.left) / r.width - 0.5;
+            var y = (ev.clientY - r.top) / r.height - 0.5;
+            inner.style.transform = "rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg)";
+            layers.forEach(function(l){
+              var d = parseFloat(l.getAttribute("data-depth"));
+              l.style.translate = (-x * d) + "px " + (-y * d) + "px";
+            });
+          });
+          scene.addEventListener("pointerleave", function(){
+            inner.style.transform = "";
+            layers.forEach(function(l){ l.style.translate = ""; });
+          });
+        }
+
+        /* ---------- tilt cards (desktop pointer only) ---------- */
+        if (fine && !reduced){
+          document.querySelectorAll(".tilt").forEach(function(card){
+            card.addEventListener("pointermove", function(ev){
+              var r = card.getBoundingClientRect();
+              var x = (ev.clientX - r.left) / r.width - 0.5;
+              var y = (ev.clientY - r.top) / r.height - 0.5;
+              card.style.transform = "perspective(800px) rotateY(" + (x * 9) + "deg) rotateX(" + (-y * 9) + "deg) translateY(-4px)";
+            });
+            card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+          });
+        }
+
+        /* ---------- FAQ accordion ---------- */
+        document.querySelectorAll(".faq").forEach(function(item){
+          var btn = item.querySelector("button");
+          var ans = item.querySelector(".ans");
+          btn.addEventListener("click", function(){
+            var isOpen = item.classList.contains("open");
+            document.querySelectorAll(".faq.open").forEach(function(o){
+              o.classList.remove("open");
+              o.querySelector(".ans").style.maxHeight = "0px";
+              o.querySelector("button").setAttribute("aria-expanded", "false");
+            });
+            if (!isOpen){
+              item.classList.add("open");
+              ans.style.maxHeight = ans.scrollHeight + "px";
+              btn.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+
+        /* ---------- modal ---------- */
+        var overlay = document.getElementById("overlay");
+        var loginForm = document.getElementById("loginForm");
+        var registerForm = document.getElementById("registerForm");
+        var passResult = document.getElementById("passResult");
+        var tabLogin = document.getElementById("tabLogin");
+        var tabRegister = document.getElementById("tabRegister");
+        var modalTitle = document.getElementById("modalTitle");
+        var lastFocus = null;
+
+        function showTab(which){
+          passResult.classList.remove("show");
+          if (which === "login"){
+            loginForm.style.display = "flex";
+            registerForm.style.display = "none";
+            tabLogin.classList.add("active");
+            tabRegister.classList.remove("active");
+            modalTitle.textContent = "Welcome back";
+          } else {
+            registerForm.style.display = "flex";
+            loginForm.style.display = "none";
+            tabRegister.classList.add("active");
+            tabLogin.classList.remove("active");
+            modalTitle.textContent = "Join CampusCode";
+          }
+        }
+        function openModal(which){
+          lastFocus = document.activeElement;
+          showTab(which || "register");
+          overlay.classList.add("open");
+          document.body.style.overflow = "hidden";
+          var first = overlay.querySelector("input:not([style*='display: none'])");
+          setTimeout(function(){
+            var target = (which === "login") ? document.getElementById("liEmail") : document.getElementById("rgName");
+            if (target) target.focus();
+          }, 60);
+        }
+        function closeModal(){
+          overlay.classList.remove("open");
+          document.body.style.overflow = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        document.querySelectorAll("[data-open-modal]").forEach(function(b){
+          b.addEventListener("click", function(){
+            mobileMenu.classList.remove("open");
+            openModal(b.getAttribute("data-open-modal"));
+          });
+        });
+        document.getElementById("closeModal").addEventListener("click", closeModal);
+        overlay.addEventListener("click", function(ev){ if (ev.target === overlay) closeModal(); });
+        document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
+        tabLogin.addEventListener("click", function(){ showTab("login"); });
+        tabRegister.addEventListener("click", function(){ showTab("register"); });
+
+        /* ---------- toast + signed-in state ---------- */
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+        }
+        function setSignedIn(name){
+          var chip = document.getElementById("userChip");
+          document.getElementById("userName").textContent = name.split(" ")[0];
+          document.getElementById("userAvatar").textContent = name.trim().charAt(0).toUpperCase() || "B";
+          chip.style.display = "inline-flex";
+          document.getElementById("loginBtn").style.display = "none";
+          document.getElementById("joinBtn").textContent = "My pass ✦";
+        }
+        function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+        loginForm.addEventListener("submit", function(ev){
+          ev.preventDefault();
+          var email = document.getElementById("liEmail").value.trim();
+          var pass = document.getElementById("liPass").value;
+          var err = document.getElementById("liErr");
+          if (!validEmail(email) || pass.length < 6){ err.classList.add("show"); return; }
+          err.classList.remove("show");
+          var name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+          setSignedIn(name);
+          closeModal();
+          showToast("Welcome back, " + name.split(" ")[0] + " ✦ You're signed in.");
+        });
+
+        registerForm.addEventListener("submit", function(ev){
+          ev.preventDefault();
+          var name = document.getElementById("rgName").value.trim();
+          var email = document.getElementById("rgEmail").value.trim();
+          var pass = document.getElementById("rgPass").value;
+          var err = document.getElementById("rgErr");
+          if (name.length < 2 || !validEmail(email) || pass.length < 6){ err.classList.add("show"); return; }
+          err.classList.remove("show");
+          var idNum = Math.floor(1000 + Math.random() * 9000);
+          document.getElementById("mpName").textContent = name;
+          document.getElementById("mpId").textContent = "CC-2026-" + idNum;
+          loginForm.style.display = "none";
+          registerForm.style.display = "none";
+          passResult.classList.add("show");
+          modalTitle.textContent = "Pass created ✦";
+          setSignedIn(name);
+        });
+        document.getElementById("passDone").addEventListener("click", function(){
+          closeModal();
+          showToast("Pass created ✦ See you in the arena.");
+          document.getElementById("hackathons").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        });
+      })();
+    </script>
+  </body>
+</html>
