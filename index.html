@@ -1,1071 +1,1155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="CampusCode — the AI-powered hackathon platform for students. Build. Compete. Ship." />
-    <link rel="icon" href="data:," />
-    <title>CampusCode — Build. Compete. Ship.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root{
-        --paper:#f6f5ef;
-        --paper-2:#efeee5;
-        --ink:#101014;
-        --ink-soft:#3c3d44;
-        --muted:#62636b;
-        --card:#ffffff;
-        --card-ink:#101014;
-        --lime:#a6e22e;
-        --lime-deep:#7fba0d;
-        --lime-soft:#eefbc8;
-        --violet:#7c5cff;
-        --violet-soft:#e7e1ff;
-        --line:rgba(16,16,20,.14);
-        --grid-line:rgba(16,16,20,.055);
-        --band:#101014;
-        --band-ink:#f6f5ef;
-        --shadow:0 24px 48px -18px rgba(16,16,20,.28);
-        --radius:18px;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --paper:#0d0d10;
-          --paper-2:#121216;
-          --ink:#f4f3ec;
-          --ink-soft:#c9c9cf;
-          --muted:#9a9aa3;
-          --card:#17171d;
-          --card-ink:#f4f3ec;
-          --lime-soft:#26350c;
-          --violet-soft:#241d47;
-          --line:rgba(244,243,236,.16);
-          --grid-line:rgba(244,243,236,.05);
-          --band:#f4f3ec;
-          --band-ink:#101014;
-          --shadow:0 24px 48px -18px rgba(0,0,0,.7);
-        }
-      }
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
-      body{
-        margin:0;
-        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-        background:var(--paper);
-        color:var(--ink);
-        -webkit-font-smoothing:antialiased;
-        overflow-x:hidden;
-      }
-      ::selection{background:var(--lime);color:#101014}
-      .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-      a{color:inherit}
-      button{font-family:inherit;cursor:pointer}
-      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
-      :focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:6px}
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCode — Build. Compete. Ship.</title>
+<meta name="description" content="CampusCode is the AI-powered hackathon management platform for students, organizers and administrators. The digital home for student innovation — Chennai, India.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<style>
+:root{
+  --bg:#ffffff;
+  --paper:#fafaf4;
+  --paper2:#f4f4ec;
+  --ink:#101010;
+  --ink2:#3d3d38;
+  --muted:#6d6d64;
+  --line:#e6e6da;
+  --line2:#d9d9cb;
+  --lime:#b7e62e;
+  --lime-deep:#7fb800;
+  --lime-soft:#f0fbd6;
+  --card:#ffffff;
+  --shadow:0 24px 60px rgba(23,32,4,.10),0 4px 14px rgba(23,32,4,.06);
+  --shadow-sm:0 10px 30px rgba(23,32,4,.08),0 2px 6px rgba(23,32,4,.05);
+  --r:18px;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  font-family:'Archivo',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+::selection{background:var(--lime);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.mono{font-family:'Space Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.grid-bg{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to right,rgba(16,16,16,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(16,16,16,.045) 1px,transparent 1px);
+  background-size:72px 72px;
+}
 
-      .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+/* ---------- NAV ---------- */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+.logo-bars{display:flex;gap:3px}
+.logo-bars i{display:block;width:6px;height:26px;background:var(--ink);transform:skewX(-14deg);border-radius:2px}
+.logo-bars i:nth-child(2){background:var(--lime-deep)}
+.logo-bars i:nth-child(3){background:var(--lime)}
+.logo small{display:block;font-family:'Space Mono',monospace;font-weight:400;font-size:9px;letter-spacing:.34em;color:var(--muted)}
+.logo .lname{font-size:19px;line-height:1;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;margin-left:auto}
+.nav-links a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);padding:10px 2px;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:4px;height:3px;width:0;background:var(--lime);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;gap:10px;margin-left:8px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:2px solid var(--ink);border-radius:999px;
+  font-weight:800;font-size:14px;letter-spacing:.02em;
+  padding:0 22px;min-height:46px;transition:transform .18s,box-shadow .18s,background .18s;
+  background:var(--bg);color:var(--ink);white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-lime{background:var(--lime);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-lime:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-ghost:hover{background:var(--paper2)}
+.menu-btn{display:none;width:46px;height:46px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:20px;line-height:1}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 24px 18px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 4px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:none}
 
-      /* ---------- grid backdrop ---------- */
-      .grid-bg{
-        background-image:
-          linear-gradient(var(--grid-line) 1px,transparent 1px),
-          linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
-        background-size:56px 56px;
-      }
+/* ---------- HERO ---------- */
+.hero{padding:26px 0 84px;position:relative}
+.hero-strip{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);
+  padding:10px 0 26px;
+}
+.hero-strip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime-deep);margin-right:8px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(127,184,0,.45)}50%{box-shadow:0 0 0 7px rgba(127,184,0,0)}}
+.hero-label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.hero h1{
+  font-size:clamp(64px,16.5vw,212px);
+  line-height:.78;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;
+  padding:0 6px;margin-left:-6px;
+}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1px #777}
+.hero-sub{font-size:clamp(19px,2.4vw,26px);font-weight:600;max-width:640px;margin-top:28px;color:var(--ink)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn-explore{
+  background:#fff;border:1px solid var(--line2);border-radius:4px;
+  font-family:'Space Mono',monospace;font-weight:400;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+  min-height:50px;padding:0 26px;box-shadow:none;
+}
+.btn-explore:hover{border-color:var(--ink)}
+.hero-foot{
+  display:flex;align-items:center;gap:22px;margin-top:70px;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+}
+.hero-foot .scroll-line{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.hero-foot .scroll-line::after{content:"";position:absolute;inset:0;background:var(--ink);animation:scrollLine 2.4s ease-in-out infinite}
+@keyframes scrollLine{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
-      /* ---------- nav ---------- */
-      header.nav{
-        position:sticky;top:0;z-index:60;
-        background:color-mix(in srgb,var(--paper) 88%,transparent);
-        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-        border-bottom:1px solid var(--line);
-      }
-      .nav-in{display:flex;align-items:center;gap:20px;height:68px}
-      .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.02em;font-size:1.06rem}
-      .slashes{display:inline-flex;gap:3px;transform:skewX(-14deg)}
-      .slashes i{display:block;width:6px;height:22px;background:var(--ink)}
-      .slashes i:nth-child(2){background:var(--violet)}
-      .slashes i:nth-child(3){background:var(--lime)}
-      .nav-links{display:flex;gap:4px;margin-left:auto}
-      .nav-links a{
-        text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-soft);
-        padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
-      }
-      .nav-links a:hover{color:var(--ink);background:var(--paper-2)}
-      .nav-actions{display:flex;gap:10px;align-items:center;margin-left:8px}
-      .btn{
-        display:inline-flex;align-items:center;justify-content:center;gap:8px;
-        border-radius:12px;border:2px solid var(--ink);font-weight:800;font-size:.98rem;
-        padding:10px 20px;min-height:48px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
-        background:transparent;color:var(--ink);
-      }
-      .btn-dark{background:var(--ink);color:var(--paper)}
-      .btn-dark:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--lime)}
-      .btn-ghost:hover{background:var(--paper-2)}
-      .btn-lime{background:var(--lime);border-color:#101014;color:#101014}
-      .btn-lime:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #101014}
-      .btn-sm{min-height:44px;padding:8px 16px;font-size:.92rem}
-      .burger{display:none;margin-left:auto;background:none;border:2px solid var(--ink);border-radius:10px;width:46px;height:46px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-      .burger span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px}
-      .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px clamp(18px,4vw,44px) 18px}
-      .mobile-menu.open{display:block}
-      .mobile-menu a{display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none;border-bottom:1px dashed var(--line)}
-      .mobile-menu a:last-of-type{border-bottom:none}
-      .mobile-menu .mm-actions{display:flex;gap:10px;margin-top:12px}
-      .user-chip{display:none;align-items:center;gap:9px;font-weight:800;font-size:.92rem}
-      .user-chip .avatar{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#101014;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid var(--ink)}
+/* hero 3D stage */
+.stage{position:relative;margin-top:64px;perspective:1400px;min-height:520px}
+.pass{
+  position:relative;background:var(--card);border:2px solid var(--ink);border-radius:22px;
+  box-shadow:var(--shadow);max-width:780px;overflow:hidden;
+  transform-style:preserve-3d;will-change:transform;
+}
+.pass-main{padding:30px 34px 26px;padding-right:230px}
+.pass-top{display:flex;justify-content:space-between;gap:12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px}
+.pass-big{font-size:clamp(44px,7vw,84px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.01em;margin:20px 0 6px}
+.pass-big span{color:var(--lime-deep)}
+.pass-tag{font-size:17px;color:var(--ink2);max-width:440px}
+.pass-route{display:flex;align-items:center;gap:14px;margin:26px 0 6px}
+.pass-route .fromto{font-weight:900;font-size:26px;text-transform:uppercase}
+.pass-route .lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.route-line{flex:1;height:2px;background:repeating-linear-gradient(to right,var(--ink) 0 8px,transparent 8px 15px);position:relative;min-width:40px}
+.route-line::after{content:"➤";position:absolute;right:-2px;top:50%;transform:translateY(-54%);font-size:12px;color:var(--lime-deep)}
+.pass-fields{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:20px}
+.pass-fields div{padding:14px 16px 4px;border-left:1px solid var(--line)}
+.pass-fields div:first-child{border-left:none;padding-left:0}
+.pass-fields .k{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.pass-fields .v{font-weight:800;font-size:17px;text-transform:uppercase;margin-top:3px}
+.pass-stub{
+  position:absolute;top:0;right:0;bottom:0;width:196px;
+  border-left:2px dashed var(--line2);background:var(--lime-soft);
+  padding:24px 20px;display:flex;flex-direction:column;gap:14px;
+}
+.pass-stub .k{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.pass-stub .v{font-weight:900;font-size:20px;text-transform:uppercase}
+.barcode{height:52px;margin-top:auto;background:repeating-linear-gradient(to right,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 12px,var(--ink) 12px 15px,transparent 15px 18px)}
+.spin-badge{width:104px;height:104px;margin:2px auto 0;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{
+  position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:20px 22px;transform-style:preserve-3d;will-change:transform;z-index:3;
+}
+.prize-card{right:0;top:6px;width:300px}
+.prize-card .amt{font-size:44px;font-weight:900;line-height:1;color:var(--ink)}
+.team-card{left:44%;bottom:-14px;width:320px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--lime);border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px}
+.chip.soft{background:#fff}
+.fc-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.avatars{display:flex;margin:10px 0 6px}
+.avatars span{width:38px;height:38px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-left:-9px;color:var(--ink)}
+.avatars span:first-child{margin-left:0}
+.av1{background:var(--lime)} .av2{background:#ffe066} .av3{background:#c5f0ff} .av4{background:#ffd6e8} .av5{background:#d9d2ff}
 
-      /* ---------- hero ---------- */
-      .hero{position:relative;padding:clamp(44px,7vw,84px) 0 clamp(56px,8vw,96px);overflow:hidden}
-      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:center}
-      .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-      .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--lime-deep);box-shadow:0 0 0 4px var(--lime-soft);animation:pulse 2.2s infinite}
-      @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-      h1.mega{
-        margin:16px 0 0;font-weight:900;text-transform:uppercase;line-height:.94;letter-spacing:-.015em;
-        font-size:clamp(3.1rem,8.2vw,6.9rem);
-      }
-      h1.mega .hl{position:relative;display:inline-block;padding:0 .08em;z-index:0}
-      h1.mega .hl::before{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;background:var(--lime);z-index:-1;transform:skewX(-8deg)}
-      h1.mega .vio{color:var(--violet)}
-      .hero-sub{margin:22px 0 0;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55;color:var(--ink-soft);max-width:34rem;font-weight:500}
-      .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-      .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted)}
-      .hero-meta b{color:var(--ink)}
-      .hero-meta .star{color:var(--lime-deep)}
+/* 3D cube */
+.cube-zone{position:absolute;right:36px;bottom:34px;width:120px;height:120px;perspective:700px;z-index:2}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubespin 15s linear infinite}
+@keyframes cubespin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.cube i{position:absolute;inset:0;background:rgba(255,255,255,.94);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;font-style:normal}
+.cube i:nth-child(1){transform:translateZ(60px)}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(60px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(60px);background:var(--lime)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(60px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(60px);background:var(--lime-soft)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(60px)}
 
-      /* 3D scene */
-      .scene{position:relative;height:520px;perspective:1200px;perspective-origin:50% 40%}
-      .scene-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s ease-out}
-      .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
-      .blob-v{width:340px;height:340px;background:var(--violet-soft);right:2%;top:6%}
-      .blob-l{width:150px;height:150px;background:var(--lime-soft);left:2%;bottom:16%}
-      .fcard{
-        position:absolute;background:var(--card);color:var(--card-ink);
-        border:2px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);
-        transform-style:preserve-3d;will-change:transform;
-      }
-      @media (prefers-color-scheme: dark){.fcard{border-color:rgba(244,243,236,.35)}}
-      .float-a{animation:floaty 6s ease-in-out infinite}
-      .float-b{animation:floaty 7.5s ease-in-out infinite reverse}
-      .float-c{animation:floaty 8.5s ease-in-out infinite}
-      @keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-14px}}
+/* ---------- MARQUEES ---------- */
+.logo-strip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden}
+.logo-strip .lbl{text-align:center;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-set{display:flex;align-items:center;gap:64px;padding-right:64px}
+.mq-set span{font-size:21px;font-weight:800;color:#9a9a8e;white-space:nowrap;letter-spacing:.01em}
+.mq-set span.serif{font-family:Georgia,serif;font-weight:700}
+.mq-set span.light{font-weight:500}
+.band-clip{overflow:hidden;padding:30px 0 14px;margin-top:26px}
+.band{background:var(--lime);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;padding:13px 0;transform:rotate(-1.1deg);width:104%;margin-left:-2%}
+.band .mq-track{animation-duration:20s}
+.band .mq-set{gap:38px;padding-right:38px}
+.band .mq-set span{color:var(--ink);font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.band .mq-set b{font-size:15px}
 
-      .pass{width:330px;right:0;top:7%;padding:0;overflow:hidden;z-index:2}
-      .pass-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 6px}
-      .pass-top .mono{font-size:.72rem;letter-spacing:.18em;color:var(--muted)}
-      .pass-name{padding:2px 20px 0;font-size:1.55rem;font-weight:900;letter-spacing:-.01em}
-      .pass-id{padding:0 20px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
-      .pass-chip{display:inline-block;margin:12px 20px 16px;background:var(--lime);color:#101014;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
-      .pass-strip{background:#101014;color:#f6f5ef;display:flex;align-items:center;gap:14px;padding:12px 20px}
-      .barcode{flex:0 0 110px;height:30px;background:repeating-linear-gradient(90deg,#f6f5ef 0 2px,transparent 2px 5px,#f6f5ef 5px 6px,transparent 6px 10px,#f6f5ef 10px 13px,transparent 13px 16px,#f6f5ef 16px 17px,transparent 17px 21px)}
-      .pass-strip .mono{font-size:.68rem;letter-spacing:.22em}
-      .admit{position:absolute;right:16px;bottom:62px;transform:rotate(-8deg);border:2px dashed var(--violet);color:var(--violet);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.72rem;letter-spacing:.2em;padding:5px 9px;border-radius:8px;background:var(--card)}
+/* ---------- SECTIONS ---------- */
+section{padding:88px 0}
+.sec-head{max-width:820px;margin-bottom:48px}
+.sec-tag{display:flex;align-items:center;gap:14px;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.sec-tag .num{color:var(--lime-deep);font-weight:700}
+.sec-tag::after{content:"";flex:1;height:1px;background:var(--line2)}
+h2{font-size:clamp(34px,5.4vw,62px);font-weight:900;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+h2 .lime{color:var(--lime-deep)}
+.sec-sub{font-size:17.5px;color:var(--ink2);margin-top:16px;max-width:640px}
+.white-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-      .prize-card{width:205px;left:0;top:0;padding:18px;z-index:3;background:#101014;color:#f6f5ef;border-color:#101014}
-      .prize-card .mono{font-size:.68rem;letter-spacing:.18em;color:#b9b9c0}
-      .prize-card .amt{font-size:2.1rem;font-weight:900;color:var(--lime);line-height:1.05;margin-top:6px}
-      .prize-card p{margin:6px 0 0;font-size:.86rem;color:#d8d8de;font-weight:500}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px 26px;box-shadow:6px 6px 0 var(--lime);transition:transform .2s}
+.stat:hover{transform:translateY(-4px)}
+.stat .n{font-size:clamp(40px,4.6vw,58px);font-weight:900;line-height:1}
+.stat .n em{font-style:normal;color:var(--lime-deep)}
+.stat .t{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 
-      .team-card{width:250px;left:2%;bottom:5%;padding:16px 18px;z-index:3}
-      .team-card .mono{font-size:.68rem;letter-spacing:.16em;color:var(--muted)}
-      .team-card h4{margin:6px 0 10px;font-size:1.02rem;font-weight:800}
-      .avatars{display:flex;align-items:center}
-      .avatars .av{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--card);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;margin-left:-9px;color:#101014}
-      .avatars .av:first-child{margin-left:0}
-      .av1{background:var(--lime)}.av2{background:var(--violet);color:#fff}.av3{background:#ffb020}.av4{background:#39c2d7}
-      .avatars .more{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted)}
+/* hackathon cards */
+.hack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hack{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.hack:hover{box-shadow:var(--shadow)}
+.hack .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hack h3{font-size:23px;font-weight:900;text-transform:uppercase;line-height:1.08}
+.hack .prize{font-size:32px;font-weight:900}
+.hack .prize small{display:block;font-family:'Space Mono',monospace;font-size:10px;font-weight:400;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.hack .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;border:1.5px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--ink2);background:var(--paper)}
+.tag.hot{border-color:var(--ink);background:var(--lime);font-weight:700;color:var(--ink)}
+.demo-note{margin-top:22px;font-family:'Space Mono',monospace;font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.demo-note::before{content:"✦";color:var(--lime-deep)}
 
-      /* rotating cube */
-      .cube-zone{position:absolute;right:8%;bottom:2%;width:104px;height:104px;perspective:600px}
-      .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
-      @keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
-      .cube .face{
-        position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-        font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
-        background:color-mix(in srgb,var(--card) 88%,transparent);border:2px solid var(--ink);border-radius:10px;color:var(--card-ink);
-        backface-visibility:hidden;
-      }
-      .cube .f1{transform:rotateY(0deg) translateZ(52px)}
-      .cube .f2{transform:rotateY(90deg) translateZ(52px);background:var(--lime);color:#101014;border-color:#101014}
-      .cube .f3{transform:rotateY(180deg) translateZ(52px)}
-      .cube .f4{transform:rotateY(270deg) translateZ(52px);background:var(--violet);color:#fff;border-color:var(--violet)}
-      .cube .f5{transform:rotateX(90deg) translateZ(52px);font-size:1.3rem}
-      .cube .f6{transform:rotateX(-90deg) translateZ(52px);font-size:1.3rem}
+/* roles */
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.role{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:30px 28px;transition:transform .2s,box-shadow .2s}
+.role:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm)}
+.role .ic{width:52px;height:52px;border-radius:14px;background:var(--lime);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.role .ic svg{width:26px;height:26px}
+.role h3{font-size:21px;font-weight:900;text-transform:uppercase;margin-bottom:8px}
+.role p{color:var(--ink2);font-size:15.5px}
 
-      /* ---------- marquee ---------- */
-      .marquee{background:#101014;color:#f6f5ef;overflow:hidden;padding:15px 0;border-block:2px solid #101014}
-      .marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 26s linear infinite}
-      .marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:1.02rem;white-space:nowrap;padding-right:.6em}
-      .marquee .st{color:var(--lime)}
-      @keyframes scrollx{to{transform:translateX(-50%)}}
+/* idea -> product */
+.path-card{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:38px}
+.path-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.path-node{font-weight:900;text-transform:uppercase;font-size:clamp(20px,3.4vw,34px);padding:12px 20px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)}
+.path-node.end{background:var(--lime)}
+.path-arrow{font-size:24px;color:var(--lime-deep);font-weight:900}
+.path-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.path-steps div{border-top:3px solid var(--lime);padding-top:12px}
+.path-steps .k{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.path-steps p{font-size:14.5px;color:var(--ink2);margin-top:5px}
 
-      /* ---------- sections ---------- */
-      section{padding:clamp(58px,8vw,104px) 0}
-      .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,48px)}
-      .sec-num{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;letter-spacing:.2em;color:var(--lime-deep);display:flex;align-items:center;gap:10px}
-      .sec-num::after{content:"";width:52px;height:2px;background:var(--lime);display:inline-block}
-      h2.sec-title{margin:12px 0 0;font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;max-width:16ch}
-      .sec-lede{max-width:38rem;color:var(--ink-soft);font-size:1.05rem;line-height:1.6;font-weight:500;margin:0}
+/* steps 01-04 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px 24px;position:relative;overflow:hidden;transition:transform .2s}
+.step:hover{transform:translateY(-5px)}
+.step .num{font-size:56px;font-weight:900;color:var(--lime);-webkit-text-stroke:2px var(--ink);line-height:1}
+.step h3{font-size:20px;font-weight:900;text-transform:uppercase;margin:14px 0 7px}
+.step p{font-size:14.5px;color:var(--ink2)}
+.step .arr{position:absolute;top:26px;right:20px;font-weight:900;color:var(--lime-deep)}
 
-      /* reveal — content is visible by default; the animation only plays
-         when the observer marks the element in. Nothing can stay blank. */
-      .rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-      @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-      .rv-d1{animation-delay:.07s}.rv-d2{animation-delay:.14s}.rv-d3{animation-delay:.21s}
+/* experience */
+.exp-rows{border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.exp-row{display:grid;grid-template-columns:110px 1fr 1.4fr;gap:20px;align-items:center;padding:30px 34px;border-bottom:1px solid var(--line);transition:background .2s}
+.exp-row:last-child{border-bottom:none}
+.exp-row:hover{background:var(--lime-soft)}
+.exp-row .n{font-family:'Space Mono',monospace;font-weight:700;color:var(--lime-deep);font-size:15px}
+.exp-row h3{font-size:clamp(26px,3.6vw,40px);font-weight:900;text-transform:uppercase}
+.exp-row p{color:var(--ink2);font-size:16px}
 
-      /* stats band */
-      .stats{background:var(--band);color:var(--band-ink);border-radius:22px;padding:clamp(30px,4.5vw,52px);display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-      .stat .num{font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:900;color:var(--lime-deep);line-height:1}
-      @media (prefers-color-scheme: light){.stat .num{color:var(--lime)}}
-      .stat .lbl{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+/* tracks */
+.tracks{display:flex;flex-wrap:wrap;gap:14px}
+.track{flex:1 1 200px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:24px;transition:transform .2s,background .2s}
+.track:hover{transform:translateY(-5px) rotate(-.6deg);background:var(--lime-soft)}
+.track .n{font-family:'Space Mono',monospace;font-size:11px;color:var(--lime-deep);font-weight:700;letter-spacing:.16em}
+.track h3{font-size:22px;font-weight:900;text-transform:uppercase;margin:8px 0 5px}
+.track p{font-size:14px;color:var(--ink2)}
 
-      /* hackathon cards */
-      .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-      .hcard{
-        background:var(--card);color:var(--card-ink);border:2px solid var(--ink);border-radius:var(--radius);
-        padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;
-        transform-style:preserve-3d;transition:box-shadow .2s ease;will-change:transform;
-      }
-      @media (prefers-color-scheme: dark){.hcard{border-color:rgba(244,243,236,.3)}}
-      .hcard:hover{box-shadow:var(--shadow)}
-      .hcard.featured{background:#101014;color:#f6f5ef;border-color:#101014}
-      .hcard .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-      .badge{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1.5px solid currentColor}
-      .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-      .badge-live{color:var(--lime-deep)}
-      .hcard.featured .badge-live{color:var(--lime)}
-      .badge-real{background:var(--lime);color:#101014;border-color:#101014}
-      .hcard h3{margin:2px 0 0;font-size:1.5rem;font-weight:900;text-transform:uppercase;line-height:1.05}
-      .hcard .prize{font-size:1.9rem;font-weight:900}
-      .hcard .prize small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
-      .hcard .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
-      .chip{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;padding:6px 10px;border-radius:8px;background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line)}
-      .hcard.featured .chip{background:#1d1d24;color:#d8d8de;border-color:#2c2c36}
-      .chip.hot{background:var(--lime-soft);color:var(--ink);border-color:transparent;font-weight:600}
-      .hcard.featured .chip.hot{background:var(--lime);color:#101014}
-      .demo-note{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);display:flex;gap:9px;align-items:center}
-      .demo-note .st{color:var(--lime-deep)}
+/* tools */
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:28px;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.tool:hover{box-shadow:var(--shadow-sm)}
+.tool .ic{width:50px;height:50px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tool .ic svg{width:24px;height:24px}
+.tool h3{font-size:19px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
+.tool p{font-size:14.5px;color:var(--ink2)}
 
-      /* steps */
-      .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-      .step{border:2px solid var(--ink);border-radius:var(--radius);padding:26px 22px;background:var(--card);color:var(--card-ink);position:relative;overflow:hidden}
-      @media (prefers-color-scheme: dark){.step{border-color:rgba(244,243,236,.3)}}
-      .step .n{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;color:var(--lime-deep)}
-      .step h3{margin:38px 0 8px;font-size:1.45rem;font-weight:900;text-transform:uppercase}
-      .step p{margin:0;color:var(--ink-soft);line-height:1.55;font-weight:500;font-size:.97rem}
-      .step.alt{background:var(--lime-soft)}
-      .step .arrow{position:absolute;top:22px;right:20px;font-weight:900;color:var(--muted)}
+/* rewards */
+.reward-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.reward{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:30px;display:flex;gap:20px;align-items:flex-start;transition:transform .2s}
+.reward:hover{transform:translateY(-4px)}
+.reward .big{font-size:34px;font-weight:900;line-height:1.05;white-space:nowrap}
+.reward .big small{display:block;font-size:12px;font-family:'Space Mono',monospace;font-weight:400;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.reward p{color:var(--ink2);font-size:15px}
+.reward p b{color:var(--ink)}
 
-      /* tracks */
-      .tracks{display:flex;flex-wrap:wrap;gap:14px}
-      .track{
-        flex:1 1 180px;border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--card);color:var(--card-ink);
-        display:flex;align-items:center;gap:14px;font-weight:900;text-transform:uppercase;font-size:1.12rem;
-        transition:transform .18s ease,background .18s ease;
-      }
-      @media (prefers-color-scheme: dark){.track{border-color:rgba(244,243,236,.3)}}
-      .track:hover{transform:translateY(-5px) rotate(-.6deg);background:var(--lime-soft)}
-      .track .t-num{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;color:var(--lime-deep)}
-      .track .t-ic{margin-left:auto;color:var(--violet);display:flex}
+/* builders */
+.builders{background:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:var(--shadow);padding:clamp(30px,5vw,58px);text-align:center;position:relative;overflow:hidden}
+.builders .avatars{justify-content:center;margin:26px 0 8px}
+.builders .avatars span{width:56px;height:56px;font-size:18px;border-width:3px}
+.builders h2{max-width:760px;margin:0 auto}
+.builders .mission{font-size:18px;color:var(--ink2);max-width:620px;margin:18px auto 0}
+.builder-lines{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.builder-lines span{font-weight:800;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:11px 20px;background:var(--paper)}
+.builder-lines span:nth-child(2){background:var(--lime)}
 
-      /* tools */
-      .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-      .tool{border:2px solid var(--ink);border-radius:var(--radius);padding:26px 24px;background:var(--card);color:var(--card-ink);transform-style:preserve-3d;will-change:transform;transition:box-shadow .2s ease}
-      @media (prefers-color-scheme: dark){.tool{border-color:rgba(244,243,236,.3)}}
-      .tool:hover{box-shadow:var(--shadow)}
-      .tool .ic{width:52px;height:52px;border-radius:14px;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-      .tool:nth-child(3n+2) .ic{background:var(--lime-soft);color:var(--lime-deep)}
-      .tool:nth-child(3n) .ic{background:var(--paper-2);color:var(--ink)}
-      .tool h3{margin:0 0 8px;font-size:1.28rem;font-weight:900}
-      .tool p{margin:0;color:var(--ink-soft);line-height:1.55;font-weight:500}
+/* faq */
+.faq-list{max-width:860px}
+.faq{border:2px solid var(--ink);border-radius:16px;background:#fff;margin-bottom:14px;overflow:hidden}
+.faq button.q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:none;padding:20px 24px;font-size:17px;font-weight:800;min-height:62px}
+.faq button.q .plus{font-size:24px;font-weight:900;color:var(--lime-deep);transition:transform .3s;flex-shrink:0;line-height:1}
+.faq.open button.q .plus{transform:rotate(45deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq .a p{padding:0 24px 22px;color:var(--ink2);font-size:15.5px;max-width:680px}
+.faq .a b{color:var(--ink)}
 
-      /* rewards */
-      .rewards{background:#101014;color:#f6f5ef;border-radius:26px;padding:clamp(32px,5vw,60px);position:relative;overflow:hidden}
-      .rewards h2{color:#f6f5ef}
-      .rewards .sec-num{color:var(--lime)}
-      .reward-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
-      .reward{border:1.5px solid #2c2c36;border-radius:16px;padding:24px;background:#15151b}
-      .reward .r-amt{font-size:1.7rem;font-weight:900;color:var(--lime)}
-      .reward h3{margin:0 0 6px;font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
-      .reward p{margin:0;color:#c6c6cd;line-height:1.55;font-weight:500;font-size:.97rem}
+/* cta */
+.cta{text-align:center;padding:30px 0 10px}
+.cta h2{font-size:clamp(40px,7.6vw,96px)}
+.cta p{font-size:18px;color:var(--ink2);margin:20px auto 32px;max-width:520px}
+.cta .btn{min-height:58px;padding:0 36px;font-size:16px}
 
-      /* faq */
-      .faq-list{border-top:2px solid var(--ink)}
-      .faq{border-bottom:2px solid var(--ink)}
-      .faq button{
-        width:100%;background:none;border:none;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;
-        text-align:left;padding:22px 4px;font-size:clamp(1.02rem,2vw,1.25rem);font-weight:800;min-height:56px;
-      }
-      .faq .plus{flex:0 0 auto;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;transition:transform .3s ease,background .3s ease}
-      .faq.open .plus{transform:rotate(45deg);background:var(--lime)}
-      .faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}
-      .faq .ans p{margin:0;padding:0 4px 24px;color:var(--ink-soft);line-height:1.6;font-weight:500;max-width:46rem}
+/* footer */
+footer{border-top:1px solid var(--line);background:#fff;padding:44px 0 54px;margin-top:90px}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.foot .links{display:flex;gap:26px;flex-wrap:wrap}
+.foot .links a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:8px 0}
+.foot .fine{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-top:22px}
 
-      /* final cta */
-      .final{ text-align:center;position:relative;overflow:hidden}
-      .final h2{font-size:clamp(2.4rem,6.5vw,5rem);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em;margin:14px auto 0;max-width:20ch}
-      .final p{color:var(--ink-soft);font-size:1.1rem;font-weight:500;margin:20px auto 30px;max-width:34rem;line-height:1.6}
-      .final .big-star{font-size:2rem;color:var(--lime-deep);display:inline-block;animation:spinStar 9s linear infinite}
-      @keyframes spinStar{to{transform:rotate(360deg)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
 
-      footer{border-top:2px solid var(--ink);padding:38px 0 46px}
-      .foot{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;justify-content:space-between}
-      .foot p{color:var(--muted);font-weight:500;max-width:26rem;line-height:1.6;margin:10px 0 0}
-      .foot-links{display:flex;gap:26px;flex-wrap:wrap}
-      .foot-links a{text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-      .foot-links a:hover{color:var(--lime-deep)}
-      .foot-base{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+/* ---------- MODAL ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(20,24,8,.45);backdrop-filter:blur(5px);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 14px}
+.modal-back.open{display:flex}
+.modal{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);width:100%;max-width:460px;padding:30px;position:relative;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.94) translateY(14px);opacity:0}}
+.modal .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:17px;font-weight:900}
+.modal h3{font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.05;padding-right:44px}
+.modal .sub{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin:22px 0 20px;background:var(--paper2);border:1.5px solid var(--line2);border-radius:999px;padding:5px}
+.tabs button{flex:1;border:none;background:transparent;border-radius:999px;min-height:44px;font-weight:800;font-size:14px;color:var(--ink2)}
+.tabs button.on{background:var(--ink);color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%;min-height:50px;border:2px solid var(--line2);border-radius:12px;padding:0 15px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus{border-color:var(--lime-deep)}
+.modal .btn{width:100%;min-height:52px;margin-top:6px}
+.form-err{display:none;background:#fff1f1;border:1.5px solid #e5b4b4;color:#8c2b2b;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+.pass-view{display:none}
+.pass-card{border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin-top:20px;background:#fff}
+.pass-card .pc-head{background:var(--lime);border-bottom:2px solid var(--ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.pass-card .pc-body{padding:20px}
+.pass-card .pc-name{font-size:27px;font-weight:900;text-transform:uppercase;line-height:1.05}
+.pass-card .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pass-card .pc-grid .k{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.pass-card .pc-grid .v{font-weight:800;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.qr{width:86px;height:86px;border:2px solid var(--ink);border-radius:10px;padding:7px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:2px;background:#fff;flex-shrink:0}
+.qr i{background:var(--ink);border-radius:1px}
+.qr i.off{background:transparent}
+.pc-flex{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.success-note{font-family:'Space Mono',monospace;font-size:12px;color:var(--lime-deep);font-weight:700;letter-spacing:.06em;margin-top:16px;text-align:center}
 
-      /* ---------- modal ---------- */
-      .overlay{
-        position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.62);backdrop-filter:blur(6px);
-        display:none;align-items:center;justify-content:center;padding:18px;
-      }
-      .overlay.open{display:flex}
-      .modal{
-        background:var(--card);color:var(--card-ink);width:min(440px,100%);border-radius:20px;border:2px solid var(--ink);
-        box-shadow:var(--shadow);max-height:92dvh;overflow:auto;animation:pop .28s cubic-bezier(.2,.9,.3,1.2);
-      }
-      @keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
-      .modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0}
-      .modal-head h3{margin:0;font-size:1.3rem;font-weight:900;text-transform:uppercase}
-      .x-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:1.05rem;font-weight:900;display:flex;align-items:center;justify-content:center}
-      .tabs{display:flex;gap:8px;padding:18px 24px 0}
-      .tabs button{flex:1;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:11px;font-weight:800;padding:10px;min-height:46px}
-      .tabs button.active{background:var(--ink);color:var(--paper)}
-      .mform{padding:20px 24px 26px;display:flex;flex-direction:column;gap:14px}
-      .mform label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-      .mform input{
-        width:100%;border:2px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-weight:600;
-        background:var(--paper);color:var(--ink);min-height:50px;
-      }
-      .mform input:focus{border-color:var(--violet);outline:none}
-      .mform .err{display:none;color:#d43a2f;font-size:.85rem;font-weight:600}
-      .mform .err.show{display:block}
-      .pass-result{display:none;padding:6px 24px 26px}
-      .pass-result.show{display:block}
-      .mini-pass{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
-      .mini-pass .mp-body{padding:16px 18px 12px}
-      .mini-pass .mp-name{font-size:1.3rem;font-weight:900}
-      .mini-pass .mp-id{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted)}
-      .pass-result p{color:var(--ink-soft);font-weight:500;line-height:1.55}
-      .toast{
-        position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:120;background:#101014;color:#f6f5ef;
-        border:2px solid var(--lime);padding:13px 22px;border-radius:999px;font-weight:800;font-size:.95rem;
-        transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s ease,visibility .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center;
-        opacity:0;visibility:hidden;pointer-events:none;
-      }
-      .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1080px){
+  .prize-card{right:6px}
+  .team-card{left:auto;right:6px;bottom:-24px}
+  .cube-zone{display:none}
+  .stage{min-height:0;padding-bottom:120px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .path-steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:block;margin-left:auto}
+  .nav-cta{margin-left:0}
+  .hack-grid,.tool-grid,.role-grid{grid-template-columns:1fr 1fr}
+  .exp-row{grid-template-columns:60px 1fr;grid-template-rows:auto auto}
+  .exp-row p{grid-column:2}
+}
+@media(max-width:640px){
+  section{padding:62px 0}
+  .wrap{padding:0 18px}
+  .nav{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:14px;row-gap:12px;column-gap:12px}
+  .nav-cta{order:3;width:100%;margin-left:0}
+  .nav-cta .btn{flex:1;padding:0 10px}
+  .menu-btn{margin-left:auto}
+  .hero{padding-top:14px}
+  .hero-strip{font-size:10px;gap:8px}
+  .stage{margin-top:44px;padding-bottom:0;display:flex;flex-direction:column;gap:16px}
+  .pass{max-width:100%}
+  .pass-main{padding:24px 20px 20px}
+  .pass-stub{position:static;width:100%;border-left:none;border-top:2px dashed var(--line2);flex-direction:row;flex-wrap:wrap;align-items:center}
+  .pass-stub .barcode{display:none}
+  .spin-badge{width:74px;height:74px;margin:0}
+  .pass-fields{grid-template-columns:repeat(2,1fr)}
+  .pass-fields div{padding-left:0;border-left:none}
+  .float-card{position:static;width:100%}
+  .hack-grid,.tool-grid,.role-grid,.reward-grid,.steps,.path-steps,.stats{grid-template-columns:1fr}
+  .reward .big{white-space:normal}
+  .exp-row{padding:24px 20px;grid-template-columns:44px 1fr}
+  .logo small{display:none}
+  .cta .btn{width:100%}
+  .hero-ctas .btn{flex:1}
+  .path-card{padding:26px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
 
-      /* ---------- responsive ---------- */
-      @media (max-width:1020px){
-        .cards,.tools{grid-template-columns:repeat(2,1fr)}
-        .steps{grid-template-columns:repeat(2,1fr)}
-        .stats{grid-template-columns:repeat(2,1fr)}
-      }
-      @media (max-width:860px){
-        .nav-links{display:none}
-        .nav-actions .btn-ghost{display:none}
-        .burger{display:flex}
-        .hero-grid{grid-template-columns:1fr}
-        .scene{height:460px;max-width:520px}
-      }
-      @media (max-width:560px){
-        .brand{font-size:.92rem;gap:7px}
-        .slashes i{height:19px;width:5px}
-        .nav-actions .btn-dark{padding:8px 11px;font-size:.82rem;white-space:nowrap}
-        .nav-in{gap:10px}
-        .cards,.tools,.steps,.reward-grid{grid-template-columns:1fr}
-        .stats{grid-template-columns:repeat(2,1fr);gap:22px}
-        .scene{height:512px}
-        .pass{width:min(308px,90%);right:0;top:138px}
-        .prize-card{width:188px;padding:14px 16px}
-        .prize-card .amt{font-size:1.65rem}
-        .team-card{width:224px;left:0;bottom:0;padding:13px 15px}
-        .cube-zone{width:76px;height:76px;right:0;bottom:6px}
-        .cube .face{font-size:.6rem}
-        .cube .f1{transform:rotateY(0deg) translateZ(38px)}
-        .cube .f2{transform:rotateY(90deg) translateZ(38px)}
-        .cube .f3{transform:rotateY(180deg) translateZ(38px)}
-        .cube .f4{transform:rotateY(270deg) translateZ(38px)}
-        .cube .f5{transform:rotateX(90deg) translateZ(38px)}
-        .cube .f6{transform:rotateX(-90deg) translateZ(38px)}
-        .nav-actions .btn-dark{padding:8px 13px}
-        .hero-ctas .btn{flex:1 1 auto}
-      }
-      @media (prefers-reduced-motion: reduce){
-        *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
-        html{scroll-behavior:auto}
-        .rv{opacity:1;transform:none}
-      }
-    </style>
-  </head>
-  <body>
-    <!-- ================= NAV ================= -->
-    <header class="nav">
-      <div class="wrap nav-in">
-        <a class="brand" href="#top" aria-label="CampusCode home">
-          <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
-          CAMPUSCODE
-        </a>
-        <nav class="nav-links" aria-label="Sections">
-          <a href="#hackathons">Hackathons</a>
-          <a href="#how">How it works</a>
-          <a href="#tracks">Tracks</a>
-          <a href="#tools">Tools</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div class="nav-actions">
-          <span class="user-chip" id="userChip"><span class="avatar" id="userAvatar">K</span><span id="userName">Builder</span></span>
-          <button class="btn btn-ghost btn-sm" data-open-modal="login" id="loginBtn">Log in</button>
-          <button class="btn btn-dark btn-sm" data-open-modal="register" id="joinBtn">Join CampusCode</button>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="CampusCode home">
+      <span class="logo-bars"><i></i><i></i><i></i></span>
+      <span><span class="lname">CampusCode</span><small>Hackathon Arena</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#events">Events</a>
+      <a href="#how">How it works</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#platform">Platform</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" data-open-modal="login">Log in</button>
+      <button class="btn btn-lime" data-open-modal="register">Join CampusCode ↗</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#events">Events</a>
+    <a href="#how">How it works</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#platform">Platform</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<div class="grid-bg">
+  <div class="wrap hero">
+    <div class="hero-strip">
+      <span><span class="dot"></span>The digital home for student innovation</span>
+      <span>Chennai · India</span>
+    </div>
+
+    <p class="hero-label">CampusCode / 001</p>
+    <h1>Build<br><span class="outline">Compete</span><br>Ship.</h1>
+    <p class="hero-sub">A digital arena for students<br>who don't just have ideas.<br>They build them.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-explore" href="#events">Explore hackathons ↗</a>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- Boarding pass -->
+      <article class="pass" data-tilt data-depth="6" aria-label="CampusCode builder pass">
+        <div class="pass-main">
+          <div class="pass-top"><span>CampusCode / Pass 001</span><span>Admit One</span></div>
+          <div class="pass-big">Admit One<br><span>Builder.</span></div>
+          <p class="pass-tag">Find a hackathon, team up and ship something real — all in one place.</p>
+          <div class="pass-route">
+            <div><div class="lbl">From</div><div class="fromto">Idea</div></div>
+            <div class="route-line"></div>
+            <div style="text-align:right"><div class="lbl">To</div><div class="fromto">Shipped</div></div>
+          </div>
+          <div class="pass-fields">
+            <div><div class="k">Passenger</div><div class="v">You</div></div>
+            <div><div class="k">Gate</div><div class="v">Build</div></div>
+            <div><div class="k">Boarding</div><div class="v">Compete</div></div>
+            <div><div class="k">Arrival</div><div class="v">Ship</div></div>
+          </div>
         </div>
-        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <aside class="pass-stub">
+          <div><div class="k">Class</div><div class="v">Student</div></div>
+          <div><div class="k">Date</div><div class="v">06–07 Nov</div></div>
+          <div><div class="k">Seat</div><div class="v">CC-26</div></div>
+          <svg class="spin-badge" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="#b7e62e" stroke="#101010" stroke-width="2"/>
+            <defs><path id="cir" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs>
+            <text font-family="Space Mono,monospace" font-size="10" font-weight="700" letter-spacing="2.2" fill="#101010"><textPath href="#cir">REBUILD '26 ✦ BOARDING NOW ✦</textPath></text>
+            <text x="50" y="58" text-anchor="middle" font-size="20" fill="#101010">✦</text>
+          </svg>
+          <div class="barcode" aria-hidden="true"></div>
+        </aside>
+      </article>
+
+      <!-- Prize card -->
+      <article class="float-card prize-card" data-tilt data-depth="16">
+        <div class="fc-title">ReBuild '26 · Prize pool</div>
+        <div class="amt">₹15,000</div>
+        <p style="color:var(--ink2);font-size:14px;margin:6px 0 12px">Solo · Online · 06–07 Nov</p>
+        <span class="chip">★ Beginner friendly</span>
+      </article>
+
+      <!-- Team card -->
+      <article class="float-card team-card" data-tilt data-depth="12">
+        <div class="fc-title">HackMate · Find your team</div>
+        <div class="avatars" aria-hidden="true">
+          <span class="av1">AR</span><span class="av2">PS</span><span class="av3">KV</span><span class="av4">DM</span><span class="av5">+</span>
+        </div>
+        <p style="color:var(--ink2);font-size:14px">Match with builders by skill — coders, designers and everything between.</p>
+      </article>
+
+      <!-- 3D cube -->
+      <div class="cube-zone" aria-hidden="true">
+        <div class="cube"><i>B</i><i>S</i><i>✦</i><i>C</i><i>{ }</i><i>CC</i></div>
       </div>
-      <div class="mobile-menu" id="mobileMenu">
-        <a href="#hackathons">Hackathons</a>
+    </div>
+
+    <div class="hero-foot">
+      <span>Scroll to explore</span>
+      <span class="scroll-line" aria-hidden="true"></span>
+      <span>01 / 05</span>
+    </div>
+  </div>
+
+  <!-- Logo marquee -->
+  <div class="logo-strip">
+    <div class="lbl">Builders ship with tools from</div>
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track" id="logoTrack">
+        <div class="mq-set">
+          <span>Google</span><span>Microsoft</span><span>GitHub</span><span class="serif">Stripe</span><span>▲ Vercel</span><span class="light">Linear</span><span>Figma</span><span>Supabase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lime band -->
+<div class="band-clip">
+<div class="band" aria-hidden="true">
+  <div class="marquee" style="mask:none;-webkit-mask:none">
+    <div class="mq-track" id="bandTrack">
+      <div class="mq-set">
+        <span>Build</span><b>✦</b><span>Compete</span><b>✦</b><span>Ship</span><b>✦</b><span>Ideas</span><b>✦</b><span>People</span><b>✦</b><span>Products</span><b>✦</b><span>Innovation</span><b>✦</b><span>Community</span><b>✦</b>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= STATS ================= -->
+<section style="padding-top:64px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><div class="n"><span data-count="7">0</span></div><div class="t">Open hackathons</div></div>
+      <div class="stat rv rv-d1"><div class="n">₹<span data-count="4.2" data-dec="1">0</span><em>L</em></div><div class="t">In prizes</div></div>
+      <div class="stat rv rv-d2"><div class="n"><span data-count="5">0</span></div><div class="t">Tracks to build in</div></div>
+      <div class="stat rv rv-d3"><div class="n"><span data-count="6">0</span></div><div class="t">Platform tools</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section id="events" class="white-sec" style="padding-top:76px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">01</span> Live departures</div>
+      <h2>Pick your next <span class="lime">hackathon.</span></h2>
+      <p class="sec-sub">Seven arenas are open right now, with ₹4.2L in prizes across them. Every deadline is in IST.</p>
+    </div>
+    <div class="hack-grid">
+      <article class="hack rv" data-tilt>
+        <div class="top"><h3>ReBuild '26</h3><span class="chip">Real event</span></div>
+        <div class="prize"><small>Prize pool</small>₹15,000</div>
+        <div class="meta"><span class="tag hot">★ Beginner friendly</span><span class="tag">Solo</span><span class="tag">Online</span><span class="tag">06–07 Nov</span></div>
+      </article>
+      <article class="hack rv rv-d1" data-tilt>
+        <div class="top"><h3>AI Innovation</h3><span class="chip soft">Demo</span></div>
+        <div class="prize"><small>Prize pool</small>₹50,000</div>
+        <div class="meta"><span class="tag">Team 2–4</span><span class="tag">AI track</span><span class="tag">Online</span></div>
+      </article>
+      <article class="hack rv rv-d2" data-tilt>
+        <div class="top"><h3>HealthStack 48</h3><span class="chip soft">Demo</span></div>
+        <div class="prize"><small>Prize pool</small>₹1.5L</div>
+        <div class="meta"><span class="tag">Team 2–5</span><span class="tag">48 hours</span><span class="tag">Health tech</span></div>
+      </article>
+      <article class="hack rv" data-tilt>
+        <div class="top"><h3>Future Web</h3><span class="chip soft">Demo</span></div>
+        <div class="prize"><small>Prize pool</small>₹1L</div>
+        <div class="meta"><span class="tag">Team 2–4</span><span class="tag">Web track</span><span class="tag">Online</span></div>
+      </article>
+      <article class="hack rv rv-d1" data-tilt>
+        <div class="top"><h3>Bharat Build Sprint</h3><span class="chip soft">Demo</span></div>
+        <div class="prize"><small>Prize pool</small>₹40,000</div>
+        <div class="meta"><span class="tag">Team 1–3</span><span class="tag">Smart Tech</span><span class="tag">Online</span></div>
+      </article>
+      <article class="hack rv rv-d2" data-tilt>
+        <div class="top"><h3>Ship It: Open Source</h3><span class="chip soft">Demo</span></div>
+        <div class="prize"><small>Prize pool</small>₹30,000</div>
+        <div class="meta"><span class="tag">Team 1–3</span><span class="tag">Open source</span><span class="tag">Online</span></div>
+      </article>
+    </div>
+    <p class="demo-note rv">Only ReBuild '26 is a real event. Other cards are demo data.</p>
+  </div>
+</section>
+
+<!-- ================= WHAT IS CAMPUSCODE ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">02</span> What is CampusCode?</div>
+      <h2>One connected <span class="lime">ecosystem.</span></h2>
+      <p class="sec-sub">CampusCode brings students, teams, organizers and hackathons into one connected ecosystem — an AI-powered platform for students, organizers and administrators.</p>
+    </div>
+    <div class="role-grid">
+      <article class="role rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div>
+        <h3>Students</h3>
+        <p>Discover opportunities, form teams, build real projects.</p>
+      </article>
+      <article class="role rv rv-d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>Organizers</h3>
+        <p>Host hackathons, manage events, engage talent.</p>
+      </article>
+      <article class="role rv rv-d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5"/></svg></div>
+        <h3>Hackathons</h3>
+        <p>Participate, collaborate, build together.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IDEA TO IMPACT ================= -->
+<section class="white-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">03</span> From idea to impact</div>
+      <h2>From idea <span class="lime">to impact.</span></h2>
+      <p class="sec-sub">A simple path from idea to a working product.</p>
+    </div>
+    <div class="path-card rv">
+      <div class="path-flow" aria-label="Idea to product">
+        <span class="path-node">Idea</span><span class="path-arrow">→</span>
+        <span class="path-node">Prototype</span><span class="path-arrow">→</span>
+        <span class="path-node">Demo</span><span class="path-arrow">→</span>
+        <span class="path-node end">Product</span>
+      </div>
+      <div class="path-steps">
+        <div><div class="k">Start</div><p>An idea, a problem from your campus, or a track that excites you.</p></div>
+        <div><div class="k">Build</div><p>Turn it into a working prototype inside the arena's timed rounds.</p></div>
+        <div><div class="k">Show</div><p>Demo it live to judges and builders from other colleges.</p></div>
+        <div><div class="k">Ship</div><p>Launch it as a real product on your public builder profile.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">04</span> How it works</div>
+      <h2>Four steps. <span class="lime">One arena.</span></h2>
+    </div>
+    <div class="steps">
+      <article class="step rv"><div class="num">01</div><span class="arr">→</span><h3>Discover</h3><p>Browse live hackathons across five tracks and pick your arena.</p></article>
+      <article class="step rv rv-d1"><div class="num">02</div><span class="arr">→</span><h3>Team up</h3><p>Go solo, or let HackMate match you with builders by skill.</p></article>
+      <article class="step rv rv-d2"><div class="num">03</div><span class="arr">→</span><h3>Build</h3><p>Build inside timed rounds with RuleBot and live support on hand.</p></article>
+      <article class="step rv rv-d3"><div class="num">04</div><span class="arr">★</span><h3>Ship</h3><p>Submit a live link, get judged, and launch it to the world.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="white-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">05</span> The CampusCode experience</div>
+      <h2>Build. Compete. <span class="lime">Ship.</span></h2>
+    </div>
+    <div class="exp-rows rv">
+      <div class="exp-row"><span class="n">/ 01</span><h3>Build</h3><p>Turn ideas into prototypes — real, working software, not slide decks.</p></div>
+      <div class="exp-row"><span class="n">/ 02</span><h3>Compete</h3><p>Showcase your skills against builders from colleges everywhere.</p></div>
+      <div class="exp-row"><span class="n">/ 03</span><h3>Ship</h3><p>Launch real solutions that live on your profile long after the event.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRACKS ================= -->
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">06</span> Tracks</div>
+      <h2>Pick a track. <span class="lime">Start building.</span></h2>
+    </div>
+    <div class="tracks">
+      <article class="track rv"><div class="n">TRACK / 01</div><h3>AI</h3><p>Models, agents and applied machine learning.</p></article>
+      <article class="track rv rv-d1"><div class="n">TRACK / 02</div><h3>Web</h3><p>Apps and platforms people actually use.</p></article>
+      <article class="track rv rv-d2"><div class="n">TRACK / 03</div><h3>Design</h3><p>Interfaces, brands and product experiences.</p></article>
+      <article class="track rv"><div class="n">TRACK / 04</div><h3>Smart Tech</h3><p>Hardware, IoT and connected systems.</p></article>
+      <article class="track rv rv-d1"><div class="n">TRACK / 05</div><h3>Quiz</h3><p>Fast rounds of tech and logic questions.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM TOOLS ================= -->
+<section id="platform" class="white-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">07</span> Platform</div>
+      <h2>Six tools. <span class="lime">Zero chaos.</span></h2>
+      <p class="sec-sub">Everything a hackathon needs, built into one platform — for students, organizers and admins.</p>
+    </div>
+    <div class="tool-grid">
+      <article class="tool rv" data-tilt>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11l2 2 3.5-4"/></svg></div>
+        <h3>IdeaCheck</h3><p>AI screening of idea originality — know your idea stands out before you build it.</p>
+      </article>
+      <article class="tool rv rv-d1" data-tilt>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>HackMate</h3><p>Find teammates by skill — match with coders, designers and builders near you.</p>
+      </article>
+      <article class="tool rv rv-d2" data-tilt>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-3-.4-4.2-1L3 20l1.3-5.1A8.3 8.3 0 0 1 2.5 11 8.4 8.4 0 0 1 11 2.7a8.4 8.4 0 0 1 10 8.8z"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4 2.8c-.8.3-1 .8-1 1.7"/></svg></div>
+        <h3>RuleBot</h3><p>Ask the rules anything — instant answers on formats, deadlines and judging.</p>
+      </article>
+      <article class="tool rv" data-tilt>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Live rounds</h3><p>Timed rounds that run live in the arena, with real-time progress for every team.</p>
+      </article>
+      <article class="tool rv rv-d1" data-tilt>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8M9.5 9l2 2 3.5-4"/></svg></div>
+        <h3>Certificates</h3><p>Verifiable certificates for everyone who submits — proof that employers can check.</p>
+      </article>
+      <article class="tool rv rv-d2" data-tilt>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 17c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5M14.5 9.5h5M14.5 13h5"/></svg></div>
+        <h3>Digital ID</h3><p>Your builder ID card with a QR code — your pass into every CampusCode arena.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REWARDS ================= -->
+<section id="rewards">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">08</span> Rewards</div>
+      <h2>What you get, <span class="lime">win or not.</span></h2>
+      <p class="sec-sub">From ReBuild '26 — the real event, running 06–07 Nov.</p>
+    </div>
+    <div class="reward-grid">
+      <article class="reward rv">
+        <div class="big"><small>ReBuild '26 · Winner</small>₹15,000</div>
+        <p>The top build takes home <b>₹15,000</b>, and the runner-up takes <b>₹3,000</b>. Every prize is paid to real submissions, judged live.</p>
+      </article>
+      <article class="reward rv rv-d1">
+        <div class="big"><small>Career</small>PPI +<br>Internship</div>
+        <p>Standout builders earn a <b>pre-placement interview and an internship</b> opportunity — your hackathon project becomes your interview.</p>
+      </article>
+      <article class="reward rv">
+        <div class="big"><small>Proof</small>Verifiable<br>certificate</div>
+        <p>Everyone who submits gets a <b>verifiable certificate</b> after results — something you can actually link on your resume.</p>
+      </article>
+      <article class="reward rv rv-d1">
+        <div class="big"><small>Portfolio</small>A live<br>project</div>
+        <p>Your build stays as <b>a live project on your profile</b> — proof of work that outlives the hackathon weekend.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUILDERS / MISSION ================= -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="builders rv">
+      <div class="sec-tag" style="justify-content:center;max-width:420px;margin:0 auto 18px"><span class="num">09</span> The mission</div>
+      <h2>Great ideas need <span class="lime">builders.</span></h2>
+      <div class="avatars" aria-hidden="true">
+        <span class="av1">AR</span><span class="av2">PS</span><span class="av3">KV</span><span class="av4">DM</span><span class="av5">SR</span><span class="av1">NT</span><span class="av3">+</span>
+      </div>
+      <p class="mission">Your university is full of people with ideas. CampusCode gives those ideas somewhere to go.</p>
+      <div class="builder-lines">
+        <span>Build with developers.</span>
+        <span>Think with designers.</span>
+        <span>Compete with builders.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="white-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="num">10</span> FAQ · First-timers</div>
+      <h2>New here? <span class="lime">Start here.</span></h2>
+      <p class="sec-sub">All deadlines on CampusCode are in IST.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq rv">
+        <button class="q" aria-expanded="false">Do I need a team?<span class="plus">+</span></button>
+        <div class="a"><p>No. <b>ReBuild '26 is a solo event</b>, so you can enter completely on your own. For team events, <b>HackMate</b> helps you find people by skill.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="q" aria-expanded="false">Is it free?<span class="plus">+</span></button>
+        <div class="a"><p>Your <b>CampusCode account is free</b>. ReBuild '26 itself costs <b>₹50 on Unstop</b> — that's the entry for the real event.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="q" aria-expanded="false">I'm a beginner. Can I join?<span class="plus">+</span></button>
+        <div class="a"><p>Yes. Look for the <b>Beginner friendly</b> badge — ReBuild '26 carries it. If you can build something small and working, you belong in the arena.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="q" aria-expanded="false">Who can join?<span class="plus">+</span></button>
+        <div class="a"><p><b>All college students</b> can join CampusCode — any branch, any year, any college.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="q" aria-expanded="false">What do I submit?<span class="plus">+</span></button>
+        <div class="a"><p>A <b>live link</b> to your working project. A GitHub repo is optional, but a link judges can open is not.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="q" aria-expanded="false">When do I get my certificate?<span class="plus">+</span></button>
+        <div class="a"><p><b>After results are announced.</b> Everyone who submitted a project gets a verifiable certificate — not just the winners.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section>
+  <div class="wrap cta rv">
+    <div class="sec-tag" style="justify-content:center;max-width:460px;margin:0 auto 20px"><span class="num">11</span> Your pass is waiting</div>
+    <h2>Your next project<br><span class="lime">starts here.</span></h2>
+    <p>Create your CampusCode pass in under a minute — then pick your arena and start building.</p>
+    <button class="btn btn-lime" data-open-modal="register">Create your CampusCode pass ↗</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top">
+        <span class="logo-bars"><i></i><i></i><i></i></span>
+        <span><span class="lname">CampusCode</span><small>Hackathon Arena</small></span>
+      </a>
+      <nav class="links" aria-label="Footer">
+        <a href="#events">Events</a>
         <a href="#how">How it works</a>
         <a href="#tracks">Tracks</a>
-        <a href="#tools">Tools</a>
+        <a href="#platform">Platform</a>
         <a href="#faq">FAQ</a>
-        <div class="mm-actions">
-          <button class="btn btn-ghost" data-open-modal="login" style="flex:1">Log in</button>
-          <button class="btn btn-dark" data-open-modal="register" style="flex:1">Join CampusCode</button>
-        </div>
+      </nav>
+    </div>
+    <p class="fine">CAMPUSCODE · THE DIGITAL HOME FOR STUDENT INNOVATION · CHENNAI, INDIA · ALL DEADLINES IN IST</p>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="x" id="modalClose" aria-label="Close">✕</button>
+
+    <div id="formView">
+      <h3 id="modalTitle">Join CampusCode</h3>
+      <p class="sub" id="modalSub">Create your builder pass in under a minute.</p>
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" role="tab">Log in</button>
+        <button id="tabRegister" role="tab" class="on">Create pass</button>
       </div>
-    </header>
+      <div class="form-err" id="formErr"></div>
 
-    <!-- ================= HERO ================= -->
-    <div class="hero grid-bg" id="top">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="kicker"><span class="dot"></span> AI-powered hackathon platform</span>
-          <h1 class="mega">Build.<br />Compete.<br /><span class="hl">Ship.</span></h1>
-          <p class="hero-sub">A digital arena for students who don't just have ideas. They build them.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-dark" href="#hackathons">Explore hackathons →</a>
-            <button class="btn btn-lime" data-open-modal="register">Join CampusCode</button>
-          </div>
-          <div class="hero-meta">
-            <span><b>7</b> open hackathons</span>
-            <span><span class="star">✦</span> <b>₹4.2L</b> in prizes</span>
-            <span><span class="star">✦</span> Solo-friendly</span>
-          </div>
+      <form id="registerForm" novalidate>
+        <div class="field"><label for="rName">Full name</label><input id="rName" type="text" placeholder="Your name" autocomplete="name"></div>
+        <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" placeholder="you@college.edu" autocomplete="email"></div>
+        <div class="field"><label for="rCollege">College</label><input id="rCollege" type="text" placeholder="Your college name"></div>
+        <div class="field"><label for="rSkill">Your strongest skill</label>
+          <select id="rSkill">
+            <option>Frontend development</option>
+            <option>Backend development</option>
+            <option>AI / ML</option>
+            <option>UI / UX design</option>
+            <option>Smart Tech / IoT</option>
+            <option>Just getting started</option>
+          </select>
         </div>
+        <button class="btn btn-lime" type="submit">Generate my pass ✦</button>
+      </form>
 
-        <div class="scene" id="scene" aria-hidden="true">
-          <div class="scene-inner" id="sceneInner">
-            <div class="blob blob-v"></div>
-            <div class="blob blob-l"></div>
-
-            <div class="fcard prize-card float-b" data-depth="14">
-              <span class="mono">REBUILD '26 ✦ PRIZE POOL</span>
-              <div class="amt">₹15,000</div>
-              <p>Solo · Online · 06–07 Nov</p>
-            </div>
-
-            <div class="fcard pass float-a" data-depth="7">
-              <div class="admit">ADMIT ONE</div>
-              <div class="pass-top">
-                <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mono">STUDENT PASS</span>
-              </div>
-              <div class="pass-name">Your name here</div>
-              <div class="pass-id">CC-2026-0001</div>
-              <span class="pass-chip">ARENA ACCESS ✦</span>
-              <div class="pass-strip">
-                <div class="barcode"></div>
-                <span class="mono">BUILD / COMPETE / SHIP</span>
-              </div>
-            </div>
-
-            <div class="fcard team-card float-c" data-depth="20">
-              <span class="mono">HACKMATE ✦ TEAM UP</span>
-              <h4>Find your people</h4>
-              <div class="avatars">
-                <span class="av av1">A</span><span class="av av2">R</span><span class="av av3">S</span><span class="av av4">M</span>
-                <span class="more">matched by skill</span>
-              </div>
-            </div>
-
-            <div class="cube-zone" data-depth="10">
-              <div class="cube">
-                <div class="face f1">Build</div>
-                <div class="face f2">Compete</div>
-                <div class="face f3">Ship</div>
-                <div class="face f4">✦ CC ✦</div>
-                <div class="face f5">✦</div>
-                <div class="face f6">✦</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <form id="loginForm" style="display:none" novalidate>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" placeholder="you@college.edu" autocomplete="email"></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" placeholder="Your password" autocomplete="current-password"></div>
+        <button class="btn btn-dark" type="submit">Log in ↗</button>
+      </form>
     </div>
 
-    <!-- ================= MARQUEE ================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
-        <span>Ideas <span class="st">✦</span> People <span class="st">✦</span> Products <span class="st">✦</span> Innovation <span class="st">✦</span> Community <span class="st">✦</span>&nbsp;</span>
-        <span>Ideas <span class="st">✦</span> People <span class="st">✦</span> Products <span class="st">✦</span> Innovation <span class="st">✦</span> Community <span class="st">✦</span>&nbsp;</span>
+    <div class="pass-view" id="passView">
+      <h3>You're on the list.</h3>
+      <p class="sub">This is your CampusCode builder pass. Show the QR at any arena check-in.</p>
+      <div class="pass-card">
+        <div class="pc-head"><span>✦ CampusCode</span><span>Admit One</span></div>
+        <div class="pc-body">
+          <div class="pc-flex">
+            <div>
+              <div class="pc-name" id="pcName">Builder</div>
+              <div class="pc-grid">
+                <div><div class="k">Pass ID</div><div class="v" id="pcId">CC-26-000000</div></div>
+                <div><div class="k">Class</div><div class="v">Student</div></div>
+                <div><div class="k">Skill</div><div class="v" id="pcSkill">—</div></div>
+                <div><div class="k">First arena</div><div class="v">ReBuild '26</div></div>
+              </div>
+            </div>
+            <div class="qr" id="pcQr" aria-label="Pass QR code"></div>
+          </div>
+          <p class="mono" style="font-size:11px;color:var(--muted);margin-top:14px" id="pcCollege"></p>
+        </div>
       </div>
+      <p class="success-note">✦ PASS GENERATED · SEE YOU IN THE ARENA</p>
+      <button class="btn btn-dark" id="passDone" style="width:100%;min-height:52px;margin-top:18px">Done</button>
     </div>
 
-    <!-- ================= STATS ================= -->
-    <section style="padding-bottom:0">
-      <div class="wrap">
-        <div class="stats rv">
-          <div class="stat"><div class="num"><span class="count" data-target="7">7</span></div><div class="lbl">Open hackathons</div></div>
-          <div class="stat"><div class="num">₹<span class="count" data-target="4.2" data-dec="1">4.2</span>L</div><div class="lbl">In prizes</div></div>
-          <div class="stat"><div class="num"><span class="count" data-target="5">5</span></div><div class="lbl">Tracks to enter</div></div>
-          <div class="stat"><div class="num"><span class="count" data-target="6">6</span></div><div class="lbl">Platform tools</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= HACKATHONS ================= -->
-    <section id="hackathons">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <div>
-            <div class="sec-num">01 / LIVE HACKATHONS</div>
-            <h2 class="sec-title">Pick your arena</h2>
-          </div>
-          <p class="sec-lede">Seven hackathons open right now, ₹4.2L in prizes across them. Every round, result and shortlist lives in one place — no lost Google Forms, no chaos.</p>
-        </div>
-
-        <div class="cards">
-          <article class="hcard featured tilt rv">
-            <div class="row">
-              <span class="badge badge-real">● The real event</span>
-              <span class="mono" style="font-size:.75rem;opacity:.7">06–07 NOV</span>
-            </div>
-            <h3>ReBuild '26</h3>
-            <div class="prize"><small>Prize pool</small>₹15,000</div>
-            <div class="meta">
-              <span class="chip">Solo</span><span class="chip">Online</span><span class="chip hot">Beginner friendly</span><span class="chip">Entry ₹50 on Unstop</span>
-            </div>
-          </article>
-
-          <article class="hcard tilt rv rv-d1">
-            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">AI</span></div>
-            <h3>AI Innovation</h3>
-            <div class="prize"><small>Prize pool</small>₹50,000</div>
-            <div class="meta"><span class="chip">Team 2–4</span><span class="chip">Online</span></div>
-          </article>
-
-          <article class="hcard tilt rv rv-d2">
-            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">48 HRS</span></div>
-            <h3>HealthStack 48</h3>
-            <div class="prize"><small>Prize pool</small>₹1.5L</div>
-            <div class="meta"><span class="chip">Team 2–5</span><span class="chip">Health tech</span></div>
-          </article>
-
-          <article class="hcard tilt rv">
-            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">WEB</span></div>
-            <h3>Future Web</h3>
-            <div class="prize"><small>Prize pool</small>₹1L</div>
-            <div class="meta"><span class="chip">Team 2–4</span><span class="chip">Online</span></div>
-          </article>
-
-          <article class="hcard tilt rv rv-d1">
-            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">SPRINT</span></div>
-            <h3>Bharat Build Sprint</h3>
-            <div class="prize"><small>Prize pool</small>₹40,000</div>
-            <div class="meta"><span class="chip">Team 1–3</span><span class="chip">Online</span></div>
-          </article>
-
-          <article class="hcard tilt rv rv-d2">
-            <div class="row"><span class="badge badge-live"><span class="dot"></span> Live</span><span class="mono" style="font-size:.75rem;color:var(--muted)">OPEN SOURCE</span></div>
-            <h3>Ship It: Open Source</h3>
-            <div class="prize"><small>Prize pool</small>₹30,000</div>
-            <div class="meta"><span class="chip">Team 1–3</span><span class="chip">Online</span></div>
-          </article>
-        </div>
-
-        <p class="demo-note rv"><span class="st">✦</span> Only ReBuild '26 is a real event. Other cards are demo data.</p>
-      </div>
-    </section>
-
-    <!-- ================= HOW IT WORKS ================= -->
-    <section id="how" style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <div>
-            <div class="sec-num">02 / HOW IT WORKS</div>
-            <h2 class="sec-title">Four moves. One pass.</h2>
-          </div>
-          <p class="sec-lede">From finding a challenge to standing in the arena — the whole journey runs on your CampusCode pass.</p>
-        </div>
-        <div class="steps">
-          <div class="step rv"><span class="n">01</span><span class="arrow">→</span><h3>Discover</h3><p>Find a challenge that makes you want to build.</p></div>
-          <div class="step alt rv rv-d1"><span class="n">02</span><span class="arrow">→</span><h3>Team up</h3><p>HackMate finds teammates by skill — or fly solo where the format allows it.</p></div>
-          <div class="step rv rv-d2"><span class="n">03</span><span class="arrow">→</span><h3>Build</h3><p>Turn your idea into something people can actually use.</p></div>
-          <div class="step alt rv rv-d3"><span class="n">04</span><span class="arrow">✦</span><h3>Ship</h3><p>Submit your work and take it to the arena.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TRACKS ================= -->
-    <section id="tracks" style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <div>
-            <div class="sec-num">03 / TRACKS</div>
-            <h2 class="sec-title">Five ways in</h2>
-          </div>
-          <p class="sec-lede">Code, design, or pure brainpower — there's a track with your name on it.</p>
-        </div>
-        <div class="tracks rv">
-          <div class="track"><span class="t-num">T—01</span> AI <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
-          <div class="track"><span class="t-num">T—02</span> Web <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></span></div>
-          <div class="track"><span class="t-num">T—03</span> Design <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a4.6 4.6 0 0 0-6.5-6.5L5 13v6h7z"/><path d="M14.5 6.5l3 3"/></svg></span></div>
-          <div class="track"><span class="t-num">T—04</span> Smart Tech <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></span></div>
-          <div class="track"><span class="t-num">T—05</span> Quiz <span class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TOOLS ================= -->
-    <section id="tools" style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <div>
-            <div class="sec-num">04 / PLATFORM TOOLS</div>
-            <h2 class="sec-title">Built into the arena</h2>
-          </div>
-          <p class="sec-lede">Six tools that run the boring parts of a hackathon — screening, teaming, rules, rounds, certificates — so you can just build.</p>
-        </div>
-        <div class="tools">
-          <article class="tool tilt rv">
-            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5A5 5 0 0 0 5 8.5c-1.2.7-2 2-2 3.5a5 5 0 0 0 3 4.6A5 5 0 0 0 11 21c.6 0 1-.4 1-1V5c0-.8-1.1-1.5-2.5-1.5z"/><path d="M14.5 3.5A5 5 0 0 1 19 8.5c1.2.7 2 2 2 3.5a5 5 0 0 1-3 4.6A5 5 0 0 1 13 21c-.6 0-1-.4-1-1"/></svg></div>
-            <h3>IdeaCheck</h3>
-            <p>AI screening that tells you how original your idea is — before you write a single line of code.</p>
-          </article>
-          <article class="tool tilt rv rv-d1">
-            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg></div>
-            <h3>HackMate</h3>
-            <p>Find teammates by skill or CampusCode ID. No team? No problem — your people are already here.</p>
-          </article>
-          <article class="tool tilt rv rv-d2">
-            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg></div>
-            <h3>RuleBot</h3>
-            <p>Ask the rules anything and get instant answers. No digging through PDFs at 2 AM.</p>
-          </article>
-          <article class="tool tilt rv">
-            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-            <h3>Live rounds</h3>
-            <p>Every round, result and shortlist in one place, updated live as judges decide.</p>
-          </article>
-          <article class="tool tilt rv rv-d1">
-            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.8 14 7.5 22l4.5-2.7L16.5 22 15.2 14"/></svg></div>
-            <h3>Certificates</h3>
-            <p>Verifiable certificates, issued the day results land. Anyone can check them — anywhere.</p>
-          </article>
-          <article class="tool tilt rv rv-d2">
-            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M7 14h6"/><path d="M16.5 10.5h2v2h-2zM16.5 14.5h2v2h-2z" fill="currentColor" stroke="none"/></svg></div>
-            <h3>Digital ID</h3>
-            <p>Your builder ID card with a QR code — one identity across every CampusCode event.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= REWARDS ================= -->
-    <section style="padding-top:0">
-      <div class="wrap">
-        <div class="rewards rv">
-          <div class="sec-num">05 / NO MATTER WHAT</div>
-          <h2 class="sec-title" style="color:#f6f5ef">You win even if you don't</h2>
-          <div class="reward-grid">
-            <div class="reward">
-              <div class="r-amt">₹15,000 + ₹3,000</div>
-              <h3>Real prize money</h3>
-              <p>ReBuild '26 pays ₹15,000 to the winner and ₹3,000 to the runner-up. Show up, ship something, get paid.</p>
-            </div>
-            <div class="reward">
-              <div class="r-amt">PPI ✦</div>
-              <h3>Interview + internship</h3>
-              <p>A pre-placement interview and an internship opportunity for standout builders — your hackathon becomes your shortlist.</p>
-            </div>
-            <div class="reward">
-              <div class="r-amt">Verified ✓</div>
-              <h3>A certificate that checks out</h3>
-              <p>A verifiable participation certificate for everyone who submits — one anyone can validate online.</p>
-            </div>
-            <div class="reward">
-              <div class="r-amt">Live ↗</div>
-              <h3>A project on your profile</h3>
-              <p>You leave with a live project to show on your profile — proof of work, not just a line on a resume.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FAQ ================= -->
-    <section id="faq" style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <div>
-            <div class="sec-num">06 / FIRST-TIMERS</div>
-            <h2 class="sec-title">Questions, answered</h2>
-          </div>
-          <p class="sec-lede">New to hackathons? Start here. All deadlines on CampusCode are in IST.</p>
-        </div>
-        <div class="faq-list rv">
-          <div class="faq">
-            <button aria-expanded="false">Do I need a team?<span class="plus">+</span></button>
-            <div class="ans"><p>No. ReBuild '26 is a solo event, so you can enter completely on your own. For team events, HackMate helps you find people by skill or CampusCode ID.</p></div>
-          </div>
-          <div class="faq">
-            <button aria-expanded="false">Is it free?<span class="plus">+</span></button>
-            <div class="ans"><p>Your CampusCode account is free. ReBuild '26 itself costs ₹50 to enter, paid on Unstop.</p></div>
-          </div>
-          <div class="faq">
-            <button aria-expanded="false">I'm a beginner — is this for me?<span class="plus">+</span></button>
-            <div class="ans"><p>Yes. Look for the “Beginner friendly” badge — ReBuild '26 carries it. Plenty of builders ship their very first project here.</p></div>
-          </div>
-          <div class="faq">
-            <button aria-expanded="false">Who can join?<span class="plus">+</span></button>
-            <div class="ans"><p>All college students. If you're enrolled and you like building things, you belong in the arena.</p></div>
-          </div>
-          <div class="faq">
-            <button aria-expanded="false">What do I submit?<span class="plus">+</span></button>
-            <div class="ans"><p>A live link to your working project. A GitHub repo is optional — nice to have, not required.</p></div>
-          </div>
-          <div class="faq">
-            <button aria-expanded="false">When do I get my certificate?<span class="plus">+</span></button>
-            <div class="ans"><p>After results are announced — certificates are issued the day results land, and everyone who submitted gets one.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FINAL CTA ================= -->
-    <section class="final grid-bg" style="padding-top:20px">
-      <div class="wrap">
-        <span class="big-star" aria-hidden="true">✦</span>
-        <h2>Your next project starts here.</h2>
-        <p>Create your CampusCode pass in under a minute and step into the arena.</p>
-        <button class="btn btn-lime" data-open-modal="register" style="font-size:1.05rem;padding:14px 30px">Get your pass →</button>
-      </div>
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-    <footer>
-      <div class="wrap">
-        <div class="foot">
-          <div>
-            <a class="brand" href="#top"><span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span> CAMPUSCODE</a>
-            <p>The AI-powered hackathon platform for students, organizers and administrators.</p>
-          </div>
-          <div class="foot-links">
-            <a href="#hackathons">Hackathons</a>
-            <a href="#how">How it works</a>
-            <a href="#tools">Tools</a>
-            <a href="#faq">FAQ</a>
-            <a href="https://github.com/Koushikthatipelli/CampusCode" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-        <div class="foot-base">
-          <span>© 2026 CAMPUSCODE ✦ BUILD / COMPETE / SHIP</span>
-          <span>ALL DEADLINES IN IST</span>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ================= MODAL ================= -->
-    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal">
-        <div class="modal-head">
-          <h3 id="modalTitle">Join CampusCode</h3>
-          <button class="x-btn" id="closeModal" aria-label="Close">✕</button>
-        </div>
-        <div class="tabs" role="tablist">
-          <button id="tabLogin" role="tab">Log in</button>
-          <button id="tabRegister" role="tab" class="active">Create account</button>
-        </div>
-
-        <form class="mform" id="loginForm" novalidate style="display:none">
-          <div>
-            <label for="liEmail">Email</label>
-            <input id="liEmail" type="email" autocomplete="email" placeholder="you@college.edu" />
-          </div>
-          <div>
-            <label for="liPass">Password</label>
-            <input id="liPass" type="password" autocomplete="current-password" placeholder="••••••••" />
-          </div>
-          <p class="err" id="liErr">Enter a valid email and a password of 6+ characters.</p>
-          <button class="btn btn-dark" type="submit" style="width:100%">Log in →</button>
-        </form>
-
-        <form class="mform" id="registerForm" novalidate>
-          <div>
-            <label for="rgName">Full name</label>
-            <input id="rgName" type="text" autocomplete="name" placeholder="Your name" />
-          </div>
-          <div>
-            <label for="rgEmail">Email</label>
-            <input id="rgEmail" type="email" autocomplete="email" placeholder="you@college.edu" />
-          </div>
-          <div>
-            <label for="rgPass">Password</label>
-            <input id="rgPass" type="password" autocomplete="new-password" placeholder="6+ characters" />
-          </div>
-          <p class="err" id="rgErr">Add your name, a valid email and a password of 6+ characters.</p>
-          <button class="btn btn-lime" type="submit" style="width:100%">Create my pass ✦</button>
-        </form>
-
-        <div class="pass-result" id="passResult">
-          <div class="mini-pass">
-            <div class="mp-body">
-              <div class="mp-name" id="mpName">Builder</div>
-              <div class="mp-id" id="mpId">CC-2026-0000</div>
-              <span class="pass-chip" style="margin:12px 0 4px">ARENA ACCESS ✦</span>
-            </div>
-            <div class="pass-strip">
-              <div class="barcode"></div>
-              <span class="mono">BUILD / COMPETE / SHIP</span>
-            </div>
-          </div>
-          <p>That's your CampusCode pass — created right here in your browser. You're in the arena. ✦</p>
-          <button class="btn btn-dark" id="passDone" style="width:100%">Start exploring →</button>
-        </div>
-      </div>
+    <div class="pass-view" id="welcomeView">
+      <h3>Welcome back, builder.</h3>
+      <p class="sub">You're logged in for this session. ReBuild '26 boards on 06 Nov — see you in the arena.</p>
+      <button class="btn btn-lime" id="welcomeDone" style="width:100%;min-height:52px;margin-top:20px">Explore hackathons ↗</button>
     </div>
+  </div>
+</div>
 
-    <div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  "use strict";
+  var fine = window.matchMedia("(pointer:fine)").matches;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    <script>
-      (function(){
-        "use strict";
-        var fine = window.matchMedia("(pointer: fine)").matches;
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* duplicate marquee sets for seamless loop */
+  ["logoTrack","bandTrack"].forEach(function(id){
+    var t=document.getElementById(id);
+    if(t){ t.innerHTML += t.innerHTML; }
+  });
 
-        /* ---------- mobile menu ---------- */
-        var burger = document.getElementById("burger");
-        var mobileMenu = document.getElementById("mobileMenu");
-        burger.addEventListener("click", function(){
-          var open = mobileMenu.classList.toggle("open");
-          burger.setAttribute("aria-expanded", open ? "true" : "false");
+  /* scroll reveal */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  },{threshold:.05,rootMargin:"0px 0px 15% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  /* failsafe: never leave content hidden if reveal was missed (e.g. full-page captures) */
+  setTimeout(function(){
+    document.querySelectorAll(".rv:not(.in)").forEach(function(el){ el.classList.add("in"); });
+  },1600);
+
+  /* animated counters */
+  var cio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target; cio.unobserve(el);
+      var target=parseFloat(el.getAttribute("data-count"));
+      var dec=parseInt(el.getAttribute("data-dec")||"0",10);
+      if(reduced){ el.textContent=target.toFixed(dec); return; }
+      var start=null,dur=1300;
+      function tick(ts){
+        if(!start) start=ts;
+        var p=Math.min((ts-start)/dur,1);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=(target*eased).toFixed(dec);
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  },{threshold:.4});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+  /* failsafe: counters always land on their real values */
+  setTimeout(function(){
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var t=parseFloat(el.getAttribute("data-count"));
+      var d=parseInt(el.getAttribute("data-dec")||"0",10);
+      el.textContent=t.toFixed(d);
+    });
+  },3200);
+
+  /* tilt on hover (desktop pointers only) */
+  if(fine && !reduced){
+    document.querySelectorAll("[data-tilt]").forEach(function(card){
+      card.addEventListener("pointermove",function(ev){
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5;
+        var y=(ev.clientY-r.top)/r.height-.5;
+        card.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-3px)";
+      });
+      card.addEventListener("pointerleave",function(){ card.style.transform=""; });
+    });
+
+    /* hero mouse parallax */
+    var stage=document.getElementById("stage");
+    if(stage){
+      var layers=stage.querySelectorAll("[data-depth]");
+      stage.addEventListener("pointermove",function(ev){
+        var r=stage.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5;
+        var y=(ev.clientY-r.top)/r.height-.5;
+        layers.forEach(function(el){
+          var d=parseFloat(el.getAttribute("data-depth"));
+          el.style.translate=(x*d)+"px "+(y*d)+"px";
         });
-        mobileMenu.querySelectorAll("a").forEach(function(a){
-          a.addEventListener("click", function(){ mobileMenu.classList.remove("open"); });
-        });
+      });
+      stage.addEventListener("pointerleave",function(){
+        layers.forEach(function(el){ el.style.translate=""; });
+      });
+    }
+  }
 
-        /* ---------- scroll reveal ---------- */
-        var rvEls = document.querySelectorAll(".rv");
-        if ("IntersectionObserver" in window && !reduced){
-          var io = new IntersectionObserver(function(entries){
-            entries.forEach(function(e){
-              if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-            });
-          }, { threshold: 0.12 });
-          rvEls.forEach(function(el){ io.observe(el); });
-        } else {
-          rvEls.forEach(function(el){ el.classList.add("in"); });
-        }
+  /* mobile menu */
+  var menuBtn=document.getElementById("menuBtn"), mobileMenu=document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click",function(){
+    var open=mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",open?"true":"false");
+    menuBtn.textContent=open?"✕":"☰";
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){ mobileMenu.classList.remove("open"); menuBtn.textContent="☰"; });
+  });
 
-        /* ---------- animated counters ---------- */
-        function animateCount(el){
-          var target = parseFloat(el.getAttribute("data-target"));
-          var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
-          if (el.dataset.done) return;
-          el.dataset.done = "1";
-          if (reduced){ el.textContent = target.toFixed(dec); return; }
-          var start = null, dur = 1400;
-          function tick(ts){
-            if (!start) start = ts;
-            var p = Math.min((ts - start) / dur, 1);
-            var eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = (target * eased).toFixed(dec);
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        }
-        var counters = document.querySelectorAll(".count");
-        if ("IntersectionObserver" in window){
-          var cio = new IntersectionObserver(function(entries){
-            entries.forEach(function(e){
-              if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
-            });
-          }, { threshold: 0.4 });
-          counters.forEach(function(c){ cio.observe(c); });
-        } else {
-          counters.forEach(animateCount);
-        }
+  /* FAQ accordion */
+  document.querySelectorAll(".faq").forEach(function(f){
+    var btn=f.querySelector(".q"), panel=f.querySelector(".a");
+    btn.addEventListener("click",function(){
+      var isOpen=f.classList.contains("open");
+      document.querySelectorAll(".faq.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".a").style.maxHeight="0px";
+        o.querySelector(".q").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        f.classList.add("open");
+        panel.style.maxHeight=panel.scrollHeight+"px";
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
 
-        /* Safety net: if an observer never fires (odd webviews, captures),
-           still run the counters once after a beat. */
-        setTimeout(function(){ counters.forEach(animateCount); }, 2200);
+  /* ---------- modal ---------- */
+  var back=document.getElementById("modalBack");
+  var formView=document.getElementById("formView");
+  var passView=document.getElementById("passView");
+  var welcomeView=document.getElementById("welcomeView");
+  var tabLogin=document.getElementById("tabLogin"), tabRegister=document.getElementById("tabRegister");
+  var loginForm=document.getElementById("loginForm"), registerForm=document.getElementById("registerForm");
+  var title=document.getElementById("modalTitle"), sub=document.getElementById("modalSub");
+  var err=document.getElementById("formErr");
+  var lastFocus=null;
 
-        /* ---------- hero 3D parallax (desktop pointer only) ---------- */
-        var scene = document.getElementById("scene");
-        var inner = document.getElementById("sceneInner");
-        if (scene && fine && !reduced){
-          var layers = inner.querySelectorAll("[data-depth]");
-          scene.addEventListener("pointermove", function(ev){
-            var r = scene.getBoundingClientRect();
-            var x = (ev.clientX - r.left) / r.width - 0.5;
-            var y = (ev.clientY - r.top) / r.height - 0.5;
-            inner.style.transform = "rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg)";
-            layers.forEach(function(l){
-              var d = parseFloat(l.getAttribute("data-depth"));
-              l.style.translate = (-x * d) + "px " + (-y * d) + "px";
-            });
-          });
-          scene.addEventListener("pointerleave", function(){
-            inner.style.transform = "";
-            layers.forEach(function(l){ l.style.translate = ""; });
-          });
-        }
+  function showErr(msg){ err.textContent=msg; err.style.display="block"; }
+  function hideErr(){ err.style.display="none"; }
 
-        /* ---------- tilt cards (desktop pointer only) ---------- */
-        if (fine && !reduced){
-          document.querySelectorAll(".tilt").forEach(function(card){
-            card.addEventListener("pointermove", function(ev){
-              var r = card.getBoundingClientRect();
-              var x = (ev.clientX - r.left) / r.width - 0.5;
-              var y = (ev.clientY - r.top) / r.height - 0.5;
-              card.style.transform = "perspective(800px) rotateY(" + (x * 9) + "deg) rotateX(" + (-y * 9) + "deg) translateY(-4px)";
-            });
-            card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
-          });
-        }
+  function setTab(which){
+    hideErr();
+    var login=which==="login";
+    tabLogin.classList.toggle("on",login);
+    tabRegister.classList.toggle("on",!login);
+    loginForm.style.display=login?"block":"none";
+    registerForm.style.display=login?"none":"block";
+    title.textContent=login?"Welcome back":"Join CampusCode";
+    sub.textContent=login?"Log in to your builder account.":"Create your builder pass in under a minute.";
+  }
+  function openModal(which){
+    lastFocus=document.activeElement;
+    formView.style.display="block"; passView.style.display="none"; welcomeView.style.display="none";
+    setTab(which||"register");
+    back.classList.add("open");
+    document.body.style.overflow="hidden";
+    var first=back.querySelector("#formView input, #formView select");
+    if(first) setTimeout(function(){ first.focus(); },60);
+  }
+  function closeModal(){
+    back.classList.remove("open");
+    document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-open-modal]").forEach(function(b){
+    b.addEventListener("click",function(){ openModal(b.getAttribute("data-open-modal")); });
+  });
+  document.getElementById("modalClose").addEventListener("click",closeModal);
+  back.addEventListener("click",function(ev){ if(ev.target===back) closeModal(); });
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&back.classList.contains("open")) closeModal(); });
+  tabLogin.addEventListener("click",function(){ setTab("login"); });
+  tabRegister.addEventListener("click",function(){ setTab("register"); });
 
-        /* ---------- FAQ accordion ---------- */
-        document.querySelectorAll(".faq").forEach(function(item){
-          var btn = item.querySelector("button");
-          var ans = item.querySelector(".ans");
-          btn.addEventListener("click", function(){
-            var isOpen = item.classList.contains("open");
-            document.querySelectorAll(".faq.open").forEach(function(o){
-              o.classList.remove("open");
-              o.querySelector(".ans").style.maxHeight = "0px";
-              o.querySelector("button").setAttribute("aria-expanded", "false");
-            });
-            if (!isOpen){
-              item.classList.add("open");
-              ans.style.maxHeight = ans.scrollHeight + "px";
-              btn.setAttribute("aria-expanded", "true");
-            }
-          });
-        });
+  function makeId(){
+    var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", s="";
+    for(var i=0;i<6;i++) s+=chars.charAt(Math.floor(Math.random()*chars.length));
+    return "CC-26-"+s;
+  }
+  function drawQr(){
+    var qr=document.getElementById("pcQr"); qr.innerHTML="";
+    var seed=0;
+    var id=document.getElementById("pcId").textContent;
+    for(var k=0;k<id.length;k++) seed+=id.charCodeAt(k)*(k+3);
+    function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+    for(var i=0;i<49;i++){
+      var cell=document.createElement("i");
+      var row=Math.floor(i/7), col=i%7;
+      var corner=(row<3&&col<3)||(row<3&&col>3)||(row>3&&col<3);
+      var on=corner ? !((row===1&&col===1)||(row===1&&col===5)||(row===5&&col===1)) : rnd()>.48;
+      if(!on) cell.className="off";
+      qr.appendChild(cell);
+    }
+  }
 
-        /* ---------- modal ---------- */
-        var overlay = document.getElementById("overlay");
-        var loginForm = document.getElementById("loginForm");
-        var registerForm = document.getElementById("registerForm");
-        var passResult = document.getElementById("passResult");
-        var tabLogin = document.getElementById("tabLogin");
-        var tabRegister = document.getElementById("tabRegister");
-        var modalTitle = document.getElementById("modalTitle");
-        var lastFocus = null;
+  registerForm.addEventListener("submit",function(ev){
+    ev.preventDefault(); hideErr();
+    var name=document.getElementById("rName").value.trim();
+    var email=document.getElementById("rEmail").value.trim();
+    var college=document.getElementById("rCollege").value.trim();
+    var skill=document.getElementById("rSkill").value;
+    if(name.length<2) return showErr("Please enter your full name.");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("Please enter a valid email address.");
+    if(college.length<2) return showErr("Please enter your college name.");
+    document.getElementById("pcName").textContent=name;
+    document.getElementById("pcId").textContent=makeId();
+    document.getElementById("pcSkill").textContent=skill;
+    document.getElementById("pcCollege").textContent=(college+" · "+email).toUpperCase();
+    drawQr();
+    formView.style.display="none"; welcomeView.style.display="none"; passView.style.display="block";
+  });
 
-        function showTab(which){
-          passResult.classList.remove("show");
-          if (which === "login"){
-            loginForm.style.display = "flex";
-            registerForm.style.display = "none";
-            tabLogin.classList.add("active");
-            tabRegister.classList.remove("active");
-            modalTitle.textContent = "Welcome back";
-          } else {
-            registerForm.style.display = "flex";
-            loginForm.style.display = "none";
-            tabRegister.classList.add("active");
-            tabLogin.classList.remove("active");
-            modalTitle.textContent = "Join CampusCode";
-          }
-        }
-        function openModal(which){
-          lastFocus = document.activeElement;
-          showTab(which || "register");
-          overlay.classList.add("open");
-          document.body.style.overflow = "hidden";
-          var first = overlay.querySelector("input:not([style*='display: none'])");
-          setTimeout(function(){
-            var target = (which === "login") ? document.getElementById("liEmail") : document.getElementById("rgName");
-            if (target) target.focus();
-          }, 60);
-        }
-        function closeModal(){
-          overlay.classList.remove("open");
-          document.body.style.overflow = "";
-          if (lastFocus && lastFocus.focus) lastFocus.focus();
-        }
-        document.querySelectorAll("[data-open-modal]").forEach(function(b){
-          b.addEventListener("click", function(){
-            mobileMenu.classList.remove("open");
-            openModal(b.getAttribute("data-open-modal"));
-          });
-        });
-        document.getElementById("closeModal").addEventListener("click", closeModal);
-        overlay.addEventListener("click", function(ev){ if (ev.target === overlay) closeModal(); });
-        document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
-        tabLogin.addEventListener("click", function(){ showTab("login"); });
-        tabRegister.addEventListener("click", function(){ showTab("register"); });
+  loginForm.addEventListener("submit",function(ev){
+    ev.preventDefault(); hideErr();
+    var email=document.getElementById("lEmail").value.trim();
+    var pass=document.getElementById("lPass").value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("Please enter a valid email address.");
+    if(pass.length<4) return showErr("Please enter your password (4+ characters).");
+    formView.style.display="none"; passView.style.display="none"; welcomeView.style.display="block";
+  });
 
-        /* ---------- toast + signed-in state ---------- */
-        var toast = document.getElementById("toast");
-        var toastTimer = null;
-        function showToast(msg){
-          toast.textContent = msg;
-          toast.classList.add("show");
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
-        }
-        function setSignedIn(name){
-          var chip = document.getElementById("userChip");
-          document.getElementById("userName").textContent = name.split(" ")[0];
-          document.getElementById("userAvatar").textContent = name.trim().charAt(0).toUpperCase() || "B";
-          chip.style.display = "inline-flex";
-          document.getElementById("loginBtn").style.display = "none";
-          document.getElementById("joinBtn").textContent = "My pass ✦";
-        }
-        function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-
-        loginForm.addEventListener("submit", function(ev){
-          ev.preventDefault();
-          var email = document.getElementById("liEmail").value.trim();
-          var pass = document.getElementById("liPass").value;
-          var err = document.getElementById("liErr");
-          if (!validEmail(email) || pass.length < 6){ err.classList.add("show"); return; }
-          err.classList.remove("show");
-          var name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
-          setSignedIn(name);
-          closeModal();
-          showToast("Welcome back, " + name.split(" ")[0] + " ✦ You're signed in.");
-        });
-
-        registerForm.addEventListener("submit", function(ev){
-          ev.preventDefault();
-          var name = document.getElementById("rgName").value.trim();
-          var email = document.getElementById("rgEmail").value.trim();
-          var pass = document.getElementById("rgPass").value;
-          var err = document.getElementById("rgErr");
-          if (name.length < 2 || !validEmail(email) || pass.length < 6){ err.classList.add("show"); return; }
-          err.classList.remove("show");
-          var idNum = Math.floor(1000 + Math.random() * 9000);
-          document.getElementById("mpName").textContent = name;
-          document.getElementById("mpId").textContent = "CC-2026-" + idNum;
-          loginForm.style.display = "none";
-          registerForm.style.display = "none";
-          passResult.classList.add("show");
-          modalTitle.textContent = "Pass created ✦";
-          setSignedIn(name);
-        });
-        document.getElementById("passDone").addEventListener("click", function(){
-          closeModal();
-          showToast("Pass created ✦ See you in the arena.");
-          document.getElementById("hackathons").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-        });
-      })();
-    </script>
-  </body>
+  document.getElementById("passDone").addEventListener("click",closeModal);
+  document.getElementById("welcomeDone").addEventListener("click",function(){
+    closeModal();
+    document.getElementById("events").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  });
+})();
+</script>
+</body>
 </html>
