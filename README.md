@@ -1,15 +1,13 @@
 # CampusCode — New Landing Page
 
-The new CampusCode landing page — BUILD. COMPETE. SHIP.
+A static build of the new CampusCode landing page, assembled from the four
+design resources Koushik shared (Piyush's clean redesign, Bilal's playful
+variant, Shripaad's boarding-pass concept, Shambhavi's brutalist editorial).
 
-Built from the cc-redesign reference (React + Vite + Three.js isometric cubes hero),
-rearranged to Koushik's final spec, using the real code from all four reference repos:
-hero with BUILD. COMPETE. SHIP., the walkthrough video, FROM IDEA TO IMPACT
-(winding path: Discover / Team up / Build), Great ideas need builders (7 illustrated
-student avatars, scroll-driven cluster-to-row animation), crossing green + purple
-banners, Shuffle the Deck (five tracks, one pass — drag the top card away),
-WHERE STUDENTS BUILD. (with the 3D sphere), HOW IT WORKS. (4 hanging cards),
-and the "Your next project starts here." ending with the CampusCode footer.
+Sections in order: 3D hero (BUILD. COMPETE. SHIP.) → walkthrough video →
+FROM IDEA TO IMPACT winding path → Great ideas need builders (scroll-driven
+avatars) → crossing marquee banners → SHUFFLE THE DECK (draggable track
+cards) → WHERE STUDENTS BUILD (glossy sphere) → HOW IT WORKS (hanging
+tag cards) → "Your next project starts here." end card → footer.
 
-This is the static build output — deploy the contents of this repo as a static site.
-Source (editable Vite project) lives in the campuscode-redesign-code workspace.
+The editable Vite source lives in the workspace, not in this repo.
