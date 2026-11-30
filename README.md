@@ -11,7 +11,7 @@ Great ideas need builders (scroll-driven avatar animation) → crossing
 marquee banners → SHUFFLE THE DECK (draggable track cards, +10% size) →
 ENTER THE ARENA (challenge tickets) → GREAT IDEAS NEED BUILDERS (mission,
 lightbulb illustration) → WHERE STUDENTS BUILD (glossy sphere) → HOW IT
-WORKS (hanging tag cards) → "Your next project starts here." end card →
-footer.
+WORKS (hanging tag cards) → "Your next project starts here." end card
+(full-bleed) → footer.
 
 The editable Vite source lives in the workspace, not in this repo.
