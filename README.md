@@ -14,4 +14,10 @@ lightbulb illustration) → WHERE STUDENTS BUILD (glossy sphere) → HOW IT
 WORKS (hanging tag cards) → "Your next project starts here." end card
 (full-bleed) → footer.
 
+Login and signup use the arena theme: split card with the BUILD / COMPETE /
+SHIP panel and the students illustration, Archivo + Space Mono type, tabs
+for LOG IN / CREATE ACCOUNT, and a success pass after submit.
+
+The site is responsive across desktop, laptop, tablet and mobile.
+
 The editable Vite source lives in the workspace, not in this repo.
