@@ -18,7 +18,7 @@ Login and signup use the arena theme: split card with the BUILD / COMPETE /
 SHIP panel and the students illustration, Archivo + Space Mono type. Single
 form flow: Welcome back + Sign in, Create account button below, Create your
 account form with a terms checkbox, then an OTP step with simple animations.
-The cards hug their content — no dead space at the bottom.
+The cards are big and the content fills them — no dead space at the bottom.
 
 The site is responsive across desktop, laptop, tablet and mobile.
 
