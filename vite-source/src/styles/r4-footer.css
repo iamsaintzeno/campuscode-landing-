@@ -1,0 +1,316 @@
+.footer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    padding: 120px 6.7% 0 10.4%;
+
+    background: #f8f8f6;
+
+    color: #111;
+}
+
+.footer-main {
+    display: grid;
+
+    grid-template-columns: 1.871fr 1fr 1fr 1fr;
+
+    column-gap: clamp(32px, 4vw, 72px);
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: #111;
+}
+
+.footer-logo-mark {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    height: 52px;
+}
+
+.footer-logo-mark span {
+    display: block;
+
+    width: 9px;
+    height: 48px;
+
+    transform: skew(-17deg);
+
+    background: #111;
+}
+
+.footer-logo-mark span:nth-child(2) { background: #8972ff; }
+.footer-logo-mark span:nth-child(3) { background: #83bd19; }
+
+.footer-logo-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.footer-logo-text {
+    font-size: 26px;
+    font-weight: 800;
+
+    letter-spacing: 0.06em;
+}
+
+.footer-logo-subtext {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.13em;
+
+    color: #888;
+}
+
+.footer-description {
+    margin: 36px 0 0;
+
+    font-size: 19px;
+    line-height: 1.6;
+
+    color: #666;
+}
+
+/* The clone's global .app-shell rules force every <p> to 13px and every
+   <a> to 12px; these scoped overrides restore the footer's larger type. */
+.app-shell .footer .footer-description { font-size: 19px !important; }
+.app-shell .footer .footer-column a { font-size: 19px !important; }
+.app-shell .footer .footer-status a { font-size: 12px !important; }
+/* Footer modal triggers are <button>s (no dead href="#"); style them
+   exactly like the footer links, and beat the same global 12px rule. */
+.app-shell .footer .footer-column button { font-size: 19px !important; }
+.app-shell .footer .footer-status button { font-size: 12px !important; }
+.app-shell .footer .footer-bottom p,
+.app-shell .footer .footer-location,
+.app-shell .footer .footer-legal-links span { font-size: 12px !important; }
+
+.footer-status {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-top: 72px;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+
+    color: #777;
+}
+
+.footer-status .status-dot { background: #22c55e; }
+
+.footer-status a {
+    margin-left: 18px;
+    text-decoration: none;
+    color: #777;
+}
+
+.footer-status a:hover { color: #111; }
+
+/* Modal trigger buttons in the status row — same look as the links. */
+.footer-status button {
+    margin-left: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #777;
+    cursor: pointer;
+}
+
+.footer-status button:hover { color: #111; }
+
+
+/* ================= FOOTER COLUMNS ================= */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+}
+
+.footer-column h3 {
+    margin: 0 0 22px;
+
+    font-family: var(--font-mono);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 0.14em;
+
+    color: #4b32c3;
+}
+
+.footer-column a {
+    position: relative;
+
+    text-decoration: none;
+
+    font-size: 19px;
+
+    color: #666;
+
+    transition: color 0.3s ease;
+}
+
+/* Modal trigger buttons in the columns — same look as the links,
+   including the violet underline sweep on hover. */
+.footer-column button {
+    position: relative;
+
+    padding: 0;
+    border: 0;
+    background: none;
+
+    font-size: 19px;
+
+    color: #666;
+
+    cursor: pointer;
+    text-align: left;
+
+    transition: color 0.3s ease;
+}
+
+.footer-column a::after,
+.footer-column button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: #7a64f5;
+    transition: width 0.3s ease;
+}
+
+.footer-column a:hover { color: #111; }
+.footer-column a:hover::after { width: 100%; }
+.footer-column button:hover { color: #111; }
+.footer-column button:hover::after { width: 100%; }
+
+
+/* ================= GIANT WORDMARK ================= */
+
+.footer-wordmark {
+    margin: -64px -7.4% 0px -15.4%;
+
+    white-space: nowrap;
+
+    font-size: 20vw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+
+    color: rgba(120, 110, 170, 0.12);
+
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none; /* decorative only — must never block footer links */
+}
+
+
+/* ================= FOOTER BOTTOM ================= */
+
+.footer-bottom {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 28px 0 36px;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.footer-bottom p,
+.footer-location,
+.footer-legal-links span {
+    margin: 0;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+
+    color: #888;
+}
+
+.footer-legal-links { display: flex; gap: 8px; }
+
+
+/* Green status dot (base rule from Resource 4 landing.css — the footer
+   section only overrides its background colour). */
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #86bd19;
+}
+
+
+/* ================= TABLET / MOBILE ================= */
+
+@media (max-width: 900px) {
+    .footer { padding: 72px 24px 0; }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 32px;
+        row-gap: 48px;
+    }
+
+    .footer-brand { grid-column: 1 / -1; }
+
+    .footer-wordmark { margin: -32px -8% 0; }
+}
+
+@media (max-width: 560px) {
+    .footer { padding: 56px 20px 0; }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+    }
+
+    .footer-logo-text { font-size: 22px; }
+
+    .footer-description { font-size: 17px; }
+
+    .footer-status {
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        margin-top: 40px;
+    }
+
+    .footer-wordmark { margin: -20px -8% 0; }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 24px 0 32px;
+    }
+}

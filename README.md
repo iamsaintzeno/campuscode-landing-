@@ -55,6 +55,7 @@ Responsive across desktop, laptop, tablet and mobile.
 ├── CONTRIBUTING.md         # How to contribute
 ├── vercel.json             # SPA rewrites (/login, /signup, /explore, …)
 ├── _redirects              # SPA fallback (/* -> /index.html)
+├── vite-source/            # Editable Vite source for this page (see below)
 └── assets/
     ├── js/                 # Bundled JavaScript (React app + 3D hero)
     ├── css/                # Bundled stylesheet
@@ -84,7 +85,8 @@ client-side routes (`/login`, `/signup`, `/explore`, …) working, and
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> Note: this repo holds the **built static output**, not the editable Vite
-> source. Small fixes (copy, links, images) can be made here directly. For
-> bigger design changes, edit the Vite source, rebuild, and replace the files
-> in `assets/` + `index.html` — see CONTRIBUTING.md.
+> Note: the editable Vite source for this page lives in this repo under
+> [`vite-source/`](vite-source/) (React 19 + Vite + Tailwind). Small fixes
+> (copy, links, images) can be made to the built files here directly. For
+> bigger design changes, edit the Vite source, rebuild, and replace the
+> files in `assets/` + `index.html` — see CONTRIBUTING.md.

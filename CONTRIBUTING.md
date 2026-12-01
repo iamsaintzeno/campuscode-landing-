@@ -6,15 +6,16 @@ how this repo is laid out and how to get a change in.
 ## What this repo is
 
 This repo holds the **built static output** of the landing page (a React 19 +
-Vite + Tailwind CSS build), not the editable Vite source. That shapes what
-kind of contributions fit here:
+Vite + Tailwind CSS build) at its root — and the **editable Vite source**
+under [`vite-source/`](vite-source/). That shapes what kind of contributions
+fit where:
 
 | Change | Where it goes |
 |---|---|
 | Fix copy, a link, or the favicon | `index.html` |
 | Replace an image, avatar, or the video | `assets/images/`, `assets/videos/` |
 | Fix the README or this guide | `README.md`, `CONTRIBUTING.md` |
-| Bigger design or layout change | Edit the Vite source, rebuild, and replace the build output (see below) |
+| Bigger design or layout change | Edit `vite-source/`, rebuild, and replace the build output (see below) |
 
 **Do not edit the minified bundles in `assets/js/` and `assets/css/`
 directly** — they are generated files. If a fix needs a code change, rebuild
@@ -22,10 +23,17 @@ from source instead.
 
 ## For bigger changes (rebuild flow)
 
-1. Make the change in the Vite source.
-2. Run the production build.
-3. Replace `index.html` and the files under `assets/` in this repo with the
-   fresh build output, keeping the folder layout in
+1. Make the change in the Vite source under `vite-source/`.
+2. Run the production build from there:
+
+   ```bash
+   cd vite-source
+   npm install
+   npm run build
+   ```
+
+3. Replace `index.html` and the files under `assets/` at the repo root
+   with the fresh `dist/` output, keeping the folder layout in
    [README.md](README.md#project-structure):
    `assets/js/`, `assets/css/`, `assets/images/`, `assets/videos/`.
 4. Update every path reference if a filename changes (hashed names change on
