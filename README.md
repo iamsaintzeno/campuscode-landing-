@@ -6,17 +6,18 @@ Shripaad's boarding-pass concept, Shambhavi's brutalist editorial, and
 Raj Shah's redesign version).
 
 Sections in order: 3D hero (BUILD. COMPETE. SHIP., ends after the Explore
-Hackathons button) → walkthrough video → FROM IDEA TO IMPACT winding path →
-Great ideas need builders (scroll-driven avatar animation) → crossing
-marquee banners → SHUFFLE THE DECK (draggable track cards, +10% size) →
-ENTER THE ARENA (challenge tickets) → GREAT IDEAS NEED BUILDERS (mission,
-lightbulb illustration) → WHERE STUDENTS BUILD (glossy sphere) → HOW IT
-WORKS (hanging tag cards) → "Your next project starts here." end card
-(full-bleed) → footer.
+Hackathons button; COMPETE fills violet on hover) → walkthrough video →
+FROM IDEA TO IMPACT winding path → Great ideas need builders (scroll-driven
+avatar animation) → crossing marquee banners → SHUFFLE THE DECK (draggable
+track cards, +10% size) → ENTER THE ARENA (challenge tickets) → GREAT IDEAS
+NEED BUILDERS (mission, lightbulb illustration) → WHERE STUDENTS BUILD
+(glossy sphere) → HOW IT WORKS (hanging tag cards) → "Your next project
+starts here." end card (full-bleed) → footer.
 
 Login and signup use the arena theme: split card with the BUILD / COMPETE /
-SHIP panel and the students illustration, Archivo + Space Mono type, tabs
-for LOG IN / CREATE ACCOUNT, and a success pass after submit.
+SHIP panel and the students illustration, Archivo + Space Mono type. Single
+form flow: Welcome back + Sign in, Create account button below, Create your
+account form with a terms checkbox, then an OTP step with simple animations.
 
 The site is responsive across desktop, laptop, tablet and mobile.
 
