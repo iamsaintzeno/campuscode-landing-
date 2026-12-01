@@ -20,6 +20,11 @@ form flow: Welcome back + Sign in, Create account button below, Create your
 account form with a terms checkbox, then an OTP step with simple animations.
 The cards are big and the content fills them — no dead space at the bottom.
 
+Popups: Terms and Conditions (from the signup checkbox and footer TERMS),
+Privacy Policy (footer PRIVACY), Contact/Support (footer CONTACT and Support,
+with the mail and a form), Hackathon Rules and FAQ. Footer links point to
+real sections (About, Hackathons, How it works, Community) — no dead links.
+
 The site is responsive across desktop, laptop, tablet and mobile.
 
 The editable Vite source lives in the workspace, not in this repo.
