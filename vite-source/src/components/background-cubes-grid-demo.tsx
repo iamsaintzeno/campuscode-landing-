@@ -40,8 +40,6 @@ export default function BackgroundCubesGridDemo() {
           {...fadeUp(0.06)}
           className="hero-lead"
         >
-          <span className="hero-lead-dot" aria-hidden="true" />
-          Building bold products with student innovation
         </motion.p>
         <motion.h1
           id="campuscode-hero-heading"

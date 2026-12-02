@@ -1,9 +1,8 @@
 # CampusCode — New Landing Page
 
-The new CampusCode landing page: a static build assembled from the best of the
-Round 2 rebuild demos (Piyush's clean redesign, Bilal's playful variant,
-Shripaad's boarding-pass concept, Shambhavi's brutalist editorial, and
-Raj Shah's redesign).
+The new CampusCode landing page, based on Raj Shah's redesign
+(campuscode-changes1) with our arena login/signup and popups kept, and the
+four sections Raj had switched off restored.
 
 **Live site:** https://campuscode-changes.vercel.app/
 
@@ -17,21 +16,30 @@ A single-page React 19 + Vite + Tailwind CSS build, served as static files.
 No backend, no build step needed to view it — open `index.html` through any
 static file server and it runs.
 
+## Navbar
+
+Raj's Dynamic Island design: a full-width light bar at the top with the logo,
+Ecosystem, Watch, How it works, Tickets and Mission, plus a Login link and a
+Sign up button. Once you scroll, it shrinks into a floating dark glass pill
+in the middle of the screen with the same links in white and a lime Sign up
+button. On mobile the hamburger menu carries Login + Sign up.
+
 ## Sections (in order)
 
 1. **3D hero** — BUILD. COMPETE. SHIP. (ends after the Explore Hackathons
    button; COMPETE fills violet on hover)
-2. **Walkthrough video** — "What is CampusCode"
-3. **FROM IDEA TO IMPACT** — winding path
-4. **Great ideas need builders** — scroll-driven avatar animation
-5. **Crossing marquee banners**
-6. **SHUFFLE THE DECK** — draggable track cards (+10% size)
-7. **ENTER THE ARENA** — challenge tickets
-8. **GREAT IDEAS NEED BUILDERS** — mission, lightbulb illustration
-9. **WHERE STUDENTS BUILD** — glossy sphere
-10. **HOW IT WORKS** — hanging tag cards
-11. **"Your next project starts here."** — end card (full-bleed)
-12. **Footer**
+2. **Crossing marquee banners** — lime-green + purple diagonal bands
+3. **Ecosystem** — orbiting atom
+4. **Walkthrough video** — "What is CampusCode"
+5. **FROM IDEA TO IMPACT** — winding path
+6. **HOW IT WORKS** — hanging tag cards
+7. **Great ideas need builders** — scroll-driven avatar animation
+8. **SHUFFLE THE DECK** — draggable track cards (+10% size)
+9. **ENTER THE ARENA** — challenge tickets
+10. **GREAT IDEAS NEED BUILDERS** — mission, lightbulb illustration
+11. **WHERE STUDENTS BUILD** — glossy sphere
+12. **"Your next project starts here."** — end card (full-bleed)
+13. **Footer**
 
 Login and signup use the arena theme: split card with the BUILD / COMPETE /
 SHIP panel and the students illustration, Archivo + Space Mono type. Single
@@ -48,7 +56,7 @@ Responsive across desktop, laptop, tablet and mobile.
 
 ## Project structure
 
-```
+```text
 .
 ├── index.html              # Entry point — loads the JS + CSS bundles
 ├── README.md               # This file
@@ -56,13 +64,15 @@ Responsive across desktop, laptop, tablet and mobile.
 ├── vercel.json             # SPA rewrites (/login, /signup, /explore, …)
 ├── _redirects              # SPA fallback (/* -> /index.html)
 ├── vite-source/            # Editable Vite source for this page (see below)
-└── assets/
-    ├── js/                 # Bundled JavaScript (React app + 3D hero)
-    ├── css/                # Bundled stylesheet
-    ├── images/             # Logo, track cards, hero illustration
-    │   └── avatars/        # Scroll-animation avatar photos
-    └── videos/             # Walkthrough video
+├── assets/                 # Bundled JS + CSS + imported images/video
+├── avatars/                # Scroll-animation avatar photos
+├── arena-students.webp     # Login/signup illustration
+└── campuscode-logo-mark.png
 ```
+
+The build output is used exactly as Vite produces it — flat, no
+post-processing. `npm run build` in `vite-source/` reproduces the files at
+the repo root.
 
 ## Run it locally
 
@@ -89,4 +99,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 > [`vite-source/`](vite-source/) (React 19 + Vite + Tailwind). Small fixes
 > (copy, links, images) can be made to the built files here directly. For
 > bigger design changes, edit the Vite source, rebuild, and replace the
-> files in `assets/` + `index.html` — see CONTRIBUTING.md.
+> files at the repo root with the fresh `dist/` output — see CONTRIBUTING.md.

@@ -12,8 +12,10 @@
    ===================================================================== */
 
 .cc-hiw {
-    --hiw-ink: #000;
-    --hiw-paper: #fff;
+    --hiw-ink: #111111;
+    --hiw-paper: #ffffff;
+    --hiw-purple: var(--purple, #7665ff);
+    --hiw-lime: var(--lime, #a8e62e);
     --hiw-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
     position: relative;
@@ -27,10 +29,10 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 
     /* the same fine grid recipe the other landing sections use */
-    background-image:
+    /* background-image:
         linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
-    background-size: 44px 44px;
+    background-size: 44px 44px; */
 
     overflow-x: clip;
     color: var(--hiw-ink);
@@ -74,6 +76,7 @@
 /* second line leans forward, like the reference */
 .cc-hiw__line--italic {
     font-style: italic;
+    color: var(--hiw-purple);
     padding-right: 0.06em; /* keeps the slanted full stop from being clipped */
 }
 
@@ -85,7 +88,7 @@
     line-height: 1.4;
     letter-spacing: -0.01em;
 
-    color: var(--hiw-ink);
+    color: var(--muted, #71716f);
 }
 
 /* ================= STAGE ================= */
@@ -144,7 +147,7 @@
     padding: 2.3cqw 3cqw 0; /* side padding is wider than the overlap, so text is never covered */
 
     background: var(--hiw-paper);
-    border: 1.5px solid var(--hiw-ink);
+    border: 1.5px solid rgba(118, 101, 255, 0.25);
     border-radius: 2.2cqw;
 
     box-shadow:
@@ -169,7 +172,7 @@
     letter-spacing: -0.04em;
     font-variant-numeric: lining-nums;
 
-    color: var(--hiw-ink);
+    color: var(--hiw-purple);
 }
 
 /* short dash under the number */
@@ -181,7 +184,7 @@
 
     margin: 1.2cqw 0 2.1cqw;
 
-    background: var(--hiw-ink);
+    background: var(--hiw-lime);
     border-radius: 2px;
 }
 
@@ -213,7 +216,7 @@
     width: 100%;
     height: 3px;
 
-    background: var(--hiw-ink);
+    background: var(--hiw-lime);
     border-radius: 2px;
 
     transform: scaleX(0);
@@ -244,7 +247,7 @@
     height: auto;
 
     fill: none;
-    stroke: var(--hiw-ink);
+    stroke: var(--hiw-purple);
     stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;

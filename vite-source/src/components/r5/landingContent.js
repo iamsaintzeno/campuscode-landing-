@@ -13,7 +13,7 @@ export const steps = [
 ]
 
 export const hackathons = [
-  { category: 'ARTIFICIAL INTELLIGENCE', title: 'AI INNOVATION', description: 'Build intelligent solutions for problems that matter.', status: 'LIVE' },
+  { category: 'ARTIFICIAL INTELLIGENCE', title: 'AI ENGINEERING', description: 'Build intelligent solutions for problems that matter.', status: 'LIVE' },
   { category: 'WEB DEVELOPMENT', title: 'FUTURE WEB', description: 'Design and ship the next generation of digital experiences.', status: 'OPEN' },
   { category: 'SMART TECHNOLOGY', title: 'CAMPUS TECH', description: 'Create technology that makes student life better.', status: 'UPCOMING' },
 ]

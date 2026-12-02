@@ -13,13 +13,12 @@ fit where:
 | Change | Where it goes |
 |---|---|
 | Fix copy, a link, or the favicon | `index.html` |
-| Replace an image, avatar, or the video | `assets/images/`, `assets/videos/` |
+| Replace an image, avatar, or the video | `assets/` (imported files) or `avatars/` / `arena-students.webp` (public files at the root) |
 | Fix the README or this guide | `README.md`, `CONTRIBUTING.md` |
 | Bigger design or layout change | Edit `vite-source/`, rebuild, and replace the build output (see below) |
 
-**Do not edit the minified bundles in `assets/js/` and `assets/css/`
-directly** — they are generated files. If a fix needs a code change, rebuild
-from source instead.
+**Do not edit the minified bundles in `assets/` directly** — they are
+generated files. If a fix needs a code change, rebuild from source instead.
 
 ## For bigger changes (rebuild flow)
 
@@ -33,13 +32,12 @@ from source instead.
    ```
 
 3. Replace `index.html` and the files under `assets/` at the repo root
-   with the fresh `dist/` output, keeping the folder layout in
-   [README.md](README.md#project-structure):
-   `assets/js/`, `assets/css/`, `assets/images/`, `assets/videos/`.
-4. Update every path reference if a filename changes (hashed names change on
-   every build — update `index.html` and any asset path inside the JS
-   bundle to match).
-5. Preview locally (below) and check every image, the video, and the
+   with the fresh `dist/` output, plus the public files at the root
+   (`avatars/`, `arena-students.webp`, `campuscode-logo-mark.png`).
+   Use the build output exactly as Vite produces it — flat, no
+   post-processing, no path rewriting inside the bundles. A fresh build
+   reproduces the live site.
+4. Preview locally (below) and check every image, the video, and the
    login/signup routes before opening a PR.
 
 ## Preview locally
@@ -60,10 +58,7 @@ Then open http://localhost:8000. Check desktop and mobile widths, and visit
 2. Keep the change focused — one thing per PR.
 3. In the PR description, say what changed and what you checked
    (e.g. "previewed locally, all images load, /login works").
-4. Keep the folder layout as documented in
-   [README.md](README.md#project-structure). New images go in
-   `assets/images/`, new video in `assets/videos/`, never loose at the root.
-5. Do not commit `node_modules`, editor config, or OS files (`.DS_Store`,
+4. Do not commit `node_modules`, editor config, or OS files (`.DS_Store`,
    `Thumbs.db`).
 
 ## Reporting a bug
