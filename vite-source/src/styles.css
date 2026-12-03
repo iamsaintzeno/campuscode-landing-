@@ -12162,7 +12162,7 @@ button {
     gap: 8px;
   }
   .site-header .nav-login {
-    display: none;
+    display: inline-flex;
   }
   .site-header .button-small {
     padding: 8px 12px;

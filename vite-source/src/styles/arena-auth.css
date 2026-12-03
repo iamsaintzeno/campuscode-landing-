@@ -235,6 +235,8 @@
 /* Organisers sign in with two-factor authentication (OTP card);       */
 /* both forms carry a small client-side arithmetic captcha.            */
 /* ------------------------------------------------------------------ */
+.arena-auth .organizer-link { display: block; width: 100%; margin-top: .85rem; padding: 0; border: 0; background: transparent; color: var(--ink-soft); font-family: "Space Mono", monospace; font-size: .7rem; letter-spacing: .03em; text-align: center; cursor: pointer; }
+.arena-auth .organizer-link:hover { color: var(--violet); text-decoration: underline; }
 .arena-auth .role-toggle { display: flex; gap: .5rem; }
 .arena-auth .role-btn { flex: 1; min-height: 3rem; border: 1px solid var(--field-line); border-radius: 12px; background: transparent; color: var(--ink-soft); font-weight: 600; font-size: .9rem; cursor: pointer; }
 .arena-auth .role-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }

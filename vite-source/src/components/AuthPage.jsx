@@ -368,32 +368,6 @@ export default function AuthPage({ initialMode = 'login' }) {
                 <p className="lede">Log in to your builder space — your team, your arena, your build.</p>
                 <form data-form="login" noValidate onSubmit={handleLoginSubmit}>
                   <div className="field">
-                    <label>Logging in as</label>
-                    <div className="role-toggle" role="group" aria-label="Login role">
-                      <button
-                        type="button"
-                        className={role === 'student' ? 'role-btn on' : 'role-btn'}
-                        aria-pressed={role === 'student'}
-                        onClick={() => setRole('student')}
-                      >
-                        Student
-                      </button>
-                      <button
-                        type="button"
-                        className={role === 'organizer' ? 'role-btn on' : 'role-btn'}
-                        aria-pressed={role === 'organizer'}
-                        onClick={() => setRole('organizer')}
-                      >
-                        Organiser
-                      </button>
-                    </div>
-                    <div className="role-note">
-                      {role === 'organizer'
-                        ? 'Organisers sign in with two-factor authentication — a 6-digit code is sent to your email.'
-                        : 'Students sign in directly.'}
-                    </div>
-                  </div>
-                  <div className="field">
                     <label htmlFor="li-email">Email address</label>
                     <div className="control">
                       <input
@@ -476,6 +450,16 @@ export default function AuthPage({ initialMode = 'login' }) {
                   </div>
                   <button className="btn btn-main" type="submit">
                     SIGN IN →
+                  </button>
+                  <button
+                    type="button"
+                    className="organizer-link"
+                    aria-pressed={role === 'organizer'}
+                    onClick={() => setRole(role === 'organizer' ? 'student' : 'organizer')}
+                  >
+                    {role === 'organizer'
+                      ? 'Organizer 2FA sign-in on — switch back to student sign-in'
+                      : 'Organizer? Sign in with 2FA'}
                   </button>
                 </form>
                 <hr className="divider" />
