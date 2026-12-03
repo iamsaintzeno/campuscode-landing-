@@ -72,14 +72,6 @@ function SiteHeader({ menuOpen, setMenuOpen, homePrefix = "" }) {
         <a href={`${homePrefix}#how-it-works`}>How it works</a>{" "}
         <a href={`${homePrefix}#tracks`}>Tickets</a>{" "}
         <a href={`${homePrefix}#mission`}>Mission</a>{" "}
-        <div className={"nav-mobile-auth"}>
-          <a className={"nav-mobile-login"} href={"/login"}>
-            Login
-          </a>{" "}
-          <a className={"button button-dark button-small"} href={"/signup"}>
-            Sign up <span aria-hidden={"true"}>↗</span>
-          </a>
-        </div>{" "}
       </nav>{" "}
       <div className={"nav-actions"}>
         {" "}
@@ -193,25 +185,22 @@ export default function App() {
           </motion.div>
         </div>
         <motion.div {...entranceMotion(reduceMotion, 2)}>
-          <WindingPathSection />
+          {/* <WindingPathSection /> */}
         </motion.div>
           <motion.div {...entranceMotion(reduceMotion, 9)}>
             <HowItWorks />
           </motion.div>
-        <motion.div {...entranceMotion(reduceMotion, 3)}>
+        {/* <motion.div {...entranceMotion(reduceMotion, 3)}>
           <BuildersSection />
-        </motion.div>
+        </motion.div> */}
         <motion.div {...entranceMotion(reduceMotion, 5)}>
           <TracksSection />
         </motion.div>
-        <motion.div {...entranceMotion(reduceMotion, 6)}>
+        {/* <motion.div {...entranceMotion(reduceMotion, 6)}>
           <HackathonsSection />
-        </motion.div>
+        </motion.div> */}
         <motion.div {...entranceMotion(reduceMotion, 7)}>
           <MissionSection /> 
-        </motion.div>
-        <motion.div {...entranceMotion(reduceMotion, 8)}>
-          <AboutSection />
         </motion.div>
         <motion.div {...entranceMotion(reduceMotion, 10)}>
           <FinalCtaSection />

@@ -95,6 +95,22 @@ export default function AuthPage({ initialMode = 'login' }) {
   const [pendingPass, setPendingPass] = useState(null);
   const otpRefs = useRef([]);
 
+  // Login role: students sign in directly; organisers go through 2FA OTP.
+  const [role, setRole] = useState('student');
+  // Which flow the OTP step belongs to: 'register' (signup) or 'login2fa' (organiser login).
+  const [otpContext, setOtpContext] = useState('register');
+  const [pendingLoginPass, setPendingLoginPass] = useState(null);
+
+  // Captcha: one small arithmetic challenge per form (login + register).
+  // Static preview: fully client-side, no backend.
+  const makeCaptcha = () => {
+    const a = 2 + Math.floor(Math.random() * 8);
+    const b = 2 + Math.floor(Math.random() * 8);
+    return { a, b, answer: String(a + b), input: '' };
+  };
+  const [liCaptcha, setLiCaptcha] = useState(makeCaptcha);
+  const [rgCaptcha, setRgCaptcha] = useState(makeCaptcha);
+
   const strength = strengthFor(rgPass);
 
   useEffect(() => {
@@ -108,6 +124,10 @@ export default function AuthPage({ initialMode = 'login' }) {
       setOtpNote('');
       setOtpVerified(false);
       setPendingPass(null);
+      setOtpContext('register');
+      setPendingLoginPass(null);
+      setLiCaptcha(makeCaptcha());
+      setRgCaptcha(makeCaptcha());
       setView(next);
     };
     window.addEventListener('popstate', syncMode);
@@ -123,6 +143,10 @@ export default function AuthPage({ initialMode = 'login' }) {
     setOtpNote('');
     setOtpVerified(false);
     setPendingPass(null);
+    setOtpContext('register');
+    setPendingLoginPass(null);
+    setLiCaptcha(makeCaptcha());
+    setRgCaptcha(makeCaptcha());
     const nextPath = next === 'register' ? '/signup' : '/login';
     if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
     setView(next);
@@ -142,6 +166,25 @@ export default function AuthPage({ initialMode = 'login' }) {
     });
   };
 
+  // Captcha check (per form). A wrong answer regenerates the challenge
+  // so it cannot be retried against the same numbers.
+  const checkCaptcha = (which) => {
+    const c = which === 'li' ? liCaptcha : rgCaptcha;
+    const id = which === 'li' ? 'li-captcha' : 'rg-captcha';
+    if (!c.input.trim()) {
+      setErr(id, 'Solve the captcha to continue.');
+      return false;
+    }
+    if (c.input.trim() !== c.answer) {
+      setErr(id, 'That answer is wrong — try the new challenge.');
+      if (which === 'li') setLiCaptcha(makeCaptcha());
+      else setRgCaptcha(makeCaptcha());
+      return false;
+    }
+    clearErr(id);
+    return true;
+  };
+
   const succeed = (title, msg, pass) => {
     setSuccess({ title, msg, pass: pass ? { ...pass, id: makeId() } : null });
     setView('success');
@@ -151,9 +194,22 @@ export default function AuthPage({ initialMode = 'login' }) {
     event.preventDefault();
     let ok = setErr('li-email', validEmail(liEmail) ? '' : 'Enter a valid email address.');
     ok = setErr('li-pass', liPass.length ? '' : 'Enter your password.') && ok;
+    ok = checkCaptcha('li') && ok;
     if (!ok) return;
     const em = liEmail.trim();
     const name = em.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Builder';
+    // Organisers sign in with two-factor authentication: show the OTP card.
+    if (role === 'organizer') {
+      setPendingLoginPass({ name, meta: em.toUpperCase() });
+      setOtpContext('login2fa');
+      setOtp(EMPTY_OTP);
+      setOtpError('');
+      setOtpNote('');
+      setOtpVerified(false);
+      setView('otp');
+      setTimeout(() => otpRefs.current[0]?.focus(), 60);
+      return;
+    }
     succeed('Welcome back, builder.', 'You are signed in — here is your builder pass.', {
       name,
       meta: em.toUpperCase(),
@@ -178,11 +234,13 @@ export default function AuthPage({ initialMode = 'login' }) {
     ok = setErr('rg-pass', rgPass.length < 8 ? 'Use at least 8 characters.' : '') && ok;
     ok = setErr('rg-pass2', rgPass2 !== rgPass || !rgPass2 ? 'Passwords don’t match.' : '') && ok;
     ok = setErr('rg-terms', terms ? '' : 'Please accept the terms and conditions to continue.') && ok;
+    ok = checkCaptcha('rg') && ok;
     if (!ok) return;
     setPendingPass({
       name: rgName.trim(),
       meta: `${rgCollege.trim().toUpperCase()} · ${rgEmail.trim().toUpperCase()}`,
     });
+    setOtpContext('register');
     setOtp(EMPTY_OTP);
     setOtpError('');
     setOtpNote('');
@@ -229,7 +287,11 @@ export default function AuthPage({ initialMode = 'login' }) {
     }
     setOtpVerified(true);
     setTimeout(() => {
-      succeed('Your pass is ready', 'Account created — welcome to the arena.', pendingPass);
+      if (otpContext === 'login2fa') {
+        succeed('Welcome back, builder.', 'Two-factor authentication complete — you are signed in.', pendingLoginPass);
+      } else {
+        succeed('Your pass is ready', 'Account created — welcome to the arena.', pendingPass);
+      }
     }, 650);
   };
 
@@ -237,7 +299,7 @@ export default function AuthPage({ initialMode = 'login' }) {
     event.preventDefault();
     setOtp(EMPTY_OTP);
     setOtpError('');
-    setOtpNote(`New code sent to ${rgEmail.trim()}.`);
+    setOtpNote(`New code sent to ${(otpContext === 'login2fa' ? liEmail : rgEmail).trim()}.`);
     otpRefs.current[0]?.focus();
   };
 
@@ -306,6 +368,32 @@ export default function AuthPage({ initialMode = 'login' }) {
                 <p className="lede">Log in to your builder space — your team, your arena, your build.</p>
                 <form data-form="login" noValidate onSubmit={handleLoginSubmit}>
                   <div className="field">
+                    <label>Logging in as</label>
+                    <div className="role-toggle" role="group" aria-label="Login role">
+                      <button
+                        type="button"
+                        className={role === 'student' ? 'role-btn on' : 'role-btn'}
+                        aria-pressed={role === 'student'}
+                        onClick={() => setRole('student')}
+                      >
+                        Student
+                      </button>
+                      <button
+                        type="button"
+                        className={role === 'organizer' ? 'role-btn on' : 'role-btn'}
+                        aria-pressed={role === 'organizer'}
+                        onClick={() => setRole('organizer')}
+                      >
+                        Organiser
+                      </button>
+                    </div>
+                    <div className="role-note">
+                      {role === 'organizer'
+                        ? 'Organisers sign in with two-factor authentication — a 6-digit code is sent to your email.'
+                        : 'Students sign in directly.'}
+                    </div>
+                  </div>
+                  <div className="field">
                     <label htmlFor="li-email">Email address</label>
                     <div className="control">
                       <input
@@ -343,6 +431,42 @@ export default function AuthPage({ initialMode = 'login' }) {
                       {eyeToggle('li-pass')}
                     </div>
                     {errBlock('li-pass')}
+                  </div>
+                  <div className="field captcha-field">
+                    <label htmlFor="li-captcha">Captcha — prove you are human</label>
+                    <div className="captcha-row">
+                      <span className="captcha-challenge" aria-label={`Captcha challenge: ${liCaptcha.a} plus ${liCaptcha.b}`}>
+                        {liCaptcha.a} + {liCaptcha.b} = ?
+                      </span>
+                      <div className="control captcha-control">
+                        <input
+                          id="li-captcha"
+                          name="captcha"
+                          type="text"
+                          inputMode="numeric"
+                          placeholder="Your answer"
+                          autoComplete="off"
+                          value={liCaptcha.input}
+                          onChange={(e) => {
+                            setLiCaptcha((prev) => ({ ...prev, input: e.target.value.replace(/\D/g, '') }));
+                            clearErr('li-captcha');
+                          }}
+                          className={errors['li-captcha'] ? 'invalid' : ''}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="captcha-refresh"
+                        aria-label="Get a new captcha"
+                        onClick={() => {
+                          setLiCaptcha(makeCaptcha());
+                          clearErr('li-captcha');
+                        }}
+                      >
+                        ↻
+                      </button>
+                    </div>
+                    {errBlock('li-captcha')}
                   </div>
                   <div className="row-between">
                     <span className="note">For students &amp; organisers</span>
@@ -506,6 +630,42 @@ export default function AuthPage({ initialMode = 'login' }) {
                     </label>
                     {errBlock('rg-terms')}
                   </div>
+                  <div className="field captcha-field">
+                    <label htmlFor="rg-captcha">Captcha — prove you are human</label>
+                    <div className="captcha-row">
+                      <span className="captcha-challenge" aria-label={`Captcha challenge: ${rgCaptcha.a} plus ${rgCaptcha.b}`}>
+                        {rgCaptcha.a} + {rgCaptcha.b} = ?
+                      </span>
+                      <div className="control captcha-control">
+                        <input
+                          id="rg-captcha"
+                          name="captcha"
+                          type="text"
+                          inputMode="numeric"
+                          placeholder="Your answer"
+                          autoComplete="off"
+                          value={rgCaptcha.input}
+                          onChange={(e) => {
+                            setRgCaptcha((prev) => ({ ...prev, input: e.target.value.replace(/\D/g, '') }));
+                            clearErr('rg-captcha');
+                          }}
+                          className={errors['rg-captcha'] ? 'invalid' : ''}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="captcha-refresh"
+                        aria-label="Get a new captcha"
+                        onClick={() => {
+                          setRgCaptcha(makeCaptcha());
+                          clearErr('rg-captcha');
+                        }}
+                      >
+                        ↻
+                      </button>
+                    </div>
+                    {errBlock('rg-captcha')}
+                  </div>
                   <button className="btn btn-alt" type="submit">
                     CREATE ACCOUNT →
                   </button>
@@ -520,9 +680,17 @@ export default function AuthPage({ initialMode = 'login' }) {
               </div>
 
               <div className={view === 'otp' ? 'view on view-center' : 'view'} data-view="otp">
-                <h2 className="form-title">Enter the code</h2>
+                <h2 className="form-title">{otpContext === 'login2fa' ? 'Two-factor authentication' : 'Enter the code'}</h2>
                 <p className="lede">
-                  We sent a 6-digit code to <strong>{rgEmail.trim() || 'your email'}</strong>. Enter it below to verify your account.
+                  {otpContext === 'login2fa' ? (
+                    <>
+                      Two-factor authentication — we sent a 6-digit code to <strong>{liEmail.trim() || 'your email'}</strong>. Enter it below to finish signing in as an organiser.
+                    </>
+                  ) : (
+                    <>
+                      We sent a 6-digit code to <strong>{rgEmail.trim() || 'your email'}</strong>. Enter it below to verify your account.
+                    </>
+                  )}
                 </p>
                 <form data-form="otp" noValidate onSubmit={handleOtpVerify}>
                   <div className="otp-boxes">
@@ -558,7 +726,7 @@ export default function AuthPage({ initialMode = 'login' }) {
                       <span className="tick" aria-hidden="true">
                         ✓
                       </span>
-                      Code verified — welcome to the arena!
+                      {otpContext === 'login2fa' ? 'Code verified — signing you in…' : 'Code verified — welcome to the arena!'}
                     </div>
                   )}
                   <div className="otp-resend">

@@ -229,3 +229,22 @@
 @media (max-width: 620px) {
   .app-shell .arena-auth .otp-box { font-size: 1.25rem !important; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Role toggle (login card) + captcha (login + signup) — added Dec 3.   */
+/* Organisers sign in with two-factor authentication (OTP card);       */
+/* both forms carry a small client-side arithmetic captcha.            */
+/* ------------------------------------------------------------------ */
+.arena-auth .role-toggle { display: flex; gap: .5rem; }
+.arena-auth .role-btn { flex: 1; min-height: 3rem; border: 1px solid var(--field-line); border-radius: 12px; background: transparent; color: var(--ink-soft); font-weight: 600; font-size: .9rem; cursor: pointer; }
+.arena-auth .role-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.arena-auth .role-note { margin-top: .45rem; font-size: .8rem; color: var(--ink-soft); }
+.arena-auth .captcha-row { display: flex; align-items: center; gap: .6rem; }
+.arena-auth .captcha-challenge { font-family: "Space Mono", monospace; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.arena-auth .captcha-control { flex: 1; min-width: 0; }
+.arena-auth .captcha-control input { padding-right: .9rem; }
+.arena-auth .captcha-refresh { flex: 0 0 auto; width: 44px; height: 44px; min-height: 44px; border: 1px solid var(--field-line); border-radius: 12px; background: transparent; color: var(--ink); font-size: 1.15rem; cursor: pointer; display: grid; place-items: center; }
+.arena-auth .captcha-refresh:hover { border-color: var(--ink); }
+/* Font-size compatibility (same .app-shell global rules as above). */
+.app-shell .arena-auth .role-btn { font-size: .9rem !important; }
+.app-shell .arena-auth .captcha-refresh { font-size: 1.15rem !important; }

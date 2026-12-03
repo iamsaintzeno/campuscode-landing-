@@ -11,7 +11,6 @@ const LINK_COLUMNS = [
   ],
   [
     { label: 'FAQ', modal: 'faq' },
-    { label: 'Support', modal: 'contact' },
     { label: 'Contact', modal: 'contact' },
     { label: 'Terms', modal: 'terms' },
     { label: 'Privacy', modal: 'privacy' },
