@@ -38,6 +38,8 @@
             'soft': '0 2px 10px rgba(17, 24, 39, 0.03)',
             'card-hover': '0 10px 25px -5px rgba(17, 24, 39, 0.06), 0 4px 10px -3px rgba(149, 225, 52, 0.12)',
             'lime-glow': '0 8px 24px -4px rgba(149, 225, 52, 0.35)',
+            'glass': '0 8px 28px rgba(17, 24, 39, 0.08), 0 2px 8px rgba(17, 24, 39, 0.04)',
+            'dock': '0 16px 48px rgba(17, 24, 39, 0.22), 0 4px 16px rgba(149, 225, 52, 0.18)',
           }
         }
       }
@@ -66,8 +68,18 @@
     }
 
     .ai-card-surface {
-      background: linear-gradient(145deg, #F6FCEF 0%, #FFFFFF 65%, #F2FCE6 100%);
+      background: linear-gradient(145deg, rgba(246, 252, 239, 0.85) 0%, rgba(255, 255, 255, 0.75) 65%, rgba(242, 252, 230, 0.85) 100%);
     }
+
+    /* Frosted-glass page background (matches the Dock) */
+    body {
+      background: linear-gradient(160deg, #EFF9E6 0%, #F8FAF8 42%, #EAF3E8 100%);
+      background-attachment: fixed;
+    }
+
+    /* Hide the Dock horizontal scrollbar on small screens */
+    .dock-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+    .dock-scroll::-webkit-scrollbar { display: none; }
 
     /* Smooth progress bar fill animation */
     @keyframes fillBar {
@@ -85,7 +97,7 @@
     }
   </style>
 </head>
-<body class="bg-campus-bg text-campus-ink font-sans antialiased selection:bg-campus-lime selection:text-campus-ink">
+<body class="text-campus-ink font-sans antialiased selection:bg-campus-lime selection:text-campus-ink">
 
 
   <div class="min-h-screen flex flex-col">
@@ -94,7 +106,7 @@
     <div class="flex-1 flex flex-col min-w-0">
 
       <!-- Top Utility Bar -->
-      <header class="sticky top-0 z-30 h-16 bg-white/85 backdrop-blur-md border-b border-campus-border px-4 sm:px-8 flex items-center justify-between gap-4">
+      <header class="sticky top-0 z-30 h-16 bg-white/70 backdrop-blur-xl border-b border-white/60 shadow-[0_4px_20px_rgba(17,24,39,0.06)] px-4 sm:px-8 flex items-center justify-between gap-4">
         
         <!-- Left: Mobile Menu + Breadcrumb -->
         <div class="flex items-center gap-3">
@@ -131,7 +143,7 @@
               type="text" 
               oninput="filterDashboardCards(this.value)"
               placeholder="Search events, skills, AI tools..." 
-              class="w-full pl-9 pr-12 py-1.5 text-xs bg-campus-bg border border-campus-border rounded-xl focus:outline-none focus:border-campus-lime focus:bg-white transition-all"
+              class="w-full pl-9 pr-12 py-1.5 text-xs bg-white/60 backdrop-blur border border-white/70 rounded-xl focus:outline-none focus:border-campus-lime focus:bg-white/90 transition-all"
             />
             <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-gray-400 bg-white px-1.5 py-0.5 rounded border border-gray-200">⌘K</kbd>
           </div>
@@ -157,13 +169,13 @@
       </header>
 
       <!-- ==================== MAIN WORKSPACE CONTAINER ==================== -->
-      <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-28 space-y-6">
+      <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-40 space-y-6">
 
         <!-- ROW 1: RELOCATED HEADER + COMPACT 4-STAT KPI RIBBON (Side-by-Side on Desktop for Instant Scannability) -->
         <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-5 pb-1">
           <!-- Greeting Block -->
           <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-campus-border shadow-2xs mb-2.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/70 backdrop-blur-xl border border-white/70 shadow-[0_4px_14px_rgba(17,24,39,0.06)] mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-campus-lime"></span>
               <span class="text-[10px] font-bold tracking-widest uppercase text-gray-500">Student Workspace • Live</span>
             </div>
@@ -178,7 +190,7 @@
           <!-- Relocated 4-KPI Mini Bento Strip (Elevated from mid-page to top header row) -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 xl:w-[540px] shrink-0">
             <!-- KPI 1 -->
-            <div onclick="filterEventsByTab('all')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+            <div onclick="filterEventsByTab('all')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Registered</span>
                 <i data-lucide="layers" class="w-3.5 h-3.5 text-gray-400 group-hover:text-green-600"></i>
@@ -190,7 +202,7 @@
             </div>
 
             <!-- KPI 2 -->
-            <div onclick="filterEventsByTab('ongoing')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+            <div onclick="filterEventsByTab('ongoing')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Ongoing</span>
                 <i data-lucide="activity" class="w-3.5 h-3.5 text-gray-400 group-hover:text-campus-indigo"></i>
@@ -202,7 +214,7 @@
             </div>
 
             <!-- KPI 3 -->
-            <div onclick="filterEventsByTab('completed')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+            <div onclick="filterEventsByTab('completed')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Completed</span>
                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gray-400 group-hover:text-green-600"></i>
@@ -214,7 +226,7 @@
             </div>
 
             <!-- KPI 4 -->
-            <div onclick="showToast('2 Verified Certificates ready to download')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+            <div onclick="showToast('2 Verified Certificates ready to download')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Certificates</span>
                 <i data-lucide="award" class="w-3.5 h-3.5 text-gray-400 group-hover:text-amber-500"></i>
@@ -234,7 +246,7 @@
           <div class="lg:col-span-8 space-y-6">
 
             <!-- CARD 1: REDESIGNED HERO SPOTLIGHT CARD ('ReBuild '26') -->
-            <article class="searchable-card relative overflow-hidden bg-white border border-campus-border rounded-3xl p-6 sm:p-8 shadow-soft hover:shadow-card-hover transition-all hero-radial-glow">
+            <article class="searchable-card relative overflow-hidden bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-6 sm:p-8 shadow-glass hover:shadow-card-hover transition-all hero-radial-glow">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 
                 <!-- Left Content -->
@@ -342,7 +354,7 @@
             </article>
 
             <!-- CARD 2: REDESIGNED & RELOCATED 'MY ENROLLED EVENTS' HUB -->
-            <section class="bg-white border border-campus-border rounded-3xl p-5 sm:p-6 shadow-soft">
+            <section class="bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
               <!-- Header + Interactive Filter Tabs -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-campus-border">
                 <div class="flex items-center gap-2.5">
@@ -356,7 +368,7 @@
                 </div>
 
                 <!-- Filter Pills -->
-                <div class="flex items-center gap-1.5 bg-campus-bg p-1 rounded-xl border border-campus-border self-start sm:self-auto">
+                <div class="flex items-center gap-1.5 bg-white/60 backdrop-blur p-1 rounded-xl border border-white/70 self-start sm:self-auto">
                   <button onclick="filterEventsByTab('all')" data-tab="all" class="event-tab px-3 py-1 rounded-lg text-xs font-bold bg-white text-campus-ink shadow-2xs transition-all">All (3)</button>
                   <button onclick="filterEventsByTab('active')" data-tab="active" class="event-tab px-3 py-1 rounded-lg text-xs font-semibold text-gray-500 hover:text-campus-ink transition-all">Active (1)</button>
                   <button onclick="filterEventsByTab('completed')" data-tab="completed" class="event-tab px-3 py-1 rounded-lg text-xs font-semibold text-gray-500 hover:text-campus-ink transition-all">Completed (2)</button>
@@ -451,7 +463,7 @@
             </section>
 
             <!-- CARD 3: UPCOMING DEADLINES STRIP (Relocated into a sleek compact horizontal banner instead of a cramped empty box) -->
-            <div class="bg-white border border-campus-border rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
+            <div class="bg-white/70 backdrop-blur-xl border border-white/70 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-glass">
               <div class="flex items-center gap-3.5">
                 <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 shrink-0">
                   <i data-lucide="calendar-clock" class="w-5 h-5"></i>
@@ -476,7 +488,7 @@
           <div class="lg:col-span-4 space-y-6">
 
             <!-- RIGHT CARD 1: RELOCATED & UPGRADED 'AI TEAMMATES' COPILOT HUB (Moved from bottom middle to prime top-right slot) -->
-            <section class="searchable-card ai-card-surface border border-campus-limeBorder rounded-3xl p-5 sm:p-6 shadow-soft relative overflow-hidden">
+            <section class="searchable-card ai-card-surface backdrop-blur-xl border border-campus-limeBorder rounded-3xl p-5 sm:p-6 shadow-glass relative overflow-hidden">
               <div class="flex items-center justify-between mb-3">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-campus-limeBorder text-[10px] font-extrabold uppercase tracking-wider text-green-900">
                   <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
@@ -532,7 +544,7 @@
             </section>
 
             <!-- RIGHT CARD 2: REDESIGNED 'SKILL AFFINITY' PROGRESS CARD -->
-            <section class="searchable-card bg-white border border-campus-border rounded-3xl p-5 sm:p-6 shadow-soft">
+            <section class="searchable-card bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <h3 class="font-display font-bold text-base text-campus-ink">Skill Affinity</h3>
@@ -603,7 +615,7 @@
             </section>
 
             <!-- RIGHT CARD 3: COMBINED LIVE NOTIFICATIONS & RECENT ACTIVITY FEED -->
-            <section id="notificationsPanel" class="searchable-card bg-white border border-campus-border rounded-3xl p-5 sm:p-6 shadow-soft">
+            <section id="notificationsPanel" class="searchable-card bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
               <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2">
                   <h3 class="font-display font-bold text-base text-campus-ink">Notifications & Activity</h3>
@@ -664,47 +676,79 @@
   </div>
 
   <!-- ==================== macOS DOCK (bottom navigation) ==================== -->
-  <nav id="macDock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 select-none" aria-label="Student navigation">
-    <div class="flex items-end gap-1.5 sm:gap-2 px-3 py-2 rounded-full bg-white/70 backdrop-blur-xl border border-white/70 shadow-[0_8px_30px_rgba(17,24,39,0.12)] ring-1 ring-black/5">
+  <nav id="macDock" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 select-none max-w-[calc(100vw-1.5rem)]" aria-label="Student navigation">
+    <div id="macDockScroll" class="dock-scroll flex items-end gap-2 sm:gap-2.5 px-4 py-3 rounded-[2rem] bg-white/85 backdrop-blur-2xl border border-white/90 shadow-dock ring-1 ring-black/10 overflow-x-auto">
       <!-- Overview / Dashboard -->
-      <div class="dock-cell group relative flex flex-col items-center">
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
         <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Dashboard</span>
-        <button type="button" data-section="overview" onclick="switchSection('overview', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-campus-lime text-campus-ink shadow-lime-glow flex items-center justify-center" aria-label="Dashboard">
-          <i data-lucide="layout-grid" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        <button type="button" data-section="overview" onclick="switchSection('overview', this)" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-campus-lime text-campus-ink shadow-lime-glow flex items-center justify-center" aria-label="Dashboard">
+          <i data-lucide="layout-grid" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">Dashboard</span>
         <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink"></span>
       </div>
       <!-- Events -->
-      <div class="dock-cell group relative flex flex-col items-center">
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
         <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Events</span>
-        <button type="button" data-section="events" onclick="switchSection('events', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Events">
-          <i data-lucide="compass" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        <button type="button" data-section="events" onclick="switchSection('events', this)" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Events">
+          <i data-lucide="compass" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">Events</span>
         <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
       </div>
       <!-- My Events -->
-      <div class="dock-cell group relative flex flex-col items-center">
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
         <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">My Events</span>
-        <button type="button" data-section="my-events" onclick="switchSection('my-events', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="My Events">
-          <i data-lucide="calendar-check-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        <button type="button" data-section="my-events" onclick="switchSection('my-events', this)" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="My Events">
+          <i data-lucide="calendar-check-2" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">My Events</span>
         <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
       </div>
       <!-- Certificates -->
-      <div class="dock-cell group relative flex flex-col items-center">
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
         <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Certificates</span>
-        <button type="button" data-section="certificates" onclick="switchSection('certificates', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Certificates">
-          <i data-lucide="award" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        <button type="button" data-section="certificates" onclick="switchSection('certificates', this)" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Certificates">
+          <i data-lucide="award" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">Certificates</span>
         <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
       </div>
       <!-- Digital Pass -->
-      <div class="dock-cell group relative flex flex-col items-center">
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
         <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Digital Pass</span>
-        <button type="button" data-section="digital-pass" onclick="switchSection('digital-pass', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Digital Pass">
-          <i data-lucide="qr-code" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        <button type="button" data-section="digital-pass" onclick="switchSection('digital-pass', this)" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Digital Pass">
+          <i data-lucide="qr-code" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">Digital Pass</span>
         <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
+      </div>
+      <!-- Divider -->
+      <div class="w-px self-stretch my-3 bg-gray-400/40 mx-1 shrink-0" role="separator" aria-hidden="true"></div>
+      <!-- HackMate AI -->
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">HackMate AI</span>
+        <button type="button" onclick="openAiQuickModal('HackMate AI')" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-green-700 flex items-center justify-center" aria-label="HackMate AI">
+          <i data-lucide="sparkles" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">HackMate</span>
+      </div>
+      <!-- IdeaCheck AI -->
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">IdeaCheck AI</span>
+        <button type="button" onclick="openAiQuickModal('IdeaCheck AI')" class="dock-item w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-amber-600 flex items-center justify-center" aria-label="IdeaCheck AI">
+          <i data-lucide="lightbulb" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">IdeaCheck</span>
+      </div>
+      <!-- Notifications -->
+      <div class="dock-cell group relative flex flex-col items-center shrink-0">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Notifications</span>
+        <button type="button" onclick="scrollToNotifications()" class="dock-item relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Notifications">
+          <i data-lucide="bell" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+          <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-campus-lime ring-2 ring-white"></span>
+        </button>
+        <span class="dock-label mt-1.5 text-[10px] font-bold text-gray-700 leading-none">Notifications</span>
       </div>
     </div>
   </nav>
@@ -749,7 +793,7 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-24 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+  <div id="toast" class="fixed bottom-40 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
     <div class="bg-campus-ink text-white px-4 py-3 rounded-2xl shadow-xl border border-gray-800 flex items-center gap-2.5 text-xs font-semibold">
       <span class="w-2 h-2 rounded-full bg-campus-lime"></span>
       <span id="toastMessage">Action completed</span>
@@ -774,8 +818,8 @@
         btn.classList.add('text-gray-600', 'font-medium');
       });
 
-      // Clear dock active state
-      document.querySelectorAll('.dock-item').forEach(btn => {
+      // Clear dock active state (section buttons only; AI + notification actions keep their own colours)
+      document.querySelectorAll('.dock-item[data-section]').forEach(btn => {
         btn.classList.remove('bg-campus-lime', 'text-campus-ink', 'shadow-lime-glow');
         btn.classList.add('bg-white/80', 'text-gray-600');
         const dot = btn.parentElement.querySelector('.dock-dot');
@@ -930,17 +974,16 @@
 
     // macOS Dock magnification (fisheye: icon grows as the cursor nears it)
     (function initMacDock() {
-      const dock = document.getElementById('macDock');
+      const dock = document.getElementById('macDockScroll');
       if (!dock) return;
       const cells = Array.from(dock.querySelectorAll('.dock-cell'));
-      const RANGE = 90;
-      const MAX_BOOST = 0.55;
+      const RANGE = 110;
+      const MAX_BOOST = 0.65;
       function magnify(e) {
-        const dockRect = dock.getBoundingClientRect();
-        const mouseX = e.clientX - dockRect.left;
         cells.forEach(cell => {
-          const centerX = cell.offsetLeft + cell.offsetWidth / 2;
-          const dist = Math.abs(mouseX - centerX);
+          const rect = cell.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const dist = Math.abs(e.clientX - centerX);
           const scale = 1 + MAX_BOOST * Math.max(0, 1 - dist / RANGE);
           const btn = cell.querySelector('.dock-item');
           if (btn) btn.style.transform = 'scale(' + scale.toFixed(3) + ')';
