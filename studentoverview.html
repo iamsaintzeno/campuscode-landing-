@@ -171,9 +171,9 @@
       <!-- ==================== MAIN WORKSPACE CONTAINER ==================== -->
       <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-40 space-y-6">
 
-        <!-- ROW 1: RELOCATED HEADER + COMPACT 4-STAT KPI RIBBON (Side-by-Side on Desktop for Instant Scannability) -->
-        <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-5 pb-1">
-          <!-- Greeting Block -->
+        <!-- ==================== OVERVIEW (clean, minimal) ==================== -->
+        <div id="section-overview" data-view="overview" class="space-y-8 max-w-3xl">
+<!-- Greeting Block -->
           <div>
             <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/70 backdrop-blur-xl border border-white/70 shadow-[0_4px_14px_rgba(17,24,39,0.06)] mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-campus-lime"></span>
@@ -187,65 +187,80 @@
             </p>
           </div>
 
-          <!-- Relocated 4-KPI Mini Bento Strip (Elevated from mid-page to top header row) -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 xl:w-[540px] shrink-0">
-            <!-- KPI 1 -->
-            <div onclick="filterEventsByTab('all')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Registered</span>
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-gray-400 group-hover:text-green-600"></i>
+          <!-- 3 KEY STATS ONLY -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <!-- Events Joined -->
+            <button onclick="switchSection('events')" class="text-left bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-3xl p-4 sm:p-5 shadow-glass transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Events Joined</span>
+                <i data-lucide="layers" class="w-4 h-4 text-gray-400"></i>
               </div>
-              <div class="flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-2xl text-campus-ink">2</span>
-                <span class="text-[10px] font-semibold text-green-700 bg-campus-limeSoft px-1.5 py-0.5 rounded-md">Active</span>
+              <p class="font-display font-extrabold text-3xl sm:text-4xl text-campus-ink mt-2">3</p>
+              <p class="text-[11px] font-semibold text-green-700 mt-1">1 live now</p>
+            </button>
+            <!-- Certificates Earned -->
+            <button onclick="switchSection('certificates')" class="text-left bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-3xl p-4 sm:p-5 shadow-glass transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Certificates</span>
+                <i data-lucide="award" class="w-4 h-4 text-gray-400"></i>
               </div>
-            </div>
-
-            <!-- KPI 2 -->
-            <div onclick="filterEventsByTab('ongoing')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Ongoing</span>
-                <i data-lucide="activity" class="w-3.5 h-3.5 text-gray-400 group-hover:text-campus-indigo"></i>
+              <p class="font-display font-extrabold text-3xl sm:text-4xl text-campus-ink mt-2">2</p>
+              <p class="text-[11px] font-semibold text-indigo-600 mt-1">Verified</p>
+            </button>
+            <!-- Current Streak -->
+            <button onclick="showToast('Keep your streak alive — join the next event!')" class="text-left bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-3xl p-4 sm:p-5 shadow-glass transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Current Streak</span>
+                <i data-lucide="flame" class="w-4 h-4 text-gray-400"></i>
               </div>
-              <div class="flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-2xl text-campus-ink">0</span>
-                <span class="text-[10px] font-medium text-gray-400">Queue</span>
-              </div>
-            </div>
-
-            <!-- KPI 3 -->
-            <div onclick="filterEventsByTab('completed')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Completed</span>
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gray-400 group-hover:text-green-600"></i>
-              </div>
-              <div class="flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-2xl text-campus-ink">2</span>
-                <span class="text-[10px] font-semibold text-gray-500">100%</span>
-              </div>
-            </div>
-
-            <!-- KPI 4 -->
-            <div onclick="showToast('2 Verified Certificates ready to download')" class="cursor-pointer bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime rounded-2xl p-3.5 shadow-glass transition-all group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Certificates</span>
-                <i data-lucide="award" class="w-3.5 h-3.5 text-gray-400 group-hover:text-amber-500"></i>
-              </div>
-              <div class="flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-2xl text-campus-ink">2</span>
-                <span class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">Verified</span>
-              </div>
-            </div>
+              <p class="font-display font-extrabold text-3xl sm:text-4xl text-campus-ink mt-2">6</p>
+              <p class="text-[11px] font-semibold text-gray-500 mt-1">days in a row</p>
+            </button>
           </div>
-        </section>
 
-        <!-- ROW 2: ASYMMETRIC BENTO GRID (Left 65% Primary Action & Events | Right 35% AI Copilot, Skills & Feed) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <!-- ==================== LEFT PRIMARY COLUMN (8 cols / ~66%) ==================== -->
-          <div class="lg:col-span-8 space-y-6">
+          <!-- FEATURED: NEXT UP (one event only) -->
+          <article class="searchable-card relative overflow-hidden bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-6 sm:p-7 shadow-glass hero-radial-glow">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-campus-lime text-campus-ink text-[11px] font-extrabold tracking-wide uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-campus-ink animate-pulse"></span>
+                Next Up • Live
+              </span>
+              <span class="text-[11px] font-semibold text-gray-500">Solo Track</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-campus-ink tracking-tight mt-3">ReBuild ’26</h2>
+            <p class="text-sm text-gray-600 mt-1.5 leading-relaxed">Frontend-recreation hackathon — submit your live demo + GitHub URL before Saturday 10:00 PM.</p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4 text-xs font-semibold text-gray-600">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Nov 6 – Nov 7, 2026</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Fri 10 AM – Sat 10 PM</span>
+              <span class="flex items-center gap-1.5 text-green-700"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Registered</span>
+            </div>
+            <div class="mt-5">
+              <button onclick="openEventModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-campus-lime hover:bg-campus-limeHover text-campus-ink font-bold text-xs uppercase tracking-wider shadow-lime-glow transition-all">
+                Open Event
+                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+              </button>
+            </div>
+          </article>
 
-            <!-- CARD 1: REDESIGNED HERO SPOTLIGHT CARD ('ReBuild '26') -->
+
+          <!-- QUICK ACTIONS -->
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchSection('events')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-campus-ink hover:bg-gray-800 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              Browse Events
+            </button>
+            <button onclick="goJoinWithCode()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/70 hover:border-campus-lime text-campus-ink font-bold text-xs uppercase tracking-wider transition-all">
+              <i data-lucide="key-round" class="w-4 h-4"></i>
+              Join with Code
+            </button>
+          </div>
+
+        </div>
+
+        <!-- ==================== EVENTS ==================== -->
+        <div id="section-events" data-view="events" class="hidden space-y-6">
+<!-- CARD 1: REDESIGNED HERO SPOTLIGHT CARD ('ReBuild '26') -->
             <article class="searchable-card relative overflow-hidden bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-6 sm:p-8 shadow-glass hover:shadow-card-hover transition-all hero-radial-glow">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 
@@ -353,7 +368,7 @@
               </div>
             </article>
 
-            <!-- CARD 2: REDESIGNED & RELOCATED 'MY ENROLLED EVENTS' HUB -->
+<!-- CARD 2: REDESIGNED & RELOCATED 'MY ENROLLED EVENTS' HUB -->
             <section class="bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
               <!-- Header + Interactive Filter Tabs -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-campus-border">
@@ -461,8 +476,69 @@
 
               </div>
             </section>
+        </div>
 
-            <!-- CARD 3: UPCOMING DEADLINES STRIP (Relocated into a sleek compact horizontal banner instead of a cramped empty box) -->
+        <!-- ==================== MY EVENTS ==================== -->
+        <div id="section-my-events" data-view="my-events" class="hidden space-y-6">
+
+          <!-- MY EVENTS HEADER -->
+          <div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-campus-ink tracking-tight">My Events</h2>
+            <p class="text-xs sm:text-sm text-campus-muted mt-1">Everything you've joined, in one place.</p>
+          </div>
+
+          <div class="bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl shadow-glass divide-y divide-campus-border">
+            <!-- ReBuild '26 -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-campus-lime flex items-center justify-center font-display font-extrabold text-sm text-campus-ink shrink-0">RE</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-bold text-sm text-campus-ink">ReBuild ’26 — Frontend Sprint</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-campus-limeSoft text-green-800 border border-campus-limeBorder">ACTIVE • SOLO</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-0.5">Nov 6 – Nov 7, 2026 • Submit live demo URL &amp; GitHub repository before Saturday 10:00 PM</p>
+                </div>
+              </div>
+              <button onclick="openEventModal()" class="px-3.5 py-2 rounded-xl bg-campus-ink hover:bg-gray-800 text-white text-xs font-semibold transition-all sm:shrink-0 self-start sm:self-auto">Submit Project</button>
+            </div>
+            <!-- TechCrunch '24 Hackathon -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-campus-ink text-white flex items-center justify-center font-display font-extrabold text-xs shrink-0">TC’24</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-bold text-sm text-campus-ink">TechCrunch ’24 — National Level Online Hackathon</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700">COMPLETED</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-0.5">Team Hackathon • National Level Online Innovation Challenge</p>
+                </div>
+              </div>
+              <button onclick="showToast('Downloading TechCrunch ’24 Certificate...')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-campus-border hover:border-campus-lime bg-white text-xs font-semibold text-campus-ink transition-all sm:shrink-0 self-start sm:self-auto">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-green-600"></i>
+                Certificate
+              </button>
+            </div>
+            <!-- Quiz 2.0 -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-campus-limeSoft border border-campus-limeBorder text-green-900 flex items-center justify-center font-display font-extrabold text-xs shrink-0">Q 2.0</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-bold text-sm text-campus-ink">TechCrunch ’24 Quiz Competition 2.0</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-campus-indigo">CERTIFIED</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-0.5">Score: <strong class="text-campus-ink">92/100</strong> • Rank: <strong class="text-green-700">Top 5%</strong></p>
+                </div>
+              </div>
+              <button onclick="showToast('Viewing Quiz 2.0 Verified Scorecard')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-campus-border hover:border-campus-lime bg-white text-xs font-semibold text-campus-ink transition-all sm:shrink-0 self-start sm:self-auto">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-gray-400"></i>
+                View Result
+              </button>
+            </div>
+          </div>
+
+<!-- CARD 3: UPCOMING DEADLINES STRIP (Relocated into a sleek compact horizontal banner instead of a cramped empty box) -->
             <div class="bg-white/70 backdrop-blur-xl border border-white/70 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-glass">
               <div class="flex items-center gap-3.5">
                 <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 shrink-0">
@@ -483,67 +559,45 @@
             </div>
 
           </div>
+        </div>
 
-          <!-- ==================== RIGHT SECONDARY COLUMN (4 cols / ~34%) ==================== -->
-          <div class="lg:col-span-4 space-y-6">
+        <!-- ==================== CERTIFICATES ==================== -->
+        <div id="section-certificates" data-view="certificates" class="hidden space-y-6">
 
-            <!-- RIGHT CARD 1: RELOCATED & UPGRADED 'AI TEAMMATES' COPILOT HUB (Moved from bottom middle to prime top-right slot) -->
-            <section class="searchable-card ai-card-surface backdrop-blur-xl border border-campus-limeBorder rounded-3xl p-5 sm:p-6 shadow-glass relative overflow-hidden">
-              <div class="flex items-center justify-between mb-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-campus-limeBorder text-[10px] font-extrabold uppercase tracking-wider text-green-900">
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                  AI Copilot
-                </span>
-                <span class="text-[11px] font-semibold text-gray-500">3 Agents Online</span>
+          <!-- CERTIFICATES HEADER -->
+          <div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-campus-ink tracking-tight">Certificates</h2>
+            <p class="text-xs sm:text-sm text-campus-muted mt-1">Your verified CampusCode certificates.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <!-- Cert 1: TC'24 Hackathon -->
+            <div class="searchable-card bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
+              <div class="w-11 h-11 rounded-2xl bg-campus-limeSoft border border-campus-limeBorder flex items-center justify-center text-green-800">
+                <i data-lucide="award" class="w-5 h-5"></i>
               </div>
-
-              <h3 class="font-display font-extrabold text-lg text-campus-ink leading-snug">
-                Your AI teammates are ready.
-              </h3>
-              <p class="text-xs text-gray-600 mt-1">
-                Validate project ideas, find hackathon teammates, or debug UI code right from here.
-              </p>
-
-              <!-- Interactive AI Agent Pills (Matching original IdeaCheck, HackMate, BuildGrid) -->
-              <div class="grid grid-cols-3 gap-2 mt-4">
-                <button onclick="selectAiAgent('IdeaCheck AI', 'Validating ReBuild ’26 UI architecture & UX flow...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
-                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 group-hover:text-campus-ink mb-1"></i>
-                  <p class="text-[11px] font-bold text-campus-ink leading-tight">IdeaCheck</p>
-                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Pitch & Scope</p>
-                </button>
-
-                <button onclick="selectAiAgent('HackMate AI', 'Scanning active student builders looking for frontend teammates...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
-                  <i data-lucide="users" class="w-4 h-4 text-green-600 group-hover:text-campus-ink mb-1"></i>
-                  <p class="text-[11px] font-bold text-campus-ink leading-tight">HackMate</p>
-                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Team Match</p>
-                </button>
-
-                <button onclick="selectAiAgent('BuildGrid AI', 'Generating clean React + Tailwind component checklist...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
-                  <i data-lucide="code-2" class="w-4 h-4 text-campus-indigo group-hover:text-campus-ink mb-1"></i>
-                  <p class="text-[11px] font-bold text-campus-ink leading-tight">BuildGrid</p>
-                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Code Helper</p>
-                </button>
+              <h3 class="font-display font-bold text-base text-campus-ink mt-3">TechCrunch ’24 — Hackathon</h3>
+              <p class="text-xs text-gray-500 mt-1">National Level Online Hackathon • Team • Completed</p>
+              <button onclick="showToast('Downloading TechCrunch ’24 Certificate...')" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-campus-lime hover:bg-campus-limeHover text-campus-ink text-xs font-bold transition-all">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download
+              </button>
+            </div>
+            <!-- Cert 2: Quiz 2.0 -->
+            <div class="searchable-card bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-campus-indigo">
+                <i data-lucide="badge-check" class="w-5 h-5"></i>
               </div>
+              <h3 class="font-display font-bold text-base text-campus-ink mt-3">TechCrunch ’24 — Quiz 2.0</h3>
+              <p class="text-xs text-gray-500 mt-1">Score <strong class="text-campus-ink">92/100</strong> • Rank <strong class="text-green-700">Top 5%</strong> • Solo Assessment</p>
+              <button onclick="showToast('Viewing Quiz 2.0 Verified Scorecard')" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-campus-border hover:border-campus-lime text-campus-ink text-xs font-bold transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                View Scorecard
+              </button>
+            </div>
+          </div>
 
-              <!-- Live Mini AI Response Output Box -->
-              <div id="aiResponseBox" class="mt-3.5 p-3 rounded-xl bg-white/95 border border-campus-limeBorder text-xs text-gray-700 flex items-start gap-2.5">
-                <i data-lucide="sparkles" class="w-4 h-4 text-green-600 shrink-0 mt-0.5"></i>
-                <div class="flex-1">
-                  <p id="aiAgentLabel" class="text-[10px] font-bold uppercase text-green-800">HackMate AI Suggestion</p>
-                  <p id="aiAgentMessage" class="text-xs text-gray-600 mt-0.5">Tip: For ReBuild ’26, focus on responsive mobile navigation and clean state transitions to score higher.</p>
-                </div>
-              </div>
-
-              <!-- Quick Ask Input -->
-              <form onsubmit="handleQuickAiAsk(event)" class="mt-3 relative">
-                <input id="quickAiInput" type="text" placeholder="Ask IdeaCheck or BuildGrid..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-campus-limeBorder text-xs focus:outline-none focus:border-campus-ink" />
-                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-campus-lime hover:bg-campus-limeHover text-campus-ink transition-colors" title="Send prompt">
-                  <i data-lucide="arrow-up" class="w-3.5 h-3.5 stroke-[2.5]"></i>
-                </button>
-              </form>
-            </section>
-
-            <!-- RIGHT CARD 2: REDESIGNED 'SKILL AFFINITY' PROGRESS CARD -->
+<!-- RIGHT CARD 2: REDESIGNED 'SKILL AFFINITY' PROGRESS CARD -->
             <section class="searchable-card bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -613,8 +667,63 @@
                 </div>
               </div>
             </section>
+        </div>
 
-            <!-- RIGHT CARD 3: COMBINED LIVE NOTIFICATIONS & RECENT ACTIVITY FEED -->
+        <!-- ==================== DIGITAL PASS ==================== -->
+        <div id="section-digital-pass" data-view="digital-pass" class="hidden">
+
+          <!-- DIGITAL PASS HEADER -->
+          <div class="max-w-md mx-auto">
+            <div>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-campus-ink tracking-tight">Digital Pass</h2>
+              <p class="text-xs sm:text-sm text-campus-muted mt-1">Your CampusCode student pass.</p>
+            </div>
+
+            <div class="relative overflow-hidden bg-campus-ink text-white rounded-3xl p-6 sm:p-8 shadow-glass mt-5">
+              <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-campus-lime/25 blur-2xl"></div>
+              <div class="relative flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
+                    <div class="flex items-center gap-0.5 -skew-x-12">
+                      <span class="w-1 h-4 bg-campus-ink rounded-xs"></span>
+                      <span class="w-1 h-4 bg-campus-lime rounded-xs"></span>
+                      <span class="w-1 h-4 bg-campus-indigo rounded-xs"></span>
+                    </div>
+                  </div>
+                  <div class="leading-none">
+                    <span class="font-display font-extrabold text-[15px] tracking-tight block">CAMPUSCODE</span>
+                    <span class="text-[9px] font-semibold tracking-widest text-white/60 uppercase">Student Pass</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-campus-lime text-campus-ink text-[10px] font-extrabold uppercase">Active</span>
+              </div>
+
+              <div class="relative flex items-center gap-3.5 mt-6">
+                <span class="w-12 h-12 rounded-full bg-campus-indigo text-white text-lg font-bold flex items-center justify-center shrink-0">P</span>
+                <div>
+                  <p class="font-display font-extrabold text-xl tracking-tight leading-none">PIYUSH</p>
+                  <p class="text-xs text-white/60 mt-1">Student • CampusCode</p>
+                </div>
+              </div>
+
+              <div class="relative flex justify-center mt-6">
+                <div class="bg-white rounded-2xl p-3 shadow-lg">
+<svg viewBox="0 0 25 25" class="w-44 h-44" shape-rendering="crispEdges" fill="#111827" role="img" aria-label="Digital pass code"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="23" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></svg>
+                </div>
+              </div>
+
+              <div class="relative flex items-center justify-between mt-6 pt-4 border-t border-white/15 text-xs">
+                <span class="font-semibold text-white/80">ReBuild ’26 • Registered</span>
+                <span class="text-white/50">Show at CampusCode events</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== NOTIFICATIONS ==================== -->
+        <div id="section-notifications" data-view="notifications" class="hidden">
+<!-- RIGHT CARD 3: COMBINED LIVE NOTIFICATIONS & RECENT ACTIVITY FEED -->
             <section id="notificationsPanel" class="searchable-card bg-white/70 backdrop-blur-xl border border-white/70 rounded-3xl p-5 sm:p-6 shadow-glass">
               <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2">
@@ -668,8 +777,65 @@
                 </div>
               </div>
             </section>
+        </div>
 
-          </div>
+        <!-- ==================== AI STUDIO ==================== -->
+        <div id="section-ai" data-view="ai" class="hidden">
+<!-- RIGHT CARD 1: RELOCATED & UPGRADED 'AI TEAMMATES' COPILOT HUB (Moved from bottom middle to prime top-right slot) -->
+            <section class="searchable-card ai-card-surface backdrop-blur-xl border border-campus-limeBorder rounded-3xl p-5 sm:p-6 shadow-glass relative overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-campus-limeBorder text-[10px] font-extrabold uppercase tracking-wider text-green-900">
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                  AI Copilot
+                </span>
+                <span class="text-[11px] font-semibold text-gray-500">3 Agents Online</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-lg text-campus-ink leading-snug">
+                Your AI teammates are ready.
+              </h3>
+              <p class="text-xs text-gray-600 mt-1">
+                Validate project ideas, find hackathon teammates, or debug UI code right from here.
+              </p>
+
+              <!-- Interactive AI Agent Pills (Matching original IdeaCheck, HackMate, BuildGrid) -->
+              <div class="grid grid-cols-3 gap-2 mt-4">
+                <button onclick="selectAiAgent('IdeaCheck AI', 'Validating ReBuild ’26 UI architecture & UX flow...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 group-hover:text-campus-ink mb-1"></i>
+                  <p class="text-[11px] font-bold text-campus-ink leading-tight">IdeaCheck</p>
+                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Pitch & Scope</p>
+                </button>
+
+                <button onclick="selectAiAgent('HackMate AI', 'Scanning active student builders looking for frontend teammates...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
+                  <i data-lucide="users" class="w-4 h-4 text-green-600 group-hover:text-campus-ink mb-1"></i>
+                  <p class="text-[11px] font-bold text-campus-ink leading-tight">HackMate</p>
+                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Team Match</p>
+                </button>
+
+                <button onclick="selectAiAgent('BuildGrid AI', 'Generating clean React + Tailwind component checklist...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
+                  <i data-lucide="code-2" class="w-4 h-4 text-campus-indigo group-hover:text-campus-ink mb-1"></i>
+                  <p class="text-[11px] font-bold text-campus-ink leading-tight">BuildGrid</p>
+                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Code Helper</p>
+                </button>
+              </div>
+
+              <!-- Live Mini AI Response Output Box -->
+              <div id="aiResponseBox" class="mt-3.5 p-3 rounded-xl bg-white/95 border border-campus-limeBorder text-xs text-gray-700 flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-green-600 shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                  <p id="aiAgentLabel" class="text-[10px] font-bold uppercase text-green-800">HackMate AI Suggestion</p>
+                  <p id="aiAgentMessage" class="text-xs text-gray-600 mt-0.5">Tip: For ReBuild ’26, focus on responsive mobile navigation and clean state transitions to score higher.</p>
+                </div>
+              </div>
+
+              <!-- Quick Ask Input -->
+              <form onsubmit="handleQuickAiAsk(event)" class="mt-3 relative">
+                <input id="quickAiInput" type="text" placeholder="Ask IdeaCheck or BuildGrid..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-campus-limeBorder text-xs focus:outline-none focus:border-campus-ink" />
+                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-campus-lime hover:bg-campus-limeHover text-campus-ink transition-colors" title="Send prompt">
+                  <i data-lucide="arrow-up" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                </button>
+              </form>
+            </section>
         </div>
       </main>
     </div>
@@ -805,6 +971,46 @@
     // Initialize Lucide icons
     lucide.createIcons();
 
+    // Section labels for the breadcrumb
+    const SECTION_LABELS = {
+      'overview': 'Overview',
+      'events': 'Events',
+      'my-events': 'My Events',
+      'certificates': 'Certificates',
+      'digital-pass': 'Digital Pass',
+      'notifications': 'Notifications',
+      'ai': 'AI Studio'
+    };
+
+    // Show one dashboard section, hide the rest
+    function showSection(sectionName) {
+      document.querySelectorAll('[data-view]').forEach(sec => {
+        sec.classList.toggle('hidden', sec.dataset.view !== sectionName);
+      });
+      document.getElementById('breadcrumbCurrent').textContent = SECTION_LABELS[sectionName] || sectionName;
+      window.scrollTo(0, 0);
+    }
+
+    // Clear the Dock's active-section highlight
+    function clearDockActive() {
+      document.querySelectorAll('.dock-item[data-section]').forEach(btn => {
+        btn.classList.remove('bg-campus-lime', 'text-campus-ink', 'shadow-lime-glow');
+        btn.classList.add('bg-white/80', 'text-gray-600');
+        const dot = btn.parentElement.querySelector('.dock-dot');
+        if (dot) dot.classList.add('opacity-0');
+      });
+    }
+
+    // "Join with Code" quick action: jump to Events and focus the invite-code input
+    function goJoinWithCode() {
+      switchSection('events');
+      const input = document.getElementById('inviteCodeInput');
+      if (input) {
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input.focus({ preventScroll: true });
+      }
+    }
+
     // Dock / Navigation Active State Switcher
     function switchSection(sectionName, btnElement) {
       // If no button was passed (e.g. "Browse Events"), resolve the dock item for this section
@@ -819,12 +1025,7 @@
       });
 
       // Clear dock active state (section buttons only; AI + notification actions keep their own colours)
-      document.querySelectorAll('.dock-item[data-section]').forEach(btn => {
-        btn.classList.remove('bg-campus-lime', 'text-campus-ink', 'shadow-lime-glow');
-        btn.classList.add('bg-white/80', 'text-gray-600');
-        const dot = btn.parentElement.querySelector('.dock-dot');
-        if (dot) dot.classList.add('opacity-0');
-      });
+      clearDockActive();
 
       // Set active state on the clicked element
       if (btnElement) {
@@ -839,8 +1040,8 @@
         }
       }
 
-      document.getElementById('breadcrumbCurrent').textContent = sectionName.replace('-', ' ');
-      showToast(`Switched to ${sectionName.replace('-', ' ').toUpperCase()}`);
+      showSection(sectionName);
+      showToast(`Switched to ${(SECTION_LABELS[sectionName] || sectionName).toUpperCase()}`);
     }
 
     // Expand/Collapse Hero Brief
@@ -908,6 +1109,8 @@
     }
 
     function openAiQuickModal(agentName) {
+      clearDockActive();
+      showSection('ai');
       selectAiAgent(agentName, `Initialized ${agentName} workspace for Piyush. Ask any question in the AI Copilot panel.`);
       document.getElementById('quickAiInput').focus();
     }
@@ -950,6 +1153,8 @@
     }
 
     function scrollToNotifications() {
+      clearDockActive();
+      showSection('notifications');
       document.getElementById('notificationsPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
