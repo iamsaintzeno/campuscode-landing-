@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCode — Student Workspace | Dashboard</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp geometric headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            campus: {
+              bg: '#F8FAF8',
+              card: '#FFFFFF',
+              lime: '#95E134',
+              limeHover: '#84D124',
+              limeSoft: '#F2FCE6',
+              limeBorder: '#D9F5B4',
+              indigo: '#4F46E5',
+              ink: '#111827',
+              muted: '#6B7280',
+              border: '#E5E7EB',
+            }
+          },
+          boxShadow: {
+            'soft': '0 2px 10px rgba(17, 24, 39, 0.03)',
+            'card-hover': '0 10px 25px -5px rgba(17, 24, 39, 0.06), 0 4px 10px -3px rgba(149, 225, 52, 0.12)',
+            'lime-glow': '0 8px 24px -4px rgba(149, 225, 52, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAF8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+
+    /* Radial Lime Glow matching the original screenshot's hero ambiance */
+    .hero-radial-glow {
+      background: radial-gradient(circle at 78% 48%, rgba(149, 225, 52, 0.24) 0%, rgba(163, 230, 53, 0.10) 36%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .ai-card-surface {
+      background: linear-gradient(145deg, #F6FCEF 0%, #FFFFFF 65%, #F2FCE6 100%);
+    }
+
+    /* Smooth progress bar fill animation */
+    @keyframes fillBar {
+      from { width: 0%; }
+    }
+    .animate-bar {
+      animation: fillBar 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* macOS Dock — magnification + tooltips */
+    .dock-item {
+      transition: transform 120ms ease-out, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-campus-bg text-campus-ink font-sans antialiased selection:bg-campus-lime selection:text-campus-ink">
+
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- ==================== MAIN CONTENT SHELL ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-white/85 backdrop-blur-md border-b border-campus-border px-4 sm:px-8 flex items-center justify-between gap-4">
+        
+        <!-- Left: Mobile Menu + Breadcrumb -->
+        <div class="flex items-center gap-3">
+          <a href="#" class="flex items-center gap-2.5 group shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-campus-ink flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+              <div class="flex items-center gap-0.5 -skew-x-12">
+                <span class="w-1 h-4 bg-white rounded-xs"></span>
+                <span class="w-1 h-4 bg-campus-lime rounded-xs"></span>
+                <span class="w-1 h-4 bg-campus-indigo rounded-xs"></span>
+              </div>
+            </div>
+            <div class="leading-none hidden sm:block">
+              <span class="font-display font-extrabold text-[15px] tracking-tight text-campus-ink block">CAMPUSCODE</span>
+              <span class="text-[9px] font-semibold tracking-widest text-campus-muted uppercase">Student OS</span>
+            </div>
+          </a>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="hidden sm:inline-flex items-center gap-1.5 font-semibold text-gray-400">
+              <i data-lucide="terminal" class="w-3.5 h-3.5 text-campus-ink"></i>
+              WORKSPACE
+            </span>
+            <span class="hidden sm:inline text-gray-300">/</span>
+            <span id="breadcrumbCurrent" class="font-bold text-campus-ink tracking-tight uppercase">Overview</span>
+          </div>
+        </div>
+
+        <!-- Center/Right: Search + Live Sync Pill + Actions -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Interactive Search Input -->
+          <div class="relative hidden md:block w-64 lg:w-72">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input 
+              id="dashboardSearch"
+              type="text" 
+              oninput="filterDashboardCards(this.value)"
+              placeholder="Search events, skills, AI tools..." 
+              class="w-full pl-9 pr-12 py-1.5 text-xs bg-campus-bg border border-campus-border rounded-xl focus:outline-none focus:border-campus-lime focus:bg-white transition-all"
+            />
+            <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-gray-400 bg-white px-1.5 py-0.5 rounded border border-gray-200">⌘K</kbd>
+          </div>
+
+          <!-- Live Backend Status Pill -->
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-campus-limeSoft border border-campus-limeBorder text-[11px] font-semibold text-green-900">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            Live Sync
+          </div>
+
+          <!-- Notification Bell -->
+          <button onclick="scrollToNotifications()" class="relative p-2 rounded-xl border border-campus-border bg-white text-gray-600 hover:text-campus-ink hover:border-gray-300 transition-all" title="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-campus-lime ring-2 ring-white"></span>
+          </button>
+
+          <!-- User Pill -->
+          <div class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full border border-campus-border bg-white">
+            <span class="w-6 h-6 rounded-full bg-campus-indigo text-white text-[11px] font-bold flex items-center justify-center">P</span>
+            <span class="text-xs font-semibold text-campus-ink hidden sm:inline">Piyush</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN WORKSPACE CONTAINER ==================== -->
+      <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-28 space-y-6">
+
+        <!-- ROW 1: RELOCATED HEADER + COMPACT 4-STAT KPI RIBBON (Side-by-Side on Desktop for Instant Scannability) -->
+        <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-5 pb-1">
+          <!-- Greeting Block -->
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-campus-border shadow-2xs mb-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-campus-lime"></span>
+              <span class="text-[10px] font-bold tracking-widest uppercase text-gray-500">Student Workspace • Live</span>
+            </div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-campus-ink uppercase leading-none">
+              WELCOME BACK, <span class="text-campus-indigo">PIYUSH.</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-campus-muted mt-1.5">
+              Your CampusCode activity, active hackathons, and AI teammates synced in real time.
+            </p>
+          </div>
+
+          <!-- Relocated 4-KPI Mini Bento Strip (Elevated from mid-page to top header row) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 xl:w-[540px] shrink-0">
+            <!-- KPI 1 -->
+            <div onclick="filterEventsByTab('all')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Registered</span>
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-gray-400 group-hover:text-green-600"></i>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-2xl text-campus-ink">2</span>
+                <span class="text-[10px] font-semibold text-green-700 bg-campus-limeSoft px-1.5 py-0.5 rounded-md">Active</span>
+              </div>
+            </div>
+
+            <!-- KPI 2 -->
+            <div onclick="filterEventsByTab('ongoing')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Ongoing</span>
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-gray-400 group-hover:text-campus-indigo"></i>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-2xl text-campus-ink">0</span>
+                <span class="text-[10px] font-medium text-gray-400">Queue</span>
+              </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div onclick="filterEventsByTab('completed')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Completed</span>
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gray-400 group-hover:text-green-600"></i>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-2xl text-campus-ink">2</span>
+                <span class="text-[10px] font-semibold text-gray-500">100%</span>
+              </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div onclick="showToast('2 Verified Certificates ready to download')" class="cursor-pointer bg-white border border-campus-border hover:border-campus-lime rounded-2xl p-3.5 shadow-soft transition-all group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-campus-ink">Certificates</span>
+                <i data-lucide="award" class="w-3.5 h-3.5 text-gray-400 group-hover:text-amber-500"></i>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-2xl text-campus-ink">2</span>
+                <span class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">Verified</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 2: ASYMMETRIC BENTO GRID (Left 65% Primary Action & Events | Right 35% AI Copilot, Skills & Feed) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- ==================== LEFT PRIMARY COLUMN (8 cols / ~66%) ==================== -->
+          <div class="lg:col-span-8 space-y-6">
+
+            <!-- CARD 1: REDESIGNED HERO SPOTLIGHT CARD ('ReBuild '26') -->
+            <article class="searchable-card relative overflow-hidden bg-white border border-campus-border rounded-3xl p-6 sm:p-8 shadow-soft hover:shadow-card-hover transition-all hero-radial-glow">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                
+                <!-- Left Content -->
+                <div class="md:col-span-8 space-y-4">
+                  <!-- Top Badges -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-campus-lime text-campus-ink text-[11px] font-extrabold tracking-wide uppercase">
+                      <span class="w-1.5 h-1.5 rounded-full bg-campus-ink"></span>
+                      Build • Learn • Re-Create
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold">
+                      <i data-lucide="user" class="w-3 h-3"></i> Solo Track
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 text-campus-indigo text-[11px] font-semibold">
+                      ₹5,000+ Prizes & Internships
+                    </span>
+                  </div>
+
+                  <!-- Title -->
+                  <div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-campus-ink tracking-tight">
+                      ReBuild ’26
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+                      Individual frontend-recreation hackathon by CampusCode. Recreate the 4 core workflows (<span class="font-semibold text-campus-ink">Dashboard, Login, Register & Student Portal</span>) in React/Next.js with zero presentation round.
+                    </p>
+                  </div>
+
+                  <!-- Scannable Structured Meta Chips (Replaces dense wall of text) -->
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+                    <div class="bg-white/90 backdrop-blur-xs border border-campus-border rounded-xl p-2.5">
+                      <p class="text-[10px] font-bold uppercase text-gray-400">Submission Window</p>
+                      <p class="text-xs font-bold text-campus-ink mt-0.5">Fri 10 AM – Sat 10 PM</p>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur-xs border border-campus-border rounded-xl p-2.5">
+                      <p class="text-[10px] font-bold uppercase text-gray-400">Tech & Entry</p>
+                      <p class="text-xs font-bold text-campus-ink mt-0.5">Frontend Only • Free</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-white/90 backdrop-blur-xs border border-campus-border rounded-xl p-2.5">
+                      <p class="text-[10px] font-bold uppercase text-gray-400">Your Status</p>
+                      <p class="text-xs font-bold text-green-700 mt-0.5 flex items-center gap-1">
+                        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Registered
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Expandable Full Brief Toggle -->
+                  <div id="heroBriefDetails" class="hidden text-xs text-gray-600 bg-gray-50/90 border border-campus-border rounded-xl p-3.5 space-y-1.5">
+                    <p class="font-semibold text-campus-ink">Submission Rules & Perks:</p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>Build a complete new UI in CampusCode's vibe — Frontend only, mock data is fine.</li>
+                      <li>Create a team name for leaderboard registration and submit your live demo link before 10 PM IST, Saturday, 7 Nov '26.</li>
+                      <li>Includes Winner Certificate, CampusCode Internship eligibility, and Participation Certificates for all.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button onclick="openEventModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-campus-lime hover:bg-campus-limeHover text-campus-ink font-bold text-xs uppercase tracking-wider shadow-lime-glow transition-all active:scale-98">
+                      OPEN EVENT
+                      <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                    </button>
+                    <button onclick="toggleHeroBrief()" id="briefToggleBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-gray-50 border border-campus-border text-xs font-semibold text-gray-700 transition-all">
+                      <i data-lucide="file-text" class="w-3.5 h-3.5 text-gray-400"></i>
+                      <span>Read Full Brief</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right Visual Illustration Badge (Preserving the exact floating Avatar + RE green circle aesthetic) -->
+                <div class="md:col-span-4 flex flex-col items-center justify-center relative py-2">
+                  <div class="relative flex items-center justify-center">
+                    <!-- Decorative Orbit Ring -->
+                    <div class="w-36 h-36 rounded-full border border-dashed border-campus-lime/70 flex items-center justify-center bg-white/60 backdrop-blur-xs shadow-inner">
+                      <div class="flex items-center -space-x-2">
+                        <!-- Illustrated Character Avatar -->
+                        <div class="w-16 h-16 rounded-full bg-indigo-100 border-2 border-white shadow-md flex items-center justify-center overflow-hidden z-10">
+                          <svg viewBox="0 0 64 64" class="w-16 h-16">
+                            <circle cx="32" cy="32" r="32" fill="#E0E7FF"/>
+                            <circle cx="32" cy="25" r="11" fill="#C68642"/>
+                            <path d="M21 22 C21 13, 43 13, 43 22 C41 17, 23 17, 21 22 Z" fill="#1F2937"/>
+                            <circle cx="28" cy="24" r="1.5" fill="#111827"/>
+                            <circle cx="36" cy="24" r="1.5" fill="#111827"/>
+                            <path d="M29 29 Q32 32 35 29" stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                            <path d="M14 62 C14 45, 50 45, 50 62" fill="#4F46E5"/>
+                          </svg>
+                        </div>
+                        <!-- Signature Lime 'RE' Emblem -->
+                        <div class="w-16 h-16 rounded-full bg-campus-lime border-2 border-white shadow-lg flex flex-col items-center justify-center z-20">
+                          <span class="font-display font-extrabold text-lg text-white drop-shadow-xs leading-none">RE</span>
+                          <span class="text-[8px] font-bold text-campus-ink/80 uppercase tracking-tighter mt-0.5">'26</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Floating Countdown Chip -->
+                    <div class="absolute -bottom-3 bg-campus-ink text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-campus-lime animate-ping"></span>
+                      LIVE TRACK
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- CARD 2: REDESIGNED & RELOCATED 'MY ENROLLED EVENTS' HUB -->
+            <section class="bg-white border border-campus-border rounded-3xl p-5 sm:p-6 shadow-soft">
+              <!-- Header + Interactive Filter Tabs -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-campus-border">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-campus-limeSoft border border-campus-limeBorder flex items-center justify-center text-green-800">
+                    <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-base text-campus-ink">My Events & Hackathons</h3>
+                    <p class="text-[11px] text-campus-muted">Manage team invites, submissions, and certificates</p>
+                  </div>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-1.5 bg-campus-bg p-1 rounded-xl border border-campus-border self-start sm:self-auto">
+                  <button onclick="filterEventsByTab('all')" data-tab="all" class="event-tab px-3 py-1 rounded-lg text-xs font-bold bg-white text-campus-ink shadow-2xs transition-all">All (3)</button>
+                  <button onclick="filterEventsByTab('active')" data-tab="active" class="event-tab px-3 py-1 rounded-lg text-xs font-semibold text-gray-500 hover:text-campus-ink transition-all">Active (1)</button>
+                  <button onclick="filterEventsByTab('completed')" data-tab="completed" class="event-tab px-3 py-1 rounded-lg text-xs font-semibold text-gray-500 hover:text-campus-ink transition-all">Completed (2)</button>
+                </div>
+              </div>
+
+              <!-- Redesigned Horizontal Event Cards List -->
+              <div id="eventsList" class="divide-y divide-campus-border mt-1">
+
+                <!-- Event Item 1: ReBuild '26 (Active) -->
+                <div data-status="active" class="event-row searchable-card py-4 first:pt-3 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-campus-lime flex items-center justify-center font-display font-extrabold text-sm text-campus-ink shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                      RE
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="font-bold text-sm text-campus-ink group-hover:text-campus-indigo transition-colors">ReBuild ’26 — Frontend Sprint</h4>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-campus-limeSoft text-green-800 border border-campus-limeBorder">ACTIVE • SOLO</span>
+                      </div>
+                      <p class="text-xs text-gray-500 mt-0.5">Individual track • Submit live demo URL & GitHub repository before Saturday 10:00 PM</p>
+                      <div class="flex items-center gap-3 mt-2 text-[11px] font-medium text-gray-500">
+                        <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> Nov 6 – Nov 7, 2026</span>
+                        <span class="flex items-center gap-1 text-green-700 font-semibold"><i data-lucide="check" class="w-3 h-3"></i> Joined</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 sm:shrink-0 pl-14 sm:pl-0">
+                    <button onclick="openEventModal()" class="px-3.5 py-2 rounded-xl bg-campus-ink hover:bg-gray-800 text-white text-xs font-semibold transition-all">
+                      Submit Project
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Event Item 2: TechCrunch '24 Hackathon (Completed + Team Code) -->
+                <div data-status="completed" class="event-row searchable-card py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-campus-ink text-white flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+                      TC’24
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="font-bold text-sm text-campus-ink">TechCrunch ’24 — National Level Online Hackathon</h4>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700">COMPLETED</span>
+                      </div>
+                      <p class="text-xs text-gray-500">Team Hackathon • National Level Online Innovation Challenge</p>
+                      <!-- Compact Team Invite Code Input -->
+                      <div class="flex items-center gap-2 pt-0.5">
+                        <input id="inviteCodeInput" type="text" placeholder="Enter teammate invite code..." class="px-2.5 py-1 text-xs bg-campus-bg border border-campus-border rounded-lg w-48 focus:outline-none focus:border-campus-lime" />
+                        <button onclick="joinWithCode()" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-campus-lime text-campus-ink text-[11px] font-bold transition-colors">
+                          Join Code
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 sm:shrink-0 pl-14 sm:pl-0">
+                    <button onclick="showToast('Downloading TechCrunch ’24 Certificate...')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-campus-border hover:border-campus-lime bg-white text-xs font-semibold text-campus-ink transition-all">
+                      <i data-lucide="download" class="w-3.5 h-3.5 text-green-600"></i>
+                      Certificate
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Event Item 3: TechCrunch '24 Quiz Competition 2.0 -->
+                <div data-status="completed" class="event-row searchable-card py-4 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-campus-limeSoft border border-campus-limeBorder text-green-900 flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+                      Q 2.0
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="font-bold text-sm text-campus-ink">TechCrunch ’24 Quiz Competition 2.0</h4>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-campus-indigo">CERTIFIED</span>
+                      </div>
+                      <p class="text-xs text-gray-500 mt-0.5">Solo Assessment • Computer Science & Rapid Problem Solving</p>
+                      <div class="flex items-center gap-3 mt-1.5 text-[11px] text-gray-500">
+                        <span>Score: <strong class="text-campus-ink">92/100</strong></span>
+                        <span>•</span>
+                        <span>Rank: <strong class="text-green-700">Top 5%</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 sm:shrink-0 pl-14 sm:pl-0">
+                    <button onclick="showToast('Viewing Quiz 2.0 Verified Scorecard')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-campus-border hover:border-campus-lime bg-white text-xs font-semibold text-campus-ink transition-all">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 text-gray-400"></i>
+                      View Result
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- CARD 3: UPCOMING DEADLINES STRIP (Relocated into a sleek compact horizontal banner instead of a cramped empty box) -->
+            <div class="bg-white border border-campus-border rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 shrink-0">
+                  <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-campus-ink">Upcoming Deadlines</h4>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">All Caught Up</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-0.5">No urgent submission blockers right now. Explore new hackathons to keep your streak alive.</p>
+                </div>
+              </div>
+              <button onclick="switchSection('events', document.querySelector('[data-nav=events]'))" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-campus-lime hover:bg-campus-limeHover text-campus-ink font-bold text-xs uppercase tracking-wide shrink-0 transition-all">
+                Browse Events
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- ==================== RIGHT SECONDARY COLUMN (4 cols / ~34%) ==================== -->
+          <div class="lg:col-span-4 space-y-6">
+
+            <!-- RIGHT CARD 1: RELOCATED & UPGRADED 'AI TEAMMATES' COPILOT HUB (Moved from bottom middle to prime top-right slot) -->
+            <section class="searchable-card ai-card-surface border border-campus-limeBorder rounded-3xl p-5 sm:p-6 shadow-soft relative overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-campus-limeBorder text-[10px] font-extrabold uppercase tracking-wider text-green-900">
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                  AI Copilot
+                </span>
+                <span class="text-[11px] font-semibold text-gray-500">3 Agents Online</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-lg text-campus-ink leading-snug">
+                Your AI teammates are ready.
+              </h3>
+              <p class="text-xs text-gray-600 mt-1">
+                Validate project ideas, find hackathon teammates, or debug UI code right from here.
+              </p>
+
+              <!-- Interactive AI Agent Pills (Matching original IdeaCheck, HackMate, BuildGrid) -->
+              <div class="grid grid-cols-3 gap-2 mt-4">
+                <button onclick="selectAiAgent('IdeaCheck AI', 'Validating ReBuild ’26 UI architecture & UX flow...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 group-hover:text-campus-ink mb-1"></i>
+                  <p class="text-[11px] font-bold text-campus-ink leading-tight">IdeaCheck</p>
+                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Pitch & Scope</p>
+                </button>
+
+                <button onclick="selectAiAgent('HackMate AI', 'Scanning active student builders looking for frontend teammates...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
+                  <i data-lucide="users" class="w-4 h-4 text-green-600 group-hover:text-campus-ink mb-1"></i>
+                  <p class="text-[11px] font-bold text-campus-ink leading-tight">HackMate</p>
+                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Team Match</p>
+                </button>
+
+                <button onclick="selectAiAgent('BuildGrid AI', 'Generating clean React + Tailwind component checklist...')" class="p-2.5 rounded-xl bg-white hover:bg-campus-lime border border-campus-limeBorder text-left transition-all group shadow-2xs">
+                  <i data-lucide="code-2" class="w-4 h-4 text-campus-indigo group-hover:text-campus-ink mb-1"></i>
+                  <p class="text-[11px] font-bold text-campus-ink leading-tight">BuildGrid</p>
+                  <p class="text-[9px] text-gray-400 group-hover:text-campus-ink/80">Code Helper</p>
+                </button>
+              </div>
+
+              <!-- Live Mini AI Response Output Box -->
+              <div id="aiResponseBox" class="mt-3.5 p-3 rounded-xl bg-white/95 border border-campus-limeBorder text-xs text-gray-700 flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-green-600 shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                  <p id="aiAgentLabel" class="text-[10px] font-bold uppercase text-green-800">HackMate AI Suggestion</p>
+                  <p id="aiAgentMessage" class="text-xs text-gray-600 mt-0.5">Tip: For ReBuild ’26, focus on responsive mobile navigation and clean state transitions to score higher.</p>
+                </div>
+              </div>
+
+              <!-- Quick Ask Input -->
+              <form onsubmit="handleQuickAiAsk(event)" class="mt-3 relative">
+                <input id="quickAiInput" type="text" placeholder="Ask IdeaCheck or BuildGrid..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-campus-limeBorder text-xs focus:outline-none focus:border-campus-ink" />
+                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-campus-lime hover:bg-campus-limeHover text-campus-ink transition-colors" title="Send prompt">
+                  <i data-lucide="arrow-up" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                </button>
+              </form>
+            </section>
+
+            <!-- RIGHT CARD 2: REDESIGNED 'SKILL AFFINITY' PROGRESS CARD -->
+            <section class="searchable-card bg-white border border-campus-border rounded-3xl p-5 sm:p-6 shadow-soft">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-display font-bold text-base text-campus-ink">Skill Affinity</h3>
+                  <p class="text-[11px] text-campus-muted">Verified via CampusCode submissions</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-campus-indigo text-[10px] font-bold uppercase">
+                  Certificates: 2
+                </span>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Skill 1 -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-campus-ink flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-campus-lime"></span>
+                      Frontend & UI Engineering
+                    </span>
+                    <span class="font-bold text-campus-ink">92%</span>
+                  </div>
+                  <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-campus-lime rounded-full animate-bar" style="width: 92%"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-campus-ink flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-campus-indigo"></span>
+                      Hackathon Rapid Prototyping
+                    </span>
+                    <span class="font-bold text-campus-ink">85%</span>
+                  </div>
+                  <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-campus-indigo rounded-full animate-bar" style="width: 85%"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-campus-ink flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      Competitive CS Quizzes
+                    </span>
+                    <span class="font-bold text-campus-ink">78%</span>
+                  </div>
+                  <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full animate-bar" style="width: 78%"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-gray-500 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-gray-300"></span>
+                      Backend & API Integration
+                    </span>
+                    <span class="font-semibold text-gray-400">40%</span>
+                  </div>
+                  <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gray-300 rounded-full animate-bar" style="width: 40%"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- RIGHT CARD 3: COMBINED LIVE NOTIFICATIONS & RECENT ACTIVITY FEED -->
+            <section id="notificationsPanel" class="searchable-card bg-white border border-campus-border rounded-3xl p-5 sm:p-6 shadow-soft">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-display font-bold text-base text-campus-ink">Notifications & Activity</h3>
+                  <span id="unreadBadge" class="px-2 py-0.5 rounded-full bg-campus-lime text-campus-ink text-[10px] font-extrabold">2 NEW</span>
+                </div>
+                <button onclick="markAllNotificationsRead()" class="text-[11px] font-semibold text-campus-indigo hover:underline">
+                  Mark read
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Notification 1 -->
+                <div class="notif-item p-3 rounded-2xl bg-campus-limeSoft/60 border border-campus-limeBorder transition-all">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-campus-ink flex items-center gap-1.5">
+                      <span class="notif-dot w-2 h-2 rounded-full bg-green-600"></span>
+                      ReBuild ’26 is Live!
+                    </span>
+                    <span class="text-[10px] font-medium text-gray-400">06 Nov 2026</span>
+                  </div>
+                  <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+                    Hello students! ReBuild ’26 Hackathon is now live. Submit your live demo + GitHub URL before deadline.
+                  </p>
+                </div>
+
+                <!-- Notification 2 -->
+                <div class="notif-item p-3 rounded-2xl bg-gray-50 border border-campus-border transition-all">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-campus-ink flex items-center gap-1.5">
+                      <span class="notif-dot w-2 h-2 rounded-full bg-campus-indigo"></span>
+                      Build your team
+                    </span>
+                    <span class="text-[10px] font-medium text-gray-400">05 Nov 2026</span>
+                  </div>
+                  <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+                    Share your invite code with teammates to register on the event leaderboard.
+                  </p>
+                </div>
+
+                <!-- Recent Activity Log Item -->
+                <div class="pt-2 border-t border-campus-border flex items-center justify-between text-xs">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-campus-ink text-campus-lime font-display font-extrabold text-[10px] flex items-center justify-center">RE</span>
+                    <div>
+                      <p class="font-semibold text-campus-ink">Registered for ReBuild ’26</p>
+                      <p class="text-[10px] text-gray-400">Solo Participation • Confirmed</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-green-50 text-green-700 text-[10px] font-bold">COMPLETED</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== macOS DOCK (bottom navigation) ==================== -->
+  <nav id="macDock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 select-none" aria-label="Student navigation">
+    <div class="flex items-end gap-1.5 sm:gap-2 px-3 py-2 rounded-full bg-white/70 backdrop-blur-xl border border-white/70 shadow-[0_8px_30px_rgba(17,24,39,0.12)] ring-1 ring-black/5">
+      <!-- Overview / Dashboard -->
+      <div class="dock-cell group relative flex flex-col items-center">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Dashboard</span>
+        <button type="button" data-section="overview" onclick="switchSection('overview', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-campus-lime text-campus-ink shadow-lime-glow flex items-center justify-center" aria-label="Dashboard">
+          <i data-lucide="layout-grid" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+        <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink"></span>
+      </div>
+      <!-- Events -->
+      <div class="dock-cell group relative flex flex-col items-center">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Events</span>
+        <button type="button" data-section="events" onclick="switchSection('events', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Events">
+          <i data-lucide="compass" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+        <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
+      </div>
+      <!-- My Events -->
+      <div class="dock-cell group relative flex flex-col items-center">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">My Events</span>
+        <button type="button" data-section="my-events" onclick="switchSection('my-events', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="My Events">
+          <i data-lucide="calendar-check-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+        <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
+      </div>
+      <!-- Certificates -->
+      <div class="dock-cell group relative flex flex-col items-center">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Certificates</span>
+        <button type="button" data-section="certificates" onclick="switchSection('certificates', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Certificates">
+          <i data-lucide="award" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+        <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
+      </div>
+      <!-- Digital Pass -->
+      <div class="dock-cell group relative flex flex-col items-center">
+        <span class="dock-tooltip pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-campus-ink text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-150">Digital Pass</span>
+        <button type="button" data-section="digital-pass" onclick="switchSection('digital-pass', this)" class="dock-item w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 text-gray-600 flex items-center justify-center" aria-label="Digital Pass">
+          <i data-lucide="qr-code" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+        <span class="dock-dot mt-1 w-1.5 h-1.5 rounded-full bg-campus-ink opacity-0"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== INTERACTIVE EVENT SUBMISSION MODAL ==================== -->
+  <div id="eventModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white border border-campus-border rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-campus-lime text-campus-ink text-[10px] font-extrabold uppercase">Active Submission</span>
+          <h3 class="font-display font-extrabold text-xl text-campus-ink mt-1.5">ReBuild ’26 — Project Portal</h3>
+          <p class="text-xs text-gray-500">Participant: <strong class="text-campus-ink">Piyush</strong> • Solo Track</p>
+        </div>
+        <button onclick="closeEventModal()" class="p-2 rounded-xl hover:bg-gray-100 text-gray-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitProjectEntry(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-campus-ink mb-1">Leaderboard Display / Team Name</label>
+          <input type="text" required value="Piyush_Builds" class="w-full px-3.5 py-2.5 rounded-xl border border-campus-border text-xs font-medium focus:outline-none focus:border-campus-lime" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-campus-ink mb-1">Live Hosted Demo URL (Vercel / Netlify)</label>
+          <input type="url" required placeholder="https://campuscode-rebuild-piyush.vercel.app" class="w-full px-3.5 py-2.5 rounded-xl border border-campus-border text-xs font-medium focus:outline-none focus:border-campus-lime" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-campus-ink mb-1">GitHub Repository Link</label>
+          <input type="url" required placeholder="https://github.com/piyush/campuscode-redesign" class="w-full px-3.5 py-2.5 rounded-xl border border-campus-border text-xs font-medium focus:outline-none focus:border-campus-lime" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeEventModal()" class="px-4 py-2.5 rounded-xl border border-campus-border text-xs font-semibold text-gray-600 hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-campus-lime hover:bg-campus-limeHover text-campus-ink text-xs font-extrabold uppercase tracking-wider shadow-lime-glow">
+            Submit Final Build
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-24 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-campus-ink text-white px-4 py-3 rounded-2xl shadow-xl border border-gray-800 flex items-center gap-2.5 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-campus-lime"></span>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Dock / Navigation Active State Switcher
+    function switchSection(sectionName, btnElement) {
+      // If no button was passed (e.g. "Browse Events"), resolve the dock item for this section
+      if (!btnElement) {
+        btnElement = document.querySelector('.dock-item[data-section="' + sectionName + '"]');
+      }
+
+      // Clear sidebar nav active state (kept for compatibility)
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('bg-campus-lime', 'text-campus-ink', 'font-semibold', 'shadow-xs');
+        btn.classList.add('text-gray-600', 'font-medium');
+      });
+
+      // Clear dock active state
+      document.querySelectorAll('.dock-item').forEach(btn => {
+        btn.classList.remove('bg-campus-lime', 'text-campus-ink', 'shadow-lime-glow');
+        btn.classList.add('bg-white/80', 'text-gray-600');
+        const dot = btn.parentElement.querySelector('.dock-dot');
+        if (dot) dot.classList.add('opacity-0');
+      });
+
+      // Set active state on the clicked element
+      if (btnElement) {
+        if (btnElement.classList.contains('dock-item')) {
+          btnElement.classList.add('bg-campus-lime', 'text-campus-ink', 'shadow-lime-glow');
+          btnElement.classList.remove('bg-white/80', 'text-gray-600');
+          const dot = btnElement.parentElement.querySelector('.dock-dot');
+          if (dot) dot.classList.remove('opacity-0');
+        } else {
+          btnElement.classList.add('bg-campus-lime', 'text-campus-ink', 'font-semibold', 'shadow-xs');
+          btnElement.classList.remove('text-gray-600', 'font-medium');
+        }
+      }
+
+      document.getElementById('breadcrumbCurrent').textContent = sectionName.replace('-', ' ');
+      showToast(`Switched to ${sectionName.replace('-', ' ').toUpperCase()}`);
+    }
+
+    // Expand/Collapse Hero Brief
+    function toggleHeroBrief() {
+      const brief = document.getElementById('heroBriefDetails');
+      const btn = document.getElementById('briefToggleBtn').querySelector('span');
+      if (brief.classList.contains('hidden')) {
+        brief.classList.remove('hidden');
+        btn.textContent = 'Hide Full Brief';
+      } else {
+        brief.classList.add('hidden');
+        btn.textContent = 'Read Full Brief';
+      }
+    }
+
+    // Filter Events List Tabs
+    function filterEventsByTab(status) {
+      document.querySelectorAll('.event-tab').forEach(tab => {
+        if (tab.dataset.tab === status) {
+          tab.classList.add('bg-white', 'text-campus-ink', 'font-bold', 'shadow-2xs');
+          tab.classList.remove('text-gray-500', 'font-semibold');
+        } else {
+          tab.classList.remove('bg-white', 'text-campus-ink', 'font-bold', 'shadow-2xs');
+          tab.classList.add('text-gray-500', 'font-semibold');
+        }
+      });
+
+      document.querySelectorAll('.event-row').forEach(row => {
+        if (status === 'all' || row.dataset.status === status) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    // Live Search Filter across Dashboard Cards
+    function filterDashboardCards(query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll('.searchable-card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (!q || text.includes(q)) {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        } else {
+          card.style.opacity = '0.35';
+        }
+      });
+    }
+
+    // Keyboard shortcut Cmd/Ctrl + K for Search
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const searchInput = document.getElementById('dashboardSearch');
+        if (searchInput) searchInput.focus();
+      }
+    });
+
+    // AI Copilot Card Interactions
+    function selectAiAgent(agentName, replyText) {
+      document.getElementById('aiAgentLabel').textContent = `${agentName} Active`;
+      document.getElementById('aiAgentMessage').textContent = replyText;
+      showToast(`${agentName} ready in Copilot`);
+    }
+
+    function openAiQuickModal(agentName) {
+      selectAiAgent(agentName, `Initialized ${agentName} workspace for Piyush. Ask any question in the AI Copilot panel.`);
+      document.getElementById('quickAiInput').focus();
+    }
+
+    function handleQuickAiAsk(e) {
+      e.preventDefault();
+      const input = document.getElementById('quickAiInput');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      document.getElementById('aiAgentLabel').textContent = 'BuildGrid AI Response';
+      document.getElementById('aiAgentMessage').textContent = `Analyzing "${prompt}": Recommend modularizing your dashboard cards with responsive Bento grids and clear visual hierarchy.`;
+      input.value = '';
+      showToast('AI Copilot generated insight');
+    }
+
+    // Invite Code Join Handler
+    function joinWithCode() {
+      const code = document.getElementById('inviteCodeInput').value.trim();
+      if (!code) {
+        showToast('Please enter a valid teammate invite code');
+        return;
+      }
+      showToast(`Joined team with code: ${code.toUpperCase()}`);
+      document.getElementById('inviteCodeInput').value = '';
+    }
+
+    // Notifications Mark Read
+    function markAllNotificationsRead() {
+      document.querySelectorAll('.notif-dot').forEach(dot => dot.classList.add('hidden'));
+      document.querySelectorAll('.notif-item').forEach(item => {
+        item.classList.remove('bg-campus-limeSoft/60', 'border-campus-limeBorder');
+        item.classList.add('bg-gray-50', 'border-campus-border');
+      });
+      const badge = document.getElementById('unreadBadge');
+      badge.textContent = '0 NEW';
+      badge.classList.remove('bg-campus-lime');
+      badge.classList.add('bg-gray-100', 'text-gray-500');
+      showToast('All notifications marked as read');
+    }
+
+    function scrollToNotifications() {
+      document.getElementById('notificationsPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Event Submission Modal
+    function openEventModal() {
+      const modal = document.getElementById('eventModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEventModal() {
+      const modal = document.getElementById('eventModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitProjectEntry(e) {
+      e.preventDefault();
+      closeEventModal();
+      showToast('ReBuild ’26 project submission recorded!');
+    }
+
+    // macOS Dock magnification (fisheye: icon grows as the cursor nears it)
+    (function initMacDock() {
+      const dock = document.getElementById('macDock');
+      if (!dock) return;
+      const cells = Array.from(dock.querySelectorAll('.dock-cell'));
+      const RANGE = 90;
+      const MAX_BOOST = 0.55;
+      function magnify(e) {
+        const dockRect = dock.getBoundingClientRect();
+        const mouseX = e.clientX - dockRect.left;
+        cells.forEach(cell => {
+          const centerX = cell.offsetLeft + cell.offsetWidth / 2;
+          const dist = Math.abs(mouseX - centerX);
+          const scale = 1 + MAX_BOOST * Math.max(0, 1 - dist / RANGE);
+          const btn = cell.querySelector('.dock-item');
+          if (btn) btn.style.transform = 'scale(' + scale.toFixed(3) + ')';
+        });
+      }
+      function resetDock() {
+        cells.forEach(cell => {
+          const btn = cell.querySelector('.dock-item');
+          if (btn) btn.style.transform = 'scale(1)';
+        });
+      }
+      dock.addEventListener('mousemove', magnify);
+      dock.addEventListener('mouseleave', resetDock);
+    })();
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
