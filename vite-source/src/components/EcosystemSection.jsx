@@ -1,4 +1,35 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowUpRight,
+  Award,
+  CalendarDays,
+  Code2,
+  Compass,
+  LayoutDashboard,
+  Sparkles,
+  UsersRound,
+} from "lucide-react";
+import logo from "../assets/campuscode-logo-mark.png";
+import "../styles/student-ecosystem.css";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const WORKSPACE_ENTRY = "/login";
+const FEATURES = [
+  { title: "Discover", detail: "Find your next challenge.", icon: Compass, x: -57, y: -62, rotation: -4 },
+  { title: "Team up", detail: "Build together.", icon: UsersRound, x: 57, y: -62, rotation: 4 },
+  { title: "Build", detail: "Ideas into products.", icon: Code2, x: -57, y: 62, rotation: 3 },
+  { title: "Achieve", detail: "Showcase your skills.", icon: Award, x: 57, y: 62, rotation: -3 },
+];
+const PREVIEW_METRICS = [
+  { label: "Events joined", value: "03" },
+  { label: "Active events", value: "01" },
+  { label: "Completed", value: "02" },
+];
+const PREVIEW_DOCK = [LayoutDashboard, Compass, CalendarDays, Award, Sparkles];
 
 const ORBITS = [
   { tilt: 0, speed: 0.55, phase: 0, color: "#7665ff" },
@@ -40,15 +71,19 @@ function orbitPath(tiltDeg, front) {
   return d;
 }
 
-function AtomScene({ energized }) {
+const orbitPaths = ORBITS.map(({ tilt }) => ({
+  front: orbitPath(tilt, true),
+  back: orbitPath(tilt, false),
+}));
+
+function AtomScene({ active, energized }) {
   const id = useId().replaceAll(":", "");
   const [tick, setTick] = useState(0);
   const svgRef = useRef(null);
 
   useEffect(() => {
     const el = svgRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !active) return;
 
     let rafId = null;
     let visible = false;
@@ -78,7 +113,7 @@ function AtomScene({ energized }) {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [energized]);
+  }, [active, energized]);
 
   const points = ORBITS.map((o) =>
     orbitPoint(o.tilt, o.phase + tick * o.speed)
@@ -150,7 +185,7 @@ function AtomScene({ energized }) {
       {ORBITS.map((orbit, index) => (
         <path
           key={`back-${index}`}
-          d={orbitPath(orbit.tilt, false)}
+          d={orbitPaths[index].back}
           stroke={orbit.color}
           strokeOpacity={orbit.color === "#a8e62e" ? "0.45" : "0.24"}
           strokeWidth="1.25"
@@ -202,7 +237,7 @@ function AtomScene({ energized }) {
       {ORBITS.map((orbit, index) => (
         <path
           key={`front-${index}`}
-          d={orbitPath(orbit.tilt, true)}
+          d={orbitPaths[index].front}
           stroke={orbit.color}
           strokeOpacity={orbit.color === "#a8e62e" ? "0.6" : "0.34"}
           strokeWidth="1.25"
@@ -221,52 +256,200 @@ function AtomScene({ energized }) {
   );
 }
 
+function tiltPreview(event) {
+  if (event.pointerType !== "mouse") return;
+  const preview = event.currentTarget;
+  const bounds = preview.parentElement.getBoundingClientRect();
+  const normalize = (position, origin, size) =>
+    Math.max(-1, Math.min(1, ((position - origin) / size - 0.5) * 2));
+  const x = normalize(event.clientX, bounds.left, bounds.width);
+  const y = normalize(event.clientY, bounds.top, bounds.height);
+  preview.style.setProperty("--preview-rotate-x", `${-y * 5}deg`);
+  preview.style.setProperty("--preview-rotate-y", `${x * 6}deg`);
+}
+
+function resetPreviewTilt(event) {
+  event.currentTarget.style.removeProperty("--preview-rotate-x");
+  event.currentTarget.style.removeProperty("--preview-rotate-y");
+}
+
+function BuilderPreview() {
+  return (
+    <a
+      className="student-preview-card"
+      href={WORKSPACE_ENTRY}
+      aria-label="Sign in to enter the CampusCode workspace"
+      onPointerMove={tiltPreview}
+      onPointerLeave={resetPreviewTilt}
+    >
+      <div className="student-preview-header">
+        <span><img src={logo} alt="" /> CampusCode</span>
+        <span>Builder OS</span>
+      </div>
+      <p className="student-preview-label">Workspace preview · Demo data</p>
+      <p className="student-preview-heading">Welcome, Builder.</p>
+      <dl className="student-preview-metrics">
+        {PREVIEW_METRICS.map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="student-preview-event">
+        <span className="student-preview-event-status">Active hackathon</span>
+        <strong>ReBuild ’26</strong>
+        <span className="student-preview-event-action">Open workspace <ArrowUpRight size={13} /></span>
+        <span className="student-preview-orb" aria-hidden="true">CC</span>
+      </div>
+      <div className="student-preview-dock" aria-hidden="true">
+        {PREVIEW_DOCK.map((Icon, index) => (
+          <span key={index}><Icon size={16} strokeWidth={1.8} /></span>
+        ))}
+      </div>
+    </a>
+  );
+}
+
 export default function EcosystemSection() {
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const stageRef = useRef(null);
+  const boostTimer = useRef(null);
+  const [orbitActive, setOrbitActive] = useState(false);
   const [energized, setEnergized] = useState(false);
 
-  const handleBoost = () => {
+  useEffect(() => () => window.clearTimeout(boostTimer.current), []);
+
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference) and (min-height: 520px)", () => {
+      const track = trackRef.current;
+      const stage = stageRef.current;
+      const orbit = stage.querySelector(".student-journey-orbit");
+      const cards = stage.querySelectorAll(".student-journey-feature");
+      const preview = stage.querySelector(".student-preview-layer");
+      let orbitVisible = true;
+      setOrbitActive(true);
+
+      gsap.set(cards, { autoAlpha: 0, scale: 0.36 });
+      gsap.set(preview, { autoAlpha: 0, scale: 0.8, y: 30 });
+
+      const sequence = gsap.timeline({
+        defaults: { ease: "sine.inOut" },
+        scrollTrigger: {
+          trigger: track,
+          start: () => `top top+=${parseFloat(getComputedStyle(stage).top)}`,
+          end: () => `+=${Math.max(1, track.offsetHeight - stage.offsetHeight)}`,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+        onUpdate() {
+          const visible = this.progress() < 0.62;
+          if (orbitVisible !== visible) {
+            orbitVisible = visible;
+            setOrbitActive(visible);
+          }
+        },
+      });
+
+      sequence
+        .to(orbit, { scale: 0.55, duration: 0.25 }, 0.2)
+        .to(orbit, { autoAlpha: 0, duration: 0.27 }, 0.35)
+        .to(cards, {
+          autoAlpha: 1,
+          scale: 1,
+          xPercent: (index) => FEATURES[index].x,
+          yPercent: (index) => FEATURES[index].y,
+          rotation: (index) => FEATURES[index].rotation,
+          duration: 0.25,
+        }, 0.2)
+        .to(cards, {
+          xPercent: 0,
+          yPercent: (index) => (index < 2 ? -10 : 10),
+          rotation: 0,
+          scale: 0.85,
+          duration: 0.35,
+        }, 0.45)
+        .to(cards, { autoAlpha: 0, duration: 0.18 }, 0.64)
+        .to(preview, { autoAlpha: 1, scale: 1, y: 0, duration: 0.35 }, 0.6)
+        .to({}, { duration: 0.05 });
+
+      // The homepage header leaves document flow when it becomes the floating nav.
+      let refreshFrame;
+      const layoutObserver = new ResizeObserver(() => {
+        if (refreshFrame !== undefined) return;
+        refreshFrame = window.requestAnimationFrame(() => {
+          refreshFrame = undefined;
+          sequence.scrollTrigger.refresh();
+        });
+      });
+      layoutObserver.observe(document.body);
+      layoutObserver.observe(track);
+
+      return () => {
+        layoutObserver.disconnect();
+        window.cancelAnimationFrame(refreshFrame);
+        setOrbitActive(false);
+      };
+    }, stageRef.current);
+
+    return () => media.revert();
+  }, { scope: sectionRef });
+
+  function handleBoost() {
+    window.clearTimeout(boostTimer.current);
     setEnergized(true);
-    window.setTimeout(() => setEnergized(false), 1800);
-  };
+    boostTimer.current = window.setTimeout(() => setEnergized(false), 1800);
+  }
 
   return (
     <section
       id="about"
-      className="w-full overflow-hidden border-b border-[var(--line)] bg-[var(--paper)] pt-6 pb-16 md:pt-10 md:pb-24"
+      ref={sectionRef}
+      className="student-ecosystem"
+      data-energized={energized}
+      aria-labelledby="student-ecosystem-title"
     >
-      <div className="mx-auto w-full max-w-[var(--wrap,1280px)] px-5 md:px-10">
-        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--purple)]">
-          01 / The ecosystem
+      <div className="student-ecosystem-layout">
+        <div className="student-ecosystem-copy">
+          <p className="student-ecosystem-index">01 / The ecosystem</p>
+          <h2 id="student-ecosystem-title">
+            <span>Where</span>{" "}
+            <span>Students</span>{" "}
+            <span className="student-ecosystem-emphasis">
+              <button type="button" onClick={handleBoost} aria-description="Energize the student network">
+                Build.
+              </button>
+            </span>
+          </h2>
+          <p className="student-ecosystem-lead">Big ideas. Connected people.</p>
+          <p className="student-ecosystem-description">
+            Discover hackathons, find your team and turn ideas into real projects.
+            Your entire builder journey, in one connected workspace.
+          </p>
+          <a className="student-ecosystem-cta" href={WORKSPACE_ENTRY}>
+            Enter workspace <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="relative z-10">
-            <h2 className="m-0 text-[clamp(38px,10.5vw,76px)] font-black uppercase leading-[0.92] tracking-[-0.045em] text-[var(--ink)] sm:text-[clamp(48px,6vw,76px)]">
-              <span className="block">Where</span>
-              <span className="block">Students</span>
-              <span className="block">
-                <button
-                  type="button"
-                  onClick={handleBoost}
-                  className="cursor-pointer border-0 bg-transparent p-0 text-left font-black uppercase text-[var(--purple)] transition-transform duration-200 hover:translate-x-1"
-                  aria-label="Build: energize the student network"
-                >
-                  Build.
-                </button>
-              </span>
-            </h2>
-
-            <p className="mt-6 text-lg font-bold tracking-[-0.025em] text-[var(--ink)] sm:mt-7 sm:text-2xl">
-              Big ideas. Connected people.
-            </p>
-            <p className="mt-2.5 max-w-[440px] text-[14px] leading-[1.65] text-[var(--muted)] sm:mt-3 sm:text-[15px]">
-              CampusCode brings students, teams, organizers and hackathons into
-              one connected ecosystem.
-            </p>
-          </div>
-
-          <div className="flex items-center justify-center">
-            <AtomScene energized={energized} />
+        <div className="student-journey-track" ref={trackRef}>
+          <div className="student-journey-stage" ref={stageRef}>
+            <div className="student-journey-orbit" aria-hidden="true">
+              <AtomScene active={orbitActive} energized={energized} />
+            </div>
+            {FEATURES.map(({ title, detail, icon: Icon }) => (
+              <div className="student-journey-feature" key={title} aria-hidden="true">
+                <div className="student-journey-feature-card">
+                  <span><Icon size={19} strokeWidth={1.8} /></span>
+                  <strong>{title}</strong>
+                  <small>{detail}</small>
+                </div>
+              </div>
+            ))}
+            <div className="student-preview-layer">
+              <BuilderPreview />
+            </div>
           </div>
         </div>
       </div>
