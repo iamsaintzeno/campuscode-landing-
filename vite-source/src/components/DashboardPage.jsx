@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { entranceMotion, pageEntrance } from "../lib/motion.js";
 import {
@@ -9,14 +9,13 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
-  ChevronRight,
   CircleHelp,
-  Compass,
   IdCard,
-  LayoutDashboard,
   LogOut,
   Menu,
   MessageSquareText,
+  PanelLeftClose,
+  PanelLeftOpen,
   RefreshCw,
   Settings,
   Sparkles,
@@ -33,19 +32,8 @@ import MyEventsPage from "./MyEventsPage.jsx";
 import HackMatePage from "./HackMatePage.jsx";
 import IdeaCheckPage from "./IdeaCheckPage.jsx";
 import DigitalIdPage from "./DigitalIdPage.jsx";
-
-const navigation = [
-  { label: "Overview", icon: LayoutDashboard, href: "/dashboard" },
-  { label: "Explore Hackathons", icon: Compass, href: "/explore" },
-  { label: "My Events", icon: CalendarDays, href: "/my-events" },
-  { label: "HackMate", icon: UsersRound, href: "/hackmate" },
-  { label: "AI Tools", icon: Sparkles, href: "#ai-toolkit", expandable: true },
-  {
-    label: "Communications",
-    icon: MessageSquareText,
-    href: "/dashboard#communications",
-  },
-];
+import StudentNavigation, { useStudentNavigation } from "./StudentNavigation.jsx";
+import CompanionSidebar from "./CompanionSidebar.jsx";
 
 const workspaceStats = [
   {
@@ -157,42 +145,21 @@ export default function DashboardPage({ initialView = "overview" }) {
   const isHackMateView = initialView === "hackmate";
   const isIdeaCheckView = initialView === "ideacheck";
   const isDigitalIdView = initialView === "digital-id";
-  const [active, setActive] = useState(
-    window.location.hash === "#communications"
-      ? "Communications"
-      : window.location.hash === "#rulebot" || isIdeaCheckView
-        ? "AI Tools"
-        : isExploreView
-          ? "Explore Hackathons"
-          : isEventView || isMyEventsView
-            ? "My Events"
-            : isHackMateView
-              ? "HackMate"
-              : "Overview",
-  );
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [notice, setNotice] = useState("");
-  const [mobileNavOpen, setMobileNavOpen] = useState(
-    isExploreView ||
-      isEventView ||
-      isMyEventsView ||
-      isHackMateView ||
-      isIdeaCheckView ||
-      isDigitalIdView,
-  );
-  const [activeAiTool, setActiveAiTool] = useState(
-    isIdeaCheckView
-      ? "IdeaCheck"
-      : window.location.hash === "#rulebot"
-        ? "RuleBot"
-        : "",
-  );
-  const [aiToolsOpen, setAiToolsOpen] = useState(
-    isIdeaCheckView || window.location.hash === "#rulebot",
-  );
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [companionCollapsed, setCompanionCollapsed] = useState(false);
+  const [exploreCategory, setExploreCategory] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const mobileMenu = useRef(null);
+  const navigation = useStudentNavigation(initialView);
+  const companionLeaving = navigation.selected.id !== navigation.current.id;
+
+  useEffect(() => {
+    if (mobileNavOpen) document.getElementById("student-companion")?.focus({ preventScroll: true });
+  }, [mobileNavOpen]);
 
   const refresh = () => {
     setRefreshing(true);
@@ -201,148 +168,59 @@ export default function DashboardPage({ initialView = "overview" }) {
   };
 
   const previewAction = (message) => setNotice(message);
-  const followNav = (event, href, nextActive, nextAiTool = "") => {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    event.preventDefault();
-    setActive(nextActive);
-    if (nextActive === "AI Tools") setActiveAiTool(nextAiTool);
+  const followCompanionAction = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     setMobileNavOpen(false);
-    const delay = reduceMotion ? 0 : 300;
-    window.setTimeout(() => window.location.assign(href), delay);
+    const { pathname, hash } = event.currentTarget;
+    if (pathname === window.location.pathname && hash) {
+      document.getElementById(hash.slice(1))?.focus({ preventScroll: true });
+    }
   };
 
   return (
-    <div className={"dashboard-page"}>
+    <div className={`dashboard-page${companionCollapsed ? " is-companion-collapsed" : ""}`}>
       <aside
-        className={`dashboard-sidebar${mobileNavOpen ? " dashboard-sidebar-open" : ""}`}
+        id="dashboard-sidebar"
+        className={`dashboard-sidebar companion-rail${mobileNavOpen ? " dashboard-sidebar-open" : ""}`}
+        aria-label="CampusCode companion and account"
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !mobileNavOpen) return;
+          setMobileNavOpen(false);
+          mobileMenu.current?.focus();
+        }}
       >
-        <a
-          className={"dashboard-brand"}
-          href={"/"}
-          aria-label={"CampusCode home"}
-        >
-          <img src={campuscodeLogoMark} alt="" />
-          <span>
-            campus<span>code</span>
-            <small>HACKATHON ARENA</small>
-          </span>
-        </a>
-        <div className={"dashboard-nav-label"}>WORKSPACE</div>
-        <nav className={"dashboard-nav"} aria-label={"Student workspace"}>
-          {navigation.map(({ label, icon: Icon, href, expandable }) =>
-            expandable ? (
-              <div className={"dashboard-nav-group"} key={label}>
-                <button
-                  className={`dashboard-nav-button${active === label ? " is-active" : ""}`}
-                  aria-expanded={aiToolsOpen}
-                  onClick={() => {
-                    setAiToolsOpen(!aiToolsOpen);
-                    setActive(label);
-                  }}
-                >
-                  <Icon size={17} strokeWidth={1.7} />
-                  <span>{label}</span>
-                  <ChevronDown
-                    size={14}
-                    className={`dashboard-nav-arrow${aiToolsOpen ? " is-rotated" : ""}`}
-                  />
-                  {active === label && (
-                    <motion.span
-                      className={"dashboard-nav-active-bg"}
-                      layoutId={"workspace-nav-active"}
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 430, damping: 36 }
-                      }
-                    />
-                  )}
-                </button>
-                {aiToolsOpen && (
-                  <div className={"dashboard-nav-submenu"}>
-                    <a
-                      href={"/ideacheck"}
-                      className={
-                        activeAiTool === "IdeaCheck" ? "is-active" : ""
-                      }
-                      onClick={(event) =>
-                        followNav(event, "/ideacheck", label, "IdeaCheck")
-                      }
-                    >
-                      IdeaCheck
-                      {activeAiTool === "IdeaCheck" && (
-                        <motion.span
-                          className={"dashboard-nav-submenu-active-bg"}
-                          layoutId={"ai-tool-nav-active"}
-                          transition={
-                            reduceMotion
-                              ? { duration: 0 }
-                              : { type: "spring", stiffness: 430, damping: 36 }
-                          }
-                        />
-                      )}
-                    </a>
-                    <a
-                      href={"/dashboard#rulebot"}
-                      className={activeAiTool === "RuleBot" ? "is-active" : ""}
-                      onClick={(event) =>
-                        followNav(event, "/dashboard#rulebot", label, "RuleBot")
-                      }
-                    >
-                      RuleBot
-                      {activeAiTool === "RuleBot" && (
-                        <motion.span
-                          className={"dashboard-nav-submenu-active-bg"}
-                          layoutId={"ai-tool-nav-active"}
-                          transition={
-                            reduceMotion
-                              ? { duration: 0 }
-                              : { type: "spring", stiffness: 430, damping: 36 }
-                          }
-                        />
-                      )}
-                    </a>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <a
-                key={label}
-                href={href}
-                className={active === label ? "is-active" : ""}
-                onClick={(event) => followNav(event, href, label)}
-              >
-                <Icon size={17} strokeWidth={1.7} />
-                <span>{label}</span>
-                {active === label && (
-                  <>
-                    <ChevronRight size={15} className={"dashboard-nav-arrow"} />
-                    <motion.span
-                      className={"dashboard-nav-active-bg"}
-                      layoutId={"workspace-nav-active"}
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 430, damping: 36 }
-                      }
-                    />
-                  </>
-                )}
-              </a>
-            ),
-          )}
-        </nav>
+        <div className="companion-rail-header">
+          <a className={"dashboard-brand"} href={"/"} aria-label={"CampusCode home"}>
+            <img src={campuscodeLogoMark} alt="" />
+            <span>
+              campus<span>code</span>
+              <small>HACKATHON ARENA</small>
+            </span>
+          </a>
+          <button
+            type="button"
+            className="companion-collapse"
+            aria-label={companionCollapsed ? "Expand companion" : "Collapse companion"}
+            aria-controls="student-companion"
+            aria-expanded={!companionCollapsed}
+            onClick={() => setCompanionCollapsed(!companionCollapsed)}
+          >
+            {companionCollapsed ? <PanelLeftOpen size={16} aria-hidden="true" /> : <PanelLeftClose size={16} aria-hidden="true" />}
+          </button>
+        </div>
+        <CompanionSidebar
+          selection={navigation.current.id}
+          leaving={companionLeaving}
+          category={exploreCategory}
+          onCategoryChange={setExploreCategory}
+          updates={communications}
+          onWorkspaceAction={followCompanionAction}
+        />
         <div className={"dashboard-sidebar-bottom"}>
           <div className={"dashboard-help-group"}>
             <button
               className={"dashboard-bottom-link"}
+              aria-label="Help & Support"
               aria-expanded={helpOpen}
               onClick={() => setHelpOpen(!helpOpen)}
             >
@@ -456,12 +334,17 @@ export default function DashboardPage({ initialView = "overview" }) {
         </div>
       </aside>
 
+      <StudentNavigation navigation={navigation} onNavigate={() => setMobileNavOpen(false)} />
+
       <div className={"dashboard-main"}>
         <header className={"dashboard-topbar"}>
           <div className={"dashboard-topbar-heading"}>
             <button
+              ref={mobileMenu}
               className={"dashboard-mobile-menu"}
-              aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileNavOpen ? "Close companion" : "Open companion"}
+              aria-controls="dashboard-sidebar"
+              aria-expanded={mobileNavOpen}
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
             >
               {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
@@ -526,7 +409,7 @@ export default function DashboardPage({ initialView = "overview" }) {
         >
           {isExploreView ? (
             <div className={"dashboard-content dashboard-explore-content"}>
-              <ExplorePage embedded />
+              <ExplorePage embedded category={exploreCategory} onCategoryChange={setExploreCategory} />
             </div>
           ) : isEventView ? (
             <div className={"dashboard-content dashboard-event-content"}>
