@@ -75,16 +75,26 @@ const orbitPaths = ORBITS.map(({ tilt }) => ({
   front: orbitPath(tilt, true),
   back: orbitPath(tilt, false),
 }));
+const initialOrbitPoints = ORBITS.map(({ tilt, phase }) => orbitPoint(tilt, phase));
+
+function avatarTransform({ x, y, scale }) {
+  return `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale.toFixed(2)})`;
+}
 
 function AtomScene({ active, energized }) {
   const id = useId().replaceAll(":", "");
-  const [tick, setTick] = useState(0);
+  const elapsed = useRef(0);
   const svgRef = useRef(null);
 
   useEffect(() => {
     const el = svgRef.current;
     if (!el || !active) return;
 
+    const backAvatars = el.querySelectorAll('[data-orbit-avatar="back"]');
+    const frontAvatars = el.querySelectorAll('[data-orbit-avatar="front"]');
+    const spokes = el.querySelectorAll("[data-orbit-spoke]");
+    const network = el.querySelector("[data-orbit-network]");
+    const speedMultiplier = energized ? 2.6 : 1;
     let rafId = null;
     let visible = false;
     let last = performance.now();
@@ -92,8 +102,22 @@ function AtomScene({ active, energized }) {
     const loop = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const mult = energized ? 2.6 : 1;
-      setTick((t) => t + dt * mult);
+      elapsed.current += dt * speedMultiplier;
+      const vertices = ORBITS.map(({ tilt, phase, speed }, index) => {
+        const point = orbitPoint(tilt, phase + elapsed.current * speed);
+        const front = point.depth >= 0;
+        const transform = avatarTransform(point);
+        for (const avatar of [backAvatars[index], frontAvatars[index]]) {
+          avatar.setAttribute("transform", transform);
+          avatar.setAttribute("opacity", point.opacity);
+        }
+        backAvatars[index].setAttribute("visibility", front ? "hidden" : "visible");
+        frontAvatars[index].setAttribute("visibility", front ? "visible" : "hidden");
+        spokes[index].setAttribute("x2", point.x);
+        spokes[index].setAttribute("y2", point.y);
+        return `${point.x.toFixed(1)},${point.y.toFixed(1)}`;
+      });
+      network.setAttribute("points", vertices.join(" "));
       if (visible) rafId = requestAnimationFrame(loop);
     };
 
@@ -115,15 +139,12 @@ function AtomScene({ active, energized }) {
     };
   }, [active, energized]);
 
-  const points = ORBITS.map((o) =>
-    orbitPoint(o.tilt, o.phase + tick * o.speed)
-  );
-
   function renderAvatars(front) {
-    return points.map((point, index) => (
+    return initialOrbitPoints.map((point, index) => (
       <g
         key={index}
-        transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)}) scale(${point.scale.toFixed(2)})`}
+        data-orbit-avatar={front ? "front" : "back"}
+        transform={avatarTransform(point)}
         opacity={point.opacity}
         visibility={(point.depth >= 0) === front ? "visible" : "hidden"}
       >
@@ -198,10 +219,11 @@ function AtomScene({ active, energized }) {
         opacity={energized ? "0.75" : "0.45"}
       >
         <polygon
-          points={points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}
+          data-orbit-network=""
+          points={initialOrbitPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}
         />
-        {points.map((p, index) => (
-          <line key={index} x1="320" y1="320" x2={p.x} y2={p.y} />
+        {initialOrbitPoints.map((p, index) => (
+          <line key={index} data-orbit-spoke="" x1="320" y1="320" x2={p.x} y2={p.y} />
         ))}
       </g>
 
