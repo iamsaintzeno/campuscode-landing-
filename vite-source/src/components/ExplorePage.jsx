@@ -2,19 +2,9 @@ import { useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { entranceMotion } from '../lib/motion.js';
 import { ArrowDown, ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { featuredEvents } from '../data/featuredEvents.js';
+import { categories, featuredEvents, getMeta } from '../data/featuredEvents.js';
 import campuscodeLogoMark from '../assets/campuscode-logo-mark.png';
 
-const eventMeta = {
-  'Rack It Up 2026': { category: 'Tech', mode: 'Online', registration: 'See event details', kind: 'hackathon', closingAt: null },
-  'INNOVATE INDIA 2026': { category: 'Tech', mode: 'Online', registration: 'See event details', kind: 'hackathon', closingAt: '2026-12-06', closingLabel: 'Through 6 Dec 2026' },
-  'Gen-AI Product Hackathon': { category: 'AI/ML', mode: 'See event details', registration: 'See event details', kind: 'hackathon', closingAt: null },
-  'VOYAGEHACK 4.0': { category: 'Tech', mode: 'See event details', registration: 'Register by 12 Nov', kind: 'competition', closingAt: '2026-11-12', closingLabel: 'Register by 12 Nov 2026' },
-  'Eurogrip TORQ Challenge 4.0': { category: 'Business', mode: 'Online', registration: 'See event details', kind: 'competition', closingAt: '2026-11-22', closingLabel: 'Through 22 Nov 2026' },
-  Overclock: { category: 'Tech', mode: 'See event details', registration: 'Registration through 15 Dec', kind: 'hackathon', closingAt: '2026-12-15', closingLabel: 'Registration through 15 Dec' },
-};
-const categories = ['Tech', 'Design', 'AI/ML', 'Product', 'Business'];
-const getMeta = (event) => eventMeta[event.title] || { category: 'Tech', mode: 'See event details', registration: 'See event details', kind: 'hackathon' };
 const unique = (events) => [...new Map(events.map((event) => [event.title, event])).values()];
 
 function getDateBadge(date) {
@@ -46,9 +36,11 @@ function Carousel({ title, eyebrow, description, items, featured = false, id }) 
   </section>;
 }
 
-export default function ExplorePage({ embedded = false }) {
+export default function ExplorePage({ embedded = false, category: sharedCategory, onCategoryChange }) {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('');
+  const [localCategory, setLocalCategory] = useState('');
+  const category = sharedCategory ?? localCategory;
+  const setCategory = onCategoryChange ?? setLocalCategory;
   const [kind, setKind] = useState('All opportunities');
   const [sort, setSort] = useState('Recommended');
   const events = useMemo(() => unique(featuredEvents.map((event) => ({ ...event, ...getMeta(event) }))), []);
@@ -82,7 +74,7 @@ export default function ExplorePage({ embedded = false }) {
         <Carousel id="competitions" eyebrow="BEYOND THE BUILD" title="Quizzes & competitions" items={competitions} />
       </div>
 
-      <section className="explore-listing" id="all-events"><div className="explore-section-heading"><div><p className="explore-eyebrow">THE FULL LINEUP</p><h2>Explore all opportunities.</h2><p>Find the right challenge and take a closer look.</p></div></div>
+      <section className="explore-listing" id="all-events" tabIndex={-1}><div className="explore-section-heading"><div><p className="explore-eyebrow">THE FULL LINEUP</p><h2>Explore all opportunities.</h2><p>Find the right challenge and take a closer look.</p></div></div>
         <div className="explore-listing-tools"><div className="explore-kind-tabs" role="group" aria-label="Opportunity type">{['All opportunities', 'Hackathons', 'Competitions'].map((item) => <button key={item} className={kind === item ? 'is-active' : ''} onClick={() => setKind(item)}>{item}</button>)}</div><label className="explore-sort"><SlidersHorizontal size={14} /><span>Sort</span><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort opportunities"><option>Recommended</option><option>Deadline</option></select></label></div>
         {filtered.length ? <div className="explore-listing-grid">{filtered.map((event, index) => <EventCard key={`all-${event.title}`} event={event} index={index} />)}</div> : <div className="explore-empty"><Sparkles size={18} /><strong>No events in this view yet.</strong><span>Try another category or clear your search.</span><button onClick={() => { setQuery(''); setCategory(''); setKind('All opportunities'); }}>Clear filters</button></div>}
         <p className="explore-source-note">Listings and artwork are provided by event organisers. Dates and registration details link to the host listing.</p>
