@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Student dashboard — OLD theme (from studentoverview.html) + macOS Dock.
+   Student dashboard — OLD theme (from studentoverview.html).
+   Theme/topbar/glass styles only. The bottom navigation is Rushi's
+   StudentNavigation (student-navigation.css), NOT the old macOS Dock.
    Scoped to .dashboard-page so the landing page is untouched.
    Theme tokens: bg soft green gradient, lime #95E134, indigo #4F46E5,
    ink #111827, Inter + Plus Jakarta Sans, glassmorphism surfaces.
@@ -247,116 +249,6 @@
 /* Sidebar is gone — neutralise any leftover sidebar rules. */
 .dashboard-page .dashboard-sidebar {
   display: none;
-}
-
-/* ==========================================================================
-   macOS Dock — bottom floating navigation (copied from studentoverview.html).
-   ========================================================================== */
-.student-dock {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  z-index: 40;
-  max-width: calc(100vw - 24px);
-  transform: translateX(-50%);
-  user-select: none;
-}
-.student-dock-bar {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 12px 16px;
-  overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 32px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 16px 48px rgba(17, 24, 39, 0.22), 0 4px 16px rgba(149, 225, 52, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-@media (min-width: 640px) {
-  .student-dock-bar {
-    gap: 10px;
-  }
-}
-.dock-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.dock-scroll::-webkit-scrollbar {
-  display: none;
-}
-.student-dock .dock-cell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  align-items: center;
-}
-.student-dock .dock-item {
-  display: flex;
-  width: 56px;
-  height: 56px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  color: #4b5563;
-  background: rgba(255, 255, 255, 0.8);
-  transition: transform 120ms ease-out, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
-  transform-origin: bottom center;
-  will-change: transform;
-}
-@media (min-width: 640px) {
-  .student-dock .dock-item {
-    width: 64px;
-    height: 64px;
-  }
-}
-.student-dock .dock-item:hover {
-  color: var(--ink);
-}
-.student-dock .dock-item.is-active {
-  color: var(--ink);
-  background: var(--lime);
-  box-shadow: 0 8px 24px -4px rgba(149, 225, 52, 0.35);
-}
-.student-dock .dock-label {
-  margin-top: 6px;
-  color: #374151;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-.student-dock .dock-dot {
-  width: 6px;
-  height: 6px;
-  margin-top: 4px;
-  border-radius: 50%;
-  background: var(--ink);
-  opacity: 0;
-}
-.student-dock .dock-dot.is-active {
-  opacity: 1;
-}
-.student-dock .dock-tooltip {
-  position: absolute;
-  top: -44px;
-  left: 50%;
-  padding: 4px 10px;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--ink);
-  opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 150ms ease;
-  pointer-events: none;
-}
-.student-dock .dock-cell:hover .dock-tooltip {
-  opacity: 1;
 }
 
 @media (max-width: 680px) {

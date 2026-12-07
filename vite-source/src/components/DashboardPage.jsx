@@ -23,7 +23,7 @@ import MyEventsPage from "./MyEventsPage.jsx";
 import HackMatePage from "./HackMatePage.jsx";
 import IdeaCheckPage from "./IdeaCheckPage.jsx";
 import DigitalIdPage from "./DigitalIdPage.jsx";
-import StudentDock from "./StudentDock.jsx";
+import StudentNavigation, { useStudentNavigation } from "./StudentNavigation.jsx";
 
 const workspaceStats = [
   {
@@ -160,9 +160,13 @@ export default function DashboardPage({ initialView = "overview" }) {
               : "overview";
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [search, setSearch] = useState("");
+  // Rushi's original bottom menu bar — restored byte-identical from f4fce55.
+  const navigation = useStudentNavigation(initialView);
 
   return (
     <div className={"dashboard-page"}>
+      {/* Rushi's bottom floating menu bar — the ONLY navigation. */}
+      <StudentNavigation navigation={navigation} onNavigate={() => {}} />
       <div className={"dashboard-main"}>
         {/* Top utility bar — old theme glass bar. Non-nav items only:
             brand, breadcrumb, search, Live Sync, notifications, user pill.
@@ -541,9 +545,6 @@ export default function DashboardPage({ initialView = "overview" }) {
           )}
         </motion.div>
       </div>
-
-      {/* Bottom floating Dock — the ONLY navigation. */}
-      <StudentDock active={view} />
     </div>
   );
 }
