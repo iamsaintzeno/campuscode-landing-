@@ -4,8 +4,9 @@ import {
   CalendarDays,
   Compass,
   LayoutDashboard,
-  MessageSquareText,
+  QrCode,
   Sparkles,
+  UserRound,
   UsersRound,
 } from "lucide-react";
 import "../styles/student-navigation.css";
@@ -16,7 +17,8 @@ const links = [
   { id: "my-events", label: "My Events", icon: CalendarDays, href: "/my-events" },
   { id: "hackmate", label: "HackMate", icon: UsersRound, href: "/hackmate" },
   { id: "tools", label: "AI Tools", icon: Sparkles },
-  { id: "communications", label: "Communications", shortLabel: "Comms", icon: MessageSquareText, href: "/dashboard#communications" },
+  { id: "digital-qr", label: "Digital QR", shortLabel: "QR", icon: QrCode, href: "/digital-id" },
+  { id: "account", label: "Account", icon: UserRound, href: "/digital-id" },
 ];
 
 const tools = [
@@ -26,12 +28,11 @@ const tools = [
 
 function getSelection(view, hash) {
   if (view === "overview") {
-    if (hash === "#communications") return { id: "communications" };
     if (hash === "#rulebot") return { id: "tools", tool: "rulebot" };
   }
   if (view === "ideacheck") return { id: "tools", tool: "ideacheck" };
   if (view === "event") return { id: "my-events", group: true };
-  if (view === "digital-id") return { id: "overview", group: true };
+  if (view === "digital-id") return { id: "digital-qr", group: true };
   return { id: view };
 }
 
@@ -137,7 +138,7 @@ export default function StudentNavigation({ navigation, onNavigate }) {
                   className={className}
                   href={href}
                   aria-label={label}
-                  aria-current={active ? (selected.group || id === "communications" ? "location" : "page") : undefined}
+                  aria-current={active ? (selected.group ? "location" : "page") : undefined}
                   onClick={(event) => followLink(event, href, { id })}
                 >
                   {content}
