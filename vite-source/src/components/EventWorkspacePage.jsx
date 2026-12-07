@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, ArrowUpRight, Award, Bell, Check, ChevronRight, Clock3, Copy, ExternalLink, FileText, Medal, Send, Sparkles, UsersRound } from 'lucide-react';
 import campuscodeLogoMark from '../assets/campuscode-logo-mark.png';
-import { rounds } from '../data/myEvents.js';
 
 const tabs = ['Overview', 'Rounds', 'My Team', 'Results', 'Leaderboard', 'Certificates', 'Announcements'];
+const rounds = [
+  { id: '01', name: 'Round 1 · Recreate', status: 'Completed', date: '6 Nov 2026 · 10:00 PM', note: 'Recreate the CampusCode student flow faithfully: dashboard, login, register and student dashboard. Frontend only; mock data is fine.', submitted: true, ended: true },
+  { id: '02', name: 'Round 2 · New UI', status: 'Live', date: '8 Nov 2026 · 10:00 PM', note: 'Create a new interface for the CampusCode participant dashboard. Keep it responsive, clear and focused on the student experience.', submitted: false, deadline: '2026-11-08T22:00:00+05:30', ended: false },
+];
 const leaderboard = [
   { rank: '01', team: 'Pixel Forge', members: 'Team of 3', score: '94.8', change: '↑ 2' },
   { rank: '02', team: 'Build Theory', members: 'Team of 4', score: '92.4', change: '↑ 1' },

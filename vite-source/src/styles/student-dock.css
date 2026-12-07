@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Student dashboard — OLD theme (from studentoverview.html) + macOS Dock.
+   Scoped to .dashboard-page so the landing page is untouched.
+   Theme tokens: bg soft green gradient, lime #95E134, indigo #4F46E5,
+   ink #111827, Inter + Plus Jakarta Sans, glassmorphism surfaces.
+   ========================================================================== */
+
+/* --- Theme tokens + single-column layout (sidebar removed) --- */
+.dashboard-page {
+  --lime: #95e134;
+  --purple: #4f46e5;
+  --ink: #111827;
+  --mono: "Inter", sans-serif;
+  --line: #e5e7eb;
+  display: block;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(160deg, #eff9e6 0%, #f8faf8 42%, #eaf3e8 100%);
+  background-attachment: fixed;
+}
+
+/* Headings use Plus Jakarta Sans (old theme display font). */
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+/* --- Glass top bar (old theme utility bar) --- */
+.dashboard-page .dashboard-topbar {
+  height: 64px;
+  padding-inline: clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dashboard-page .dashboard-topbar-heading strong {
+  color: var(--ink);
+}
+
+/* Top-bar brand mark (non-link) + breadcrumb, old-theme style. */
+.dashboard-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.dashboard-topbar-brand-mark {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--ink);
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.2);
+}
+.dashboard-topbar-brand-mark img {
+  width: 20px;
+  height: 17px;
+  object-fit: contain;
+}
+.dashboard-topbar-brand-copy {
+  line-height: 1;
+}
+.dashboard-topbar-brand-copy strong {
+  display: block;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.dashboard-topbar-brand-copy small {
+  display: block;
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.dashboard-topbar-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dashboard-topbar-crumb b {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Top-bar search (old-theme glass input). Enter jumps to /explore. */
+.dashboard-topbar-search {
+  position: relative;
+  display: none;
+  width: 256px;
+}
+@media (min-width: 768px) {
+  .dashboard-topbar-search {
+    display: block;
+  }
+}
+.dashboard-topbar-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+.dashboard-topbar-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 44px 0 34px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dashboard-topbar-search input:focus {
+  border-color: var(--lime);
+  background: rgba(255, 255, 255, 0.9);
+}
+.dashboard-topbar-search kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #9ca3af;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  background: #fff;
+}
+
+/* Live Sync pill (old theme). */
+.dashboard-live-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #d9f5b4;
+  border-radius: 999px;
+  color: #14532d;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f2fce6;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .dashboard-live-pill {
+    display: inline-flex;
+  }
+}
+.dashboard-live-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: dashboard-live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes dashboard-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Top-bar user pill (old theme; plain, no menu — Dock is the only nav). */
+.dashboard-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+}
+.dashboard-topbar-user .dashboard-avatar {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  font-size: 11px;
+  background: var(--purple);
+}
+.dashboard-topbar-user-name {
+  display: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (min-width: 640px) {
+  .dashboard-topbar-user-name {
+    display: inline;
+  }
+}
+
+/* Bell button: keep the old lime dot. */
+.dashboard-page .dashboard-icon-button {
+  background: #fff;
+}
+.dashboard-page .dashboard-notification-dot {
+  background: var(--lime);
+}
+
+/* --- Glass surfaces for the main cards / panels --- */
+.dashboard-page .dashboard-panel,
+.dashboard-page .dashboard-metric,
+.dashboard-page .dashboard-featured-card,
+.dashboard-page .explore-event-card,
+.dashboard-page .my-event-card,
+.dashboard-page .hackmate-student-card,
+.dashboard-page .event-panel,
+.dashboard-page .dashboard-comms-row,
+.dashboard-page .dashboard-activity-row,
+.dashboard-page .dashboard-deadline-row {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.08), 0 2px 8px rgba(17, 24, 39, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Content must clear the fixed Dock at the bottom. */
+.dashboard-page .dashboard-main {
+  padding-bottom: 148px;
+}
+.dashboard-page .dashboard-content {
+  padding-bottom: 8px;
+}
+
+/* Sidebar is gone — neutralise any leftover sidebar rules. */
+.dashboard-page .dashboard-sidebar {
+  display: none;
+}
+
+/* ==========================================================================
+   macOS Dock — bottom floating navigation (copied from studentoverview.html).
+   ========================================================================== */
+.student-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 40;
+  max-width: calc(100vw - 24px);
+  transform: translateX(-50%);
+  user-select: none;
+}
+.student-dock-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 16px 48px rgba(17, 24, 39, 0.22), 0 4px 16px rgba(149, 225, 52, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+@media (min-width: 640px) {
+  .student-dock-bar {
+    gap: 10px;
+  }
+}
+.dock-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.dock-scroll::-webkit-scrollbar {
+  display: none;
+}
+.student-dock .dock-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+}
+.student-dock .dock-item {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: #4b5563;
+  background: rgba(255, 255, 255, 0.8);
+  transition: transform 120ms ease-out, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+@media (min-width: 640px) {
+  .student-dock .dock-item {
+    width: 64px;
+    height: 64px;
+  }
+}
+.student-dock .dock-item:hover {
+  color: var(--ink);
+}
+.student-dock .dock-item.is-active {
+  color: var(--ink);
+  background: var(--lime);
+  box-shadow: 0 8px 24px -4px rgba(149, 225, 52, 0.35);
+}
+.student-dock .dock-label {
+  margin-top: 6px;
+  color: #374151;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.student-dock .dock-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+}
+.student-dock .dock-dot.is-active {
+  opacity: 1;
+}
+.student-dock .dock-tooltip {
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--ink);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+.student-dock .dock-cell:hover .dock-tooltip {
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .dashboard-page .dashboard-topbar {
+    height: 60px;
+  }
+  .dashboard-page .dashboard-main {
+    padding-bottom: 132px;
+  }
+  /* Narrow screens: logo mark only, so the bell + user pill fit. */
+  .dashboard-page .dashboard-topbar-brand-copy {
+    display: none;
+  }
+  .dashboard-page .dashboard-topbar-crumb {
+    font-size: 11px;
+  }
+  .dashboard-page .dashboard-topbar-crumb-root,
+  .dashboard-page .dashboard-topbar-crumb i {
+    display: none;
+  }
+  /* Never squeeze the brand, bell, or user pill. */
+  .dashboard-page .dashboard-topbar-brand,
+  .dashboard-page .dashboard-top-actions,
+  .dashboard-page .dashboard-icon-button,
+  .dashboard-page .dashboard-topbar-user {
+    flex-shrink: 0;
+  }
+}

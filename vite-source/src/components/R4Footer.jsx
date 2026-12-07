@@ -214,7 +214,7 @@ export default function Footer({ homePrefix = '' }) {
     <footer className="footer" id="footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <a href={homePrefix ? '/' : '#top'} className="footer-logo">
+          <a href={homePrefix ? homePrefix : '#top'} className="footer-logo">
             <span className="footer-logo-mark">
               <span></span>
               <span></span>

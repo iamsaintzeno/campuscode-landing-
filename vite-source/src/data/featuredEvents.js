@@ -5,17 +5,6 @@ import overclockImage from '../assets/featured-events/overclock.png';
 import voyagehackImage from '../assets/featured-events/voyagehack.png';
 import eurogripTorqImage from '../assets/featured-events/eurogrip-torq.png';
 
-export const eventMeta = {
-  'Rack It Up 2026': { category: 'Tech', mode: 'Online', registration: 'See event details', kind: 'hackathon', closingAt: null },
-  'INNOVATE INDIA 2026': { category: 'Tech', mode: 'Online', registration: 'See event details', kind: 'hackathon', closingAt: '2026-12-06', closingLabel: 'Through 6 Dec 2026' },
-  'Gen-AI Product Hackathon': { category: 'AI/ML', mode: 'See event details', registration: 'See event details', kind: 'hackathon', closingAt: null },
-  'VOYAGEHACK 4.0': { category: 'Tech', mode: 'See event details', registration: 'Register by 12 Nov', kind: 'competition', closingAt: '2026-11-12', closingLabel: 'Register by 12 Nov 2026' },
-  'Eurogrip TORQ Challenge 4.0': { category: 'Business', mode: 'Online', registration: 'See event details', kind: 'competition', closingAt: '2026-11-22', closingLabel: 'Through 22 Nov 2026' },
-  Overclock: { category: 'Tech', mode: 'See event details', registration: 'Registration through 15 Dec', kind: 'hackathon', closingAt: '2026-12-15', closingLabel: 'Registration through 15 Dec' },
-};
-export const categories = ['Tech', 'Design', 'AI/ML', 'Product', 'Business'];
-export const getMeta = (event) => eventMeta[event.title] || { category: 'Tech', mode: 'See event details', registration: 'See event details', kind: 'hackathon' };
-
 export const featuredEvents = [
   { title: 'Rack It Up 2026', detail: '48-hour online hackathon', host: 'Karma Enterprises', date: '11–13 Dec 2026', image: rackItUpImage, href: 'https://api.unstop.com/hackathons/rack-it-up-2026-48-hour-online-hackathon-by-rackem-karma-enterprises-1777639', type: 'ONLINE HACKATHON' },
   { title: 'INNOVATE INDIA 2026', detail: 'National online hackathon', host: 'DevHarbour', date: 'Through 6 Dec 2026', image: innovateIndiaImage, href: 'https://api.unstop.com/hackathons/innovate-hackathon-2026-devharbour-1792025', type: 'ONLINE HACKATHON' },

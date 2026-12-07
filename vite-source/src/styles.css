@@ -4039,8 +4039,8 @@ button {
   min-width: 0;
   flex: 0 0 250px;
   overflow: hidden;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #e3e3dd;
+  border-radius: 9px;
   background: #fff;
   color: inherit;
   scroll-snap-align: start;
@@ -4808,8 +4808,8 @@ button {
 .event-panel {
   min-width: 0;
   padding: 17px;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #e3e3dd;
+  border-radius: 9px;
   background: #fff;
 }
 .event-cover {
@@ -6244,8 +6244,8 @@ button {
 .my-event-card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #e4e4de;
+  border-radius: 9px;
   background: #fff;
   transition:
     border-color 0.2s ease,
@@ -6749,8 +6749,8 @@ button {
 .hackmate-student-card {
   min-width: 0;
   padding: 14px;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #e3e3dd;
+  border-radius: 8px;
   color: #191917;
   background: #fff;
   text-align: left;
@@ -7352,8 +7352,8 @@ button {
 .ideacheck-feedback-card {
   min-width: 0;
   padding: 11px;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #edede7;
+  border-radius: 6px;
   background: #fdfdfb;
 }
 .ideacheck-feedback-title {
@@ -7723,8 +7723,8 @@ button {
   min-width: 0;
   flex-direction: column;
   padding: 12px;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #e9e9e3;
+  border-radius: 7px;
   background: #fff;
 }
 .ideacheck-alternative-top {
@@ -7891,7 +7891,7 @@ button {
   display: flex;
   min-height: 0;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 9px;
 }
 .explore-event-art {
   height: 142px;
@@ -8109,8 +8109,8 @@ button {
   margin: 0 auto;
   overflow: hidden;
   padding: 29px 34px 25px;
-  border: 1px solid #deded8;
-  border-radius: 14px;
+  border: 1px solid #e3e3de;
+  border-radius: 13px;
   background: #fff;
   box-shadow: 0 12px 34px rgba(24, 24, 20, 0.045);
   transition:
@@ -8651,6 +8651,13 @@ button {
   min-height: 112px;
   padding: 15px 17px;
 }
+.dashboard-summary-card .dashboard-metric-top {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 560;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .dashboard-summary-value-row {
   display: flex;
   align-items: center;
@@ -8673,6 +8680,12 @@ button {
   height: 6px;
   border-radius: 50%;
   background: #91c932;
+}
+.dashboard-summary-card > small {
+  margin-top: 5px;
+  font: 9px var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
 }
 .dashboard-columns {
   grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
@@ -8732,7 +8745,7 @@ button {
   align-items: center;
   gap: 8px 9px;
   padding: 10px;
-  border: 1px solid #deded8;
+  border: 1px solid #ecece8;
   border-radius: 8px;
   color: #292925;
   background: #fff;
@@ -8740,15 +8753,11 @@ button {
   font-weight: 560;
   transition:
     border-color 0.18s ease,
-    background-color 0.18s ease,
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
+    background-color 0.18s ease;
 }
 .dashboard-quick-links a:hover {
-  transform: translateY(-2px);
   border-color: #d9d4ff;
   background: #faf9ff;
-  box-shadow: 0 8px 18px rgba(17, 17, 17, 0.06);
 }
 .dashboard-quick-links a > span:first-child {
   display: grid;
@@ -8843,8 +8852,8 @@ button {
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #deded8;
-  border-radius: 10px;
+  border: 1px solid #e5e5df;
+  border-radius: 9px;
   color: #181816;
   background: #fff;
   scroll-snap-align: start;
@@ -9130,7 +9139,7 @@ button {
   align-items: center;
   gap: 9px;
   padding: 9px 11px;
-  border: 1px solid #deded8;
+  border: 1px solid #e4e4df;
   border-radius: 8px;
   background: #fff;
 }
@@ -9543,7 +9552,7 @@ button {
   min-height: 100vh;
   grid-template-columns: 236px minmax(0, 1fr);
   color: var(--ink);
-  background: #f8f8f5;
+  background: #f5f5f2;
 }
 .dashboard-sidebar {
   position: sticky;
@@ -9785,7 +9794,7 @@ button {
 .dashboard-content {
   width: min(100%, 1600px);
   margin-inline: auto;
-  padding: 34px clamp(24px, 3.2vw, 54px) 96px;
+  padding: 34px clamp(24px, 3.2vw, 54px) 60px;
 }
 .dashboard-welcome {
   margin-bottom: 23px;
@@ -9844,8 +9853,8 @@ button {
   min-width: 0;
   min-height: 122px;
   padding: 15px 16px 13px;
-  border: 1px solid #deded8;
-  border-radius: 14px;
+  border: 1px solid #e4e4df;
+  border-radius: 12px;
   color: var(--ink);
   background: #fff;
   transition:
@@ -9917,7 +9926,7 @@ button {
 .dashboard-panel {
   min-width: 0;
   padding: 19px;
-  border: 1px solid #deded8;
+  border: 1px solid #e2e2dd;
   border-radius: 14px;
   background: #fff;
   scroll-margin-top: 95px;
@@ -10099,7 +10108,7 @@ button {
   align-items: center;
   gap: 12px;
   padding: 12px;
-  border: 1px solid #deded8;
+  border: 1px solid #ecece7;
   border-radius: 10px;
   background: #fcfcfa;
   transition:
@@ -10270,7 +10279,7 @@ button {
 }
 .dashboard-digital-card {
   padding: 18px 19px 15px;
-  border: 1px solid #deded8;
+  border: 1px solid #e2e2dc;
   border-radius: 14px;
   background: #fff;
   scroll-margin-top: 95px;
@@ -10332,7 +10341,7 @@ button {
   position: fixed;
   z-index: 40;
   right: 24px;
-  bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  bottom: 24px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -10468,7 +10477,7 @@ button {
     padding: 0;
   }
   .dashboard-content {
-    padding: 26px 16px 96px;
+    padding: 26px 16px 40px;
   }
   .dashboard-welcome-row {
     align-items: start;
@@ -10972,7 +10981,7 @@ button {
   align-items: center;
   gap: 2px 10px;
   padding: 11px;
-  border: 1px solid #deded8;
+  border: 1px solid #e2e2df;
   border-radius: 10px;
   background: #fff;
   scroll-snap-align: start;
@@ -11161,25 +11170,6 @@ button {
     height: 24px;
   }
 }
-/* Subtle entrance for the dashboard views that do not use motion/react. */
-@keyframes dashboard-view-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.ideacheck-results,
-.digital-id-page {
-  animation: dashboard-view-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.event-workspace-body {
-  animation: dashboard-view-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dashboard-profile-menu {
     animation: none;
@@ -11194,11 +11184,6 @@ button {
   .dashboard-deadline-row {
     animation: none;
     transition: none;
-  }
-  .ideacheck-results,
-  .digital-id-page,
-  .event-workspace-body {
-    animation: none;
   }
   .dashboard-deadline-row time,
   .dashboard-deadline-row > svg {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { entranceMotion, pageEntrance } from "../lib/motion.js";
 import {
@@ -8,20 +8,11 @@ import {
   Bell,
   CalendarDays,
   Check,
-  ChevronDown,
   CircleHelp,
-  IdCard,
-  LogOut,
-  Menu,
   MessageSquareText,
-  PanelLeftClose,
-  PanelLeftOpen,
-  RefreshCw,
-  Settings,
+  Search,
   Sparkles,
-  UserRound,
   UsersRound,
-  X,
 } from "lucide-react";
 import campuscodeLogoMark from "../assets/campuscode-logo-mark.png";
 import { featuredEvents } from "../data/featuredEvents.js";
@@ -32,8 +23,7 @@ import MyEventsPage from "./MyEventsPage.jsx";
 import HackMatePage from "./HackMatePage.jsx";
 import IdeaCheckPage from "./IdeaCheckPage.jsx";
 import DigitalIdPage from "./DigitalIdPage.jsx";
-import StudentNavigation, { useStudentNavigation } from "./StudentNavigation.jsx";
-import CompanionSidebar from "./CompanionSidebar.jsx";
+import StudentDock from "./StudentDock.jsx";
 
 const workspaceStats = [
   {
@@ -137,6 +127,16 @@ const communications = [
   },
 ];
 
+const VIEW_TITLES = {
+  overview: "Overview",
+  explore: "Explore Hackathons",
+  event: "ReBuild ’26",
+  "my-events": "My Events",
+  hackmate: "HackMate",
+  ideacheck: "IdeaCheck",
+  "digital-id": "Digital ID",
+};
+
 export default function DashboardPage({ initialView = "overview" }) {
   const reduceMotion = useReducedMotion();
   const isExploreView = initialView === "explore";
@@ -145,230 +145,62 @@ export default function DashboardPage({ initialView = "overview" }) {
   const isHackMateView = initialView === "hackmate";
   const isIdeaCheckView = initialView === "ideacheck";
   const isDigitalIdView = initialView === "digital-id";
+  const view = isExploreView
+    ? "explore"
+    : isEventView
+      ? "event"
+      : isMyEventsView
+        ? "my-events"
+        : isHackMateView
+          ? "hackmate"
+          : isIdeaCheckView
+            ? "ideacheck"
+            : isDigitalIdView
+              ? "digital-id"
+              : "overview";
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [companionCollapsed, setCompanionCollapsed] = useState(false);
-  const [exploreCategory, setExploreCategory] = useState("");
-  const [helpOpen, setHelpOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const mobileMenu = useRef(null);
-  const navigation = useStudentNavigation(initialView);
-  const companionLeaving = navigation.selected.id !== navigation.current.id;
-
-  useEffect(() => {
-    if (mobileNavOpen) document.getElementById("student-companion")?.focus({ preventScroll: true });
-  }, [mobileNavOpen]);
-
-  const refresh = () => {
-    setRefreshing(true);
-    setNotice("Sample dashboard refreshed.");
-    window.setTimeout(() => setRefreshing(false), 550);
-  };
-
-  const previewAction = (message) => setNotice(message);
-  const followCompanionAction = (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    setMobileNavOpen(false);
-    const { pathname, hash } = event.currentTarget;
-    if (pathname === window.location.pathname && hash) {
-      document.getElementById(hash.slice(1))?.focus({ preventScroll: true });
-    }
-  };
+  const [search, setSearch] = useState("");
 
   return (
-    <div className={`dashboard-page${companionCollapsed ? " is-companion-collapsed" : ""}`}>
-      <aside
-        id="dashboard-sidebar"
-        className={`dashboard-sidebar companion-rail${mobileNavOpen ? " dashboard-sidebar-open" : ""}`}
-        aria-label="CampusCode companion and account"
-        onKeyDown={(event) => {
-          if (event.key !== "Escape" || !mobileNavOpen) return;
-          setMobileNavOpen(false);
-          mobileMenu.current?.focus();
-        }}
-      >
-        <div className="companion-rail-header">
-          <a className={"dashboard-brand"} href={"/"} aria-label={"CampusCode home"}>
-            <img src={campuscodeLogoMark} alt="" />
-            <span>
-              campus<span>code</span>
-              <small>HACKATHON ARENA</small>
-            </span>
-          </a>
-          <button
-            type="button"
-            className="companion-collapse"
-            aria-label={companionCollapsed ? "Expand companion" : "Collapse companion"}
-            aria-controls="student-companion"
-            aria-expanded={!companionCollapsed}
-            onClick={() => setCompanionCollapsed(!companionCollapsed)}
-          >
-            {companionCollapsed ? <PanelLeftOpen size={16} aria-hidden="true" /> : <PanelLeftClose size={16} aria-hidden="true" />}
-          </button>
-        </div>
-        <CompanionSidebar
-          selection={navigation.current.id}
-          leaving={companionLeaving}
-          category={exploreCategory}
-          onCategoryChange={setExploreCategory}
-          updates={communications}
-          onWorkspaceAction={followCompanionAction}
-        />
-        <div className={"dashboard-sidebar-bottom"}>
-          <div className={"dashboard-help-group"}>
-            <button
-              className={"dashboard-bottom-link"}
-              aria-label="Help & Support"
-              aria-expanded={helpOpen}
-              onClick={() => setHelpOpen(!helpOpen)}
-            >
-              <CircleHelp size={17} />
-              <span>Help & Support</span>
-              <ChevronDown
-                size={14}
-                className={`dashboard-nav-arrow${helpOpen ? " is-rotated" : ""}`}
-              />
-            </button>
-            {helpOpen && (
-              <a
-                className={"dashboard-sub-link"}
-                id={"student-guide"}
-                href={"#student-guide"}
-                onClick={(event) => {
-                  event.preventDefault();
-                  previewAction(
-                    "Student Guide opens in the full CampusCode app.",
-                  );
-                  setMobileNavOpen(false);
-                }}
-              >
-                Student Guide <ArrowUpRight size={12} />
-              </a>
-            )}
-          </div>
-          <div className={"dashboard-profile-wrap"}>
-            {profileOpen && (
-              <div className={"dashboard-profile-menu"} role={"menu"}>
-                <div className={"dashboard-profile-menu-head"}>
-                  <span className={"dashboard-avatar"}>PP</span>
-                  <span>
-                    <strong>Piyush Pal</strong>
-                    <small>
-                      CampusCode ID <b>Not set</b>
-                    </small>
-                  </span>
-                </div>
-                <div className={"dashboard-profile-menu-links"}>
-                  <button
-                    role={"menuitem"}
-                    onClick={() => {
-                      previewAction(
-                        "My profile is a preview in this dashboard.",
-                      );
-                      setProfileOpen(false);
-                    }}
-                  >
-                    <UserRound size={15} />
-                    My Profile
-                  </button>
-                  <a
-                    role={"menuitem"}
-                    className={"dashboard-profile-menu-link"}
-                    href={"/digital-id"}
-                    onClick={() => setProfileOpen(false)}
-                  >
-                    <IdCard size={15} />
-                    Digital ID Card
-                  </a>
-                  <a
-                    role={"menuitem"}
-                    className={"dashboard-profile-menu-link"}
-                    href={"/events/rebuild-26?tab=Certificates"}
-                    onClick={() => setProfileOpen(false)}
-                  >
-                    <Award size={15} />
-                    My Certificates
-                  </a>
-                  <button
-                    role={"menuitem"}
-                    onClick={() => {
-                      previewAction(
-                        "Account settings are a preview in this dashboard.",
-                      );
-                      setProfileOpen(false);
-                    }}
-                  >
-                    <Settings size={15} />
-                    Account Settings
-                  </button>
-                </div>
-                <a
-                  role={"menuitem"}
-                  className={"dashboard-logout-link"}
-                  href={"/login"}
-                >
-                  <LogOut size={15} />
-                  Log out
-                </a>
-              </div>
-            )}
-            <button
-              className={"dashboard-sidebar-profile"}
-              aria-expanded={profileOpen}
-              aria-label={"Open profile menu"}
-              onClick={() => setProfileOpen(!profileOpen)}
-            >
-              <span className={"dashboard-avatar"}>PP</span>
-              <span className={"dashboard-sidebar-profile-copy"}>
-                <strong>Piyush Pal</strong>
-                <small>Student account</small>
-              </span>
-              <ChevronDown
-                size={14}
-                className={`dashboard-nav-arrow${profileOpen ? " is-rotated" : ""}`}
-              />
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <StudentNavigation navigation={navigation} onNavigate={() => setMobileNavOpen(false)} />
-
+    <div className={"dashboard-page"}>
       <div className={"dashboard-main"}>
+        {/* Top utility bar — old theme glass bar. Non-nav items only:
+            brand, breadcrumb, search, Live Sync, notifications, user pill.
+            The Dock below is the ONLY navigation. */}
         <header className={"dashboard-topbar"}>
           <div className={"dashboard-topbar-heading"}>
-            <button
-              ref={mobileMenu}
-              className={"dashboard-mobile-menu"}
-              aria-label={mobileNavOpen ? "Close companion" : "Open companion"}
-              aria-controls="dashboard-sidebar"
-              aria-expanded={mobileNavOpen}
-              onClick={() => setMobileNavOpen(!mobileNavOpen)}
-            >
-              {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-            <a href={"/dashboard"} className={"dashboard-home-link"}>
-              CAMPUSCODE <i>/</i> STUDENT
-            </a>
-            <strong>
-              {isExploreView
-                ? "EXPLORE HACKATHONS"
-                : isEventView
-                  ? "REBUILD ’26"
-                  : isMyEventsView
-                    ? "MY EVENTS"
-                    : isHackMateView
-                      ? "HACKMATE"
-                      : isIdeaCheckView
-                        ? "IDEACHECK"
-                        : isDigitalIdView
-                          ? "DIGITAL ID"
-                          : "OVERVIEW"}
-            </strong>
+            <div className={"dashboard-topbar-brand"}>
+              <span className={"dashboard-topbar-brand-mark"}>
+                <img src={campuscodeLogoMark} alt="CampusCode" />
+              </span>
+              <span className={"dashboard-topbar-brand-copy"}>
+                <strong>CAMPUSCODE</strong>
+                <small>STUDENT OS</small>
+              </span>
+            </div>
+            <span className={"dashboard-topbar-crumb"}>
+              <span className={"dashboard-topbar-crumb-root"}>WORKSPACE</span>{" "}
+              <i>/</i> <b>{VIEW_TITLES[view]}</b>
+            </span>
           </div>
           <div className={"dashboard-top-actions"}>
+            <label className={"dashboard-topbar-search"}>
+              <Search size={14} />
+              <input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") window.location.assign("/explore");
+                }}
+                placeholder="Search events, skills, AI tools..."
+                aria-label="Search events, skills or AI tools"
+              />
+              <kbd>⌘K</kbd>
+            </label>
+            <span className={"dashboard-live-pill"}>
+              <i aria-hidden="true" />
+              Live Sync
+            </span>
             <div className={"dashboard-notification-wrap"}>
               <button
                 className={`dashboard-icon-button${notificationsOpen ? " is-open" : ""}`}
@@ -392,13 +224,10 @@ export default function DashboardPage({ initialView = "overview" }) {
                 </div>
               )}
             </div>
-            <button className={"dashboard-refresh"} onClick={refresh}>
-              <RefreshCw
-                size={15}
-                className={refreshing ? "is-spinning" : ""}
-              />
-              <span>Refresh</span>
-            </button>
+            <div className={"dashboard-topbar-user"}>
+              <span className={"dashboard-avatar"}>P</span>
+              <span className={"dashboard-topbar-user-name"}>Piyush</span>
+            </div>
           </div>
         </header>
 
@@ -409,7 +238,7 @@ export default function DashboardPage({ initialView = "overview" }) {
         >
           {isExploreView ? (
             <div className={"dashboard-content dashboard-explore-content"}>
-              <ExplorePage embedded category={exploreCategory} onCategoryChange={setExploreCategory} />
+              <ExplorePage embedded />
             </div>
           ) : isEventView ? (
             <div className={"dashboard-content dashboard-event-content"}>
@@ -708,23 +537,13 @@ export default function DashboardPage({ initialView = "overview" }) {
                   ))}
                 </div>
               </section>
-
-              {notice && (
-                <div className={"dashboard-toast"} role={"status"}>
-                  <Check size={15} />
-                  {notice}
-                  <button
-                    aria-label={"Dismiss notification"}
-                    onClick={() => setNotice("")}
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
-              )}
             </main>
           )}
         </motion.div>
       </div>
+
+      {/* Bottom floating Dock — the ONLY navigation. */}
+      <StudentDock active={view} />
     </div>
   );
 }
